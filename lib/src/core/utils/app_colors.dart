@@ -61,6 +61,10 @@ class AppColors {
   static Color getIconColor(BuildContext context) => context.isLight ? iconButtonLight : iconButtonDark;
 
   /// TextFields
+
+  static const Color textFieldFillLight = Color(0xfff8f8f8);
+  static const Color textFieldFillDark = Color(0xff3a3a3a);
+
   static Color getAppBarTextFieldLabel(BuildContext context) =>
       context.isLight ? Colors.black.withAlpha(70) : Colors.white.withAlpha(80);
 

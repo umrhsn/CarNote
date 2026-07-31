@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarNote — Architecture Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/highlight.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #1e293b;
+      --bg-3: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #6366f1;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --card: #1e293b;
+      --sidebar: #0b1120;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      font-size: 14px;
+    }
+    .app { display: flex; min-height: 100vh; }
+    /* Header */
+    .top-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 2rem; background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .logo-mark {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      display: grid; place-items: center; font-size: 24px;
+      box-shadow: 0 4px 14px rgba(99,102,241,.4);
+    }
+    .brand h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.875rem; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.35rem 0.75rem;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    }
+    .badge-version { background: linear-gradient(135deg, #6366f133, #6366f111); border-color: #6366f188; color: #a5b4fc; }
+    .badge-date { background: #10b98122; border-color: #10b98166; color: #6ee7b7; }
+    .badge-tech { background: #f59e0b22; border-color: #f59e0b66; color: #fcd34d; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px; background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 0; flex-shrink: 0;
+      position: sticky; top: 82px; height: calc(100vh - 82px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      padding: 0 1.5rem 0.75rem; font-size: 0.7rem; letter-spacing: 0.12em;
+      color: var(--muted); font-weight: 700; text-transform: uppercase;
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 0 0.75rem; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.65rem 0.85rem; border: 1px solid transparent;
+      background: transparent; color: var(--text); border-radius: 8px;
+      cursor: pointer; text-align: left; font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--bg-2); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent)33, var(--accent)11);
+      border-color: var(--accent)66; color: #c7d2fe;
+    }
+    .nav-icon { font-size: 1.1rem; }
+
+    /* Main */
+    .main { flex: 1; padding: 2rem 2.5rem 4rem; overflow-x: hidden; max-width: 1400px; }
+    .section { display: none; animation: fade 0.3s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: none; } }
+    .section-title {
+      font-size: 1.75rem; margin-bottom: 0.5rem; letter-spacing: -0.02em;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 1.5rem; }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden;
+    }
+    .card-header {
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,.02);
+    }
+    .card-header h3 { font-size: 1rem; }
+    .card-body { padding: 1.25rem; }
+
+    .placeholder-card { text-align: center; padding: 3rem 1.5rem; }
+    .placeholder-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.7; }
+    .placeholder-card h3 { margin-bottom: 0.5rem; }
+
+    .empty-row { padding: 1.5rem !important; text-align: center; color: var(--muted); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .stat-icon { font-size: 2rem; }
+    .stat-count { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+    .stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.75rem 1rem; text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th {
+      background: rgba(255,255,255,.03); color: var(--muted);
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .data-table tr:hover td { background: rgba(255,255,255,.02); }
+    .data-table code {
+      font-size: 0.8rem; background: rgba(255,255,255,.05);
+      padding: 0.15rem 0.4rem; border-radius: 4px;
+    }
+
+    /* Chips / pills */
+    .chip {
+      display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--border);
+      font-size: 0.72rem; margin: 0.1rem;
+    }
+    .chip-perm { background: #8b5cf622; border-color: #8b5cf655; color: #c4b5fd; }
+    .chip-action { background: #3b82f622; border-color: #3b82f655; color: #93c5fd; }
+    .chip-info { background: #0ea5e922; border-color: #0ea5e955; color: #7dd3fc; }
+    .chip-layer { font-weight: 600; }
+
+    .method-pill {
+      display: inline-block; padding: 0.2rem 0.55rem; border-radius: 4px;
+      color: white; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; background: #64748b;
+    }
+    .method-get { background:#10b981; }
+    .method-post { background:#3b82f6; }
+    .method-put { background:#f59e0b; }
+    .method-patch { background:#8b5cf6; }
+    .method-delete { background:#ef4444; }
+
+    /* Modules */
+    .modules-grid { display: grid; gap: 1.25rem; }
+    .module-card { }
+    .module-head {
+      padding: 1.25rem; border-radius: 8px 8px 0 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .module-head-inner { display: flex; align-items: center; gap: 1rem; }
+    .module-icon {
+      width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center;
+      font-size: 1.5rem; color: white;
+    }
+    .base-path {
+      font-family: monospace; background: rgba(0,0,0,.25);
+      padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem;
+    }
+    .module-files, .module-perms { padding: 0.75rem 1.25rem; font-size: 0.85rem; }
+    .module-files code, .module-perms code {
+      background: rgba(255,255,255,.06); padding: 0.12rem 0.4rem; border-radius: 4px;
+      margin: 0.1rem; font-size: 0.8rem;
+    }
+    .mt-sm { margin-top: 0.5rem; }
+
+    /* Mermaid */
+    .mermaid-wrap {
+      padding: 1.5rem; overflow-x: auto;
+      background: #f8fafc; border-radius: 8px; margin: 1rem 1.25rem 1.25rem;
+    }
+    .mermaid { text-align: center; background: #f8fafc; }
+    .diagram-card .card-header p.muted { font-size: 0.8rem; }
+
+    /* cURL / SQL / JSON */
+    .curl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem; padding: 1.25rem;
+    }
+    .curl-card {
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .curl-head {
+      padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(255,255,255,.04); border-bottom: 1px solid var(--border);
+    }
+    .curl-head code { flex: 1; font-size: 0.8rem; color: #c7d2fe; }
+    .curl-card pre, .sql-pre, .json-spec {
+      background: #0b1120; margin: 0; padding: 1rem;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.8rem; line-height: 1.55; overflow-x: auto;
+      color: #cbd5e1;
+    }
+    .curl-desc { padding: 0.5rem 1rem 1rem; color: var(--muted); font-size: 0.8rem; }
+    .copy-btn {
+      background: var(--accent); color: white; border: none; padding: 0.35rem 0.75rem;
+      border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;
+    }
+    .copy-btn:hover { filter: brightness(1.1); }
+
+    .sql-card { }
+    .sql-head {
+      padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    }
+    .sql-head h4 { font-size: 1rem; }
+    .sql-meta {
+      padding: 0 1.25rem 1rem; font-size: 0.82rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem;
+    }
+    .sql-purpose {
+      padding: 0 1.25rem 1rem; font-size: 0.9rem; color: #cbd5e1; font-style: italic;
+    }
+
+    /* Infra */
+    .infra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .infra-card { }
+    .infra-head {
+      display: flex; gap: 1rem; padding: 1.25rem;
+      background: rgba(255,255,255,.02);
+    }
+    .infra-icon {
+      width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .infra-meta h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+    .infra-meta p { font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .infra-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .feat-list { padding: 0 1.25rem 1.25rem 2.5rem; font-size: 0.85rem; color: #cbd5e1; }
+    .feat-list li { padding: 0.25rem 0; }
+
+    .chips-wrap { padding: 1rem 1.25rem; }
+    .muted { color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .app { flex-direction: column; }
+      .sidebar {
+        width: 100%; height: auto; position: static;
+        border-right: none; border-bottom: 1px solid var(--border);
+        top: auto; padding: 0.75rem 0;
+      }
+      .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+      .main { padding: 1.25rem; }
+      .top-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    
+    <header class="top-header">
+      <div class="brand">
+        <div class="logo-mark">🗺️</div>
+        <div>
+          <h1>CarNote — Architecture Dashboard</h1>
+          <p class="subtitle">Flutter Clean Architecture Mobile App for Car Maintenance Tracking</p>
+        </div>
+      </div>
+      <div class="badges-row"><span class="badge badge-version">v2.0.0</span><span class="badge badge-date">2026-08-01</span><span class="badge badge-tech">Flutter 3.x</span><span class="badge badge-tech">Dart SDK 2.18+</span><span class="badge badge-tech">flutter_bloc (Cubit)</span><span class="badge badge-tech">GetIt (DI)</span><span class="badge badge-tech">Hive (Local NoSQL)</span><span class="badge badge-tech">SharedPreferences</span><span class="badge badge-tech">awesome_notifications</span><span class="badge badge-tech">google_mobile_ads</span><span class="badge badge-tech">JSON Serializable</span><span class="badge badge-tech">path_provider</span><span class="badge badge-tech">file_saver</span><span class="badge badge-tech">tutorial_coach_mark</span><span class="badge badge-tech">flutter_screenutil</span><span class="badge badge-tech">dartz (Functional Either)</span><span class="badge badge-tech">equatable</span><span class="badge badge-tech">intl (i18n)</span></div>
+    </header>
+    
+    <div class="app">
+      
+    <aside class="sidebar">
+      <div class="sidebar-title">NAVIGATION</div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn" data-section="overview" onclick="switchSection('overview')"><span class="nav-icon">📋</span> Overview</button><button class="nav-btn" data-section="modules" onclick="switchSection('modules')"><span class="nav-icon">📦</span> API Modules</button><button class="nav-btn" data-section="system-arch" onclick="switchSection('system-arch')"><span class="nav-icon">🏗️</span> System Architecture</button><button class="nav-btn" data-section="docker-topology" onclick="switchSection('docker-topology')"><span class="nav-icon">🐳</span> Docker Topology</button><button class="nav-btn" data-section="swagger" onclick="switchSection('swagger')"><span class="nav-icon">🔌</span> Swagger & OpenAPI</button><button class="nav-btn" data-section="permissions" onclick="switchSection('permissions')"><span class="nav-icon">🔐</span> Permissions</button><button class="nav-btn" data-section="sql-queries" onclick="switchSection('sql-queries')"><span class="nav-icon">🗄️</span> SQL Queries</button><button class="nav-btn" data-section="infrastructure" onclick="switchSection('infrastructure')"><span class="nav-icon">⚙️</span> Infrastructure</button><button class="nav-btn" data-section="core-layer" onclick="switchSection('core-layer')"><span class="nav-icon">🧱</span> Core Layer</button><button class="nav-btn" data-section="request-pipeline" onclick="switchSection('request-pipeline')"><span class="nav-icon">🔀</span> Request Pipeline</button>
+      </nav>
+    </aside>
+    
+      <main class="main">
+        
+    <section id="section-overview" class="section active">
+      <h2 class="section-title">Overview</h2>
+      <p class="section-desc">High-level summary of the project architecture, registered modules, and infrastructure.</p>
+      <div class="stats-grid">
+        <div class="stat-card" style="border-left:4px solid #6366f1">
+          <div class="stat-icon">💼</div>
+          <div>
+            <div class="stat-count">1</div>
+            <div class="stat-label">Workspaces</div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="border-left:4px solid #10b981">
+          <div class="stat-icon">📦</div>
+          <div>
+            <div class="stat-count">5</div>
+            <div class="stat-label">Modules</div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="border-left:4px solid #f59e0b">
+          <div class="stat-icon">⚙️</div>
+          <div>
+            <div class="stat-count">7</div>
+            <div class="stat-label">Services</div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="border-left:4px solid #ef4444">
+          <div class="stat-icon">🔐</div>
+          <div>
+            <div class="stat-count">4</div>
+            <div class="stat-label">Permissions</div>
+          </div>
+        </div>
+        
+        <div class="stat-card" style="border-left:4px solid #8b5cf6">
+          <div class="stat-icon">🗄️</div>
+          <div>
+            <div class="stat-count">10</div>
+            <div class="stat-label">Queries</div>
+          </div>
+        </div>
+        </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Workspaces</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Workspace</th><th>Type</th><th>Description</th><th>Port</th><th>Entrypoint</th></tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td><strong>car_note (lib/)</strong></td>
+          <td><span class="chip">frontend</span></td>
+          <td>Cross-platform Flutter mobile app. iOS + Android targets. Tracks car details, consumables (oil, filters, etc.), dashboard lights reference, and multi-car management with bilingual (AR/EN) support.</td>
+          <td>None</td>
+          <td><code>lib/main.dart</code></td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+    <section id="section-modules" class="section">
+      <h2 class="section-title">Feature Modules</h2>
+      <p class="section-desc">All feature modules organized by Clean Architecture layers (Presentation → Domain → Data).</p>
+      <div class="modules-grid">
+        <div class="card module-card" id="module-mod-intro">
+          <div class="module-head" style="background: linear-gradient(135deg, #3b82f622, #3b82f60a); border-left: 5px solid #3b82f6">
+            <div class="module-head-inner">
+              <div class="module-icon" style="background:#3b82f6">🌐</div>
+              <div>
+                <h3>Intro / Localization (Onboarding)</h3>
+                <p class="muted">App entry screens. First-run language selection (Arabic / English), 4-page onboarding flow, splash screen with deferred routing based on onboarding completion.</p>
+              </div>
+            </div>
+            <span class="base-path">/ (Splash) /choose_language /onboarding</span>
+          </div>
+
+          <div class="module-files"><strong>Files:</strong> <code>lang_local_data_source.dart</code> <code>lang_repository_impl.dart</code> <code>lang_repository.dart</code> <code>onboarding_page.dart</code> <code>change_lang_use_case.dart</code> <code>get_saved_lang_use_case.dart</code> <code>locale_cubit.dart</code> <code>locale_state.dart</code> <code>language_selection_screen.dart</code> <code>onboarding_screen.dart</code> <code>splash_screen.dart</code></div>
+
+          
+
+          
+          <div class="table-wrap mt-sm">
+            <table class="data-table">
+              <thead>
+                <tr><th>Method</th><th>Path</th><th>Auth</th><th>Permission</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/ (SplashScreen)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Initial route. Checks prefsBoolSeen + saved locale via LocaleCubit. Routes to /choose_language or /my_cars.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/choose_language</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>First-run language picker (AR flag / EN flag). Calls ChangeLangUseCase → persists to SharedPreferences → advances to /onboarding.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/onboarding</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>4-page smooth_page_indicator carousel explaining app features. Continue button routes to /car_info or /my_cars depending on first-time state.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+          
+        </div>
+        
+        <div class="card module-card" id="module-mod-car-info">
+          <div class="module-head" style="background: linear-gradient(135deg, #10b98122, #10b9810a); border-left: 5px solid #10b981">
+            <div class="module-head-inner">
+              <div class="module-icon" style="background:#10b981">🚗</div>
+              <div>
+                <h3>Car Information</h3>
+                <p class="muted">Capture and persist active car&#39;s details: type/name, model year, current kilometer reading. Feeds downstream Consumables calculations.</p>
+              </div>
+            </div>
+            <span class="base-path">/car_info</span>
+          </div>
+
+          <div class="module-files"><strong>Files:</strong> <code>car_local_data_source.dart</code> <code>car_model.dart</code> <code>car_model.g.dart</code> <code>car_repository_impl.dart</code> <code>car.dart (entity)</code> <code>car_repository.dart</code> <code>get_car_use_case.dart</code> <code>save_car_use_case.dart</code> <code>car_cubit.dart</code> <code>car_state.dart</code> <code>car_info_screen.dart</code></div>
+
+          
+
+          
+          <div class="table-wrap mt-sm">
+            <table class="data-table">
+              <thead>
+                <tr><th>Method</th><th>Path</th><th>Auth</th><th>Permission</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><span class="method-pill" style="background:#3b82f6">POST</span></td>
+              <td><code>/car_info (SaveCarUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>User taps Continue. CarCubit validates controllers → Car entity → CarModel → HiveDatabaseService.saveCarModel(). On success sets prefsBoolSeen → navigates to /consumables_screen.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/car_info (GetCarUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>CarInfoScreen init → Cubit loads CarModel from Hive via DataSource → populates carType/modelYear/currentKm TextFormFields. Cubit also used cross-module by Consumables screen.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+          
+        </div>
+        
+        <div class="card module-card" id="module-mod-consumables">
+          <div class="module-head" style="background: linear-gradient(135deg, #f59e0b22, #f59e0b0a); border-left: 5px solid #f59e0b">
+            <div class="module-head-inner">
+              <div class="module-icon" style="background:#f59e0b">🔧</div>
+              <div>
+                <h3>Consumables Tracking</h3>
+                <p class="muted">Core module: track vehicle consumables (oil change, air filter, brake pads, etc.) with last-change km, change-interval km, and computed remaining km. Supports reorder, add custom items, reset single/all, remove, edit names, seed-defaults (bilingual).</p>
+              </div>
+            </div>
+            <span class="base-path">/consumables_screen /add_consumable</span>
+          </div>
+
+          <div class="module-files"><strong>Files:</strong> <code>consumable_local_data_source.dart</code> <code>consumable_model.dart</code> <code>consumable_model.g.dart</code> <code>consumable_repository_impl.dart</code> <code>consumable.dart (entity)</code> <code>consumable_repository.dart</code> <code>add_consumable_use_case.dart</code> <code>get_consumables_use_case.dart</code> <code>remove_all_consumables_use_case.dart</code> <code>remove_consumable_use_case.dart</code> <code>reorder_consumables_use_case.dart</code> <code>reset_all_consumables_use_case.dart</code> <code>reset_consumable_use_case.dart</code> <code>save_consumables_use_case.dart</code> <code>update_consumable_name_use_case.dart</code> <code>consumable_cubit.dart</code> <code>consumable_state.dart</code> <code>consumables_screen.dart</code> <code>add_consumable.dart</code></div>
+
+          
+
+          
+          <div class="table-wrap mt-sm">
+            <table class="data-table">
+              <thead>
+                <tr><th>Method</th><th>Path</th><th>Auth</th><th>Permission</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/consumables_screen (GetConsumablesUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>ConsumablesScreen loads the current active car&#39;s consumable list via Cubit. Initializes TextEditingControllers for each item (lastChangedAt / changeInterval / remainingKm). Displays reorderable list with bottom action buttons.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#3b82f6">POST</span></td>
+              <td><code>/consumables_screen (SaveConsumablesUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>User taps Save: updates currentKm on active Car + writes all ConsumableModels via Repository → DataSource → HiveDatabaseService.saveConsumableModels(). BotToast &#39;Saved Successfully&#39; confirmation.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#3b82f6">POST</span></td>
+              <td><code>/add_consumable (AddConsumableUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Add new custom consumable: name + lastChangedAt + changeInterval. Validates non-empty fields, pushes to Hive list, appends new Cubit controllers/focus nodes, returns to list.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#ef4444">DELETE</span></td>
+              <td><code>/consumables_screen/:index (RemoveConsumableUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Swiped / long-press to remove one item. Removes index from Hive list, trims controller arrays.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#8b5cf6">PATCH</span></td>
+              <td><code>/consumables_screen/:index (ResetConsumableUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Resets lastChangedAt / changeInterval / remainingKm → 0 for a single item.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#8b5cf6">PATCH</span></td>
+              <td><code>/consumables_screen/reset_all (ResetAllConsumablesUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Zeroes numeric fields across all items while preserving item names and order.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#ef4444">DELETE</span></td>
+              <td><code>/consumables_screen/remove_all (RemoveAllConsumablesUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Clears consumable_box contents and empties Cubit controller arrays.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#8b5cf6">PATCH</span></td>
+              <td><code>/consumables_screen/reorder (ReorderConsumablesUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Drag-to-reorder. Adjusts indices (oldIndex &lt; newIndex subtracts 1) and re-saves list to Hive, reorders Cubit controllers + focus nodes in parallel.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#8b5cf6">PATCH</span></td>
+              <td><code>/consumables_screen/:index/name (UpdateConsumableNameUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Renames a single consumable. Backward-compat: handles both ConsumableModel and legacy Consumable (entity) records in old boxes.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+          
+        </div>
+        
+        <div class="card module-card" id="module-mod-info">
+          <div class="module-head" style="background: linear-gradient(135deg, #8b5cf622, #8b5cf60a); border-left: 5px solid #8b5cf6">
+            <div class="module-head-inner">
+              <div class="module-icon" style="background:#8b5cf6">💡</div>
+              <div>
+                <h3>Dashboard Lights Reference (Info)</h3>
+                <p class="muted">Catalog of ~150 car dashboard warning/advisory/info indicator lights. Categorized (0=Info, 1=Advisory, 2=Warning). Bilingual icon set (PNG+SVG). Search + filter + sort. Uses context-aware InfoRepositoryContextWrapper.</p>
+              </div>
+            </div>
+            <span class="base-path">/info</span>
+          </div>
+
+          <div class="module-files"><strong>Files:</strong> <code>info_local_data_source.dart</code> <code>dashboard_item_model.dart</code> <code>dashboard_item_model.g.dart</code> <code>info_repository_impl.dart</code> <code>dashboard_item.dart (entity)</code> <code>info_repository.dart</code> <code>get_dashboard_items_use_case.dart</code> <code>search_dashboard_items_use_case.dart</code> <code>info_cubit.dart</code> <code>info_state.dart</code> <code>dashboard_screen.dart</code> <code>dashboard_symbols_card.dart</code></div>
+
+          
+
+          
+          <div class="table-wrap mt-sm">
+            <table class="data-table">
+              <thead>
+                <tr><th>Method</th><th>Path</th><th>Auth</th><th>Permission</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/info (GetDashboardItemsUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>DashboardScreen opens → InfoCubit.getDashboardItemsByCategory(context, category). DataSource reads AppLists plus in-app-context localized strings (hence ContextWrapper bridge). Renders image card grid.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/info/search?q= (SearchDashboardItemsUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>On-screen search bar matches query to dashboard item title/description in current locale. InfoCubit rebuilds filtered list.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/info/sort (sortDashboardItems)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>LocalDataSource.sortDashboardItems(items, sortBy) — stable sort by severity / category / title.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+          
+        </div>
+        
+        <div class="card module-card" id="module-mod-my-cars">
+          <div class="module-head" style="background: linear-gradient(135deg, #ef444422, #ef44440a); border-left: 5px solid #ef4444">
+            <div class="module-head-inner">
+              <div class="module-icon" style="background:#ef4444">🚙</div>
+              <div>
+                <h3>My Cars (Multi-Car Management)</h3>
+                <p class="muted">Manage multiple vehicle profiles. Add/delete cars, mark one active. Active car is the one consumed by CarInfo and Consumables screens. Allows switching tracked vehicle.</p>
+              </div>
+            </div>
+            <span class="base-path">/my_cars</span>
+          </div>
+
+          <div class="module-files"><strong>Files:</strong> <code>my_cars_local_data_source.dart</code> <code>car_list_item_model.dart</code> <code>car_list_item_model.g.dart</code> <code>my_cars_repository_impl.dart</code> <code>car_list_item.dart (entity)</code> <code>my_cars_repository.dart</code> <code>add_car_use_case.dart</code> <code>delete_car_use_case.dart</code> <code>get_active_car_use_case.dart</code> <code>get_all_cars_use_case.dart</code> <code>my_cars_cubit.dart</code> <code>my_cars_state.dart</code> <code>my_cars_screen.dart</code></div>
+
+          
+
+          
+          <div class="table-wrap mt-sm">
+            <table class="data-table">
+              <thead>
+                <tr><th>Method</th><th>Path</th><th>Auth</th><th>Permission</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/my_cars (GetAllCarsUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>MyCarsScreen loads all saved vehicle cards via Cubit. Displays each car&#39;s logo, type, year, current km, active badge. Reorderable/manageable list.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#3b82f6">POST</span></td>
+              <td><code>/my_cars (AddCarUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Create new CarListItem: name, type, modelYear, currentKm, autogenerated UUID, isActive=true (if first car). Writes new entry to CarListItem Hive storage.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#ef4444">DELETE</span></td>
+              <td><code>/my_cars/:id (DeleteCarUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Remove a specific car from roster. If deleted car was active, next available car becomes active.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="method-pill" style="background:#10b981">GET</span></td>
+              <td><code>/my_cars/active (GetActiveCarUseCase)</code></td>
+              <td>🔓</td>
+              <td><span class="muted">—</span></td>
+              <td>Returns the currently active CarListItem for injection into the CarInfo/Consumables modules. Cubit uses this at launch to hydrate the active Car cubit.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+          
+        </div>
+        </div>
+    </section>
+    
+    <section id="section-system-arch" class="section">
+      <h2 class="section-title">System Architecture</h2>
+      <p class="section-desc">Clean Architecture: feature modules split into Presentation (Cubit/pages/widgets) → Domain (UseCases/repo interfaces/entities) → Data (Repository impls + local data sources + models). Core layer provides shared services.</p>
+      
+    <div class="card diagram-card">
+      <div class="card-header">
+        <h3>Component Diagram</h3>
+        
+      </div>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+graph TD
+  subgraph layer_presentation["Presentation Layer (lib/src/features/*/presentation)"]
+    pres_car["CarInfo Cubit + Screens"]
+    pres_cons["Consumables Cubit + Screens"]
+    pres_info["Dashboard Info Cubit + Screen"]
+    pres_intro["Intro/Locale Cubit + Screens"]
+    pres_mycars["MyCars Cubit + Screen"]
+  end
+  subgraph layer_domain["Domain Layer (lib/src/features/*/domain)"]
+    dom_usecases["16 Use Cases (CRUD operations)"]
+    dom_entities["Car, Consumable, DashboardItem, CarListItem, OnboardingPage Entities"]
+    dom_repos["5 Repository Interfaces (Car, Consumable, Info, MyCars, Lang)"]
+  end
+  subgraph layer_data["Data Layer (lib/src/features/*/data)"]
+    data_repos["Repository Impls (5)"]
+    data_ds["Local Data Sources (5): Car/Consumable/Info/MyCars/Lang"]
+    data_models["Hive Models (4): CarModel, ConsumableModel, DashboardItemModel, CarListItemModel"]
+  end
+  subgraph layer_core["Core Layer (lib/src/core + lib/src/config)"]
+    core_db["Hive DatabaseService + DatabaseHelper"]
+    core_services["Notifications, File, Dialog, Animation, FormValidation, AppTutorial"]
+    core_utils["AppColors, AppKeys, AppLists, AssetManager, Extensions"]
+    core_widgets["Buttons, TextFields, Ads, Logo, Indicators, WarningDialog"]
+    core_config["Routes (AppRoutes), Themes, Locale i18n (AR/EN)"]
+  end
+  subgraph layer_external["External / On-Device Infrastructure"]
+    ext_hive["Hive Boxes (car_box, consumable_box)"]
+    ext_prefs["SharedPreferences (flags, locale)"]
+    ext_notif["Local Notifications (awesome_notifications)"]
+    ext_ads["AdMob Banner Ads"]
+    ext_assets["Assets: Images, Fonts (ArabicTwo, ProductSans), Translations (AR/EN JSON)"]
+  end
+  pres_car -->|calls SaveCarUseCase / GetCarUseCase| dom_usecases
+  pres_cons -->|calls 9 consumable use cases| dom_usecases
+  pres_info -->|calls GetDashboardItems / Search| dom_usecases
+  pres_intro -->|calls GetSavedLang / ChangeLang| dom_usecases
+  pres_mycars -->|calls Add/Delete/GetAll/GetActive Car| dom_usecases
+  dom_usecases -->|invokes| dom_repos
+  dom_repos -->|implemented by| data_repos
+  data_repos -->|delegates to| data_ds
+  data_ds -->|maps entity&lt;-&gt;model| data_models
+  data_ds -->|uses DatabaseService (Hive)| core_db
+  data_models -->|persisted to Hive boxes| ext_hive
+  pres_car -->|Dialogs, Notifications| core_services
+  pres_cons -->|Notification scheduling| core_services
+  pres_intro -->|locale read/write| ext_prefs
+  core_db -->|wraps Hive.box()| ext_hive
+  core_services -->|schedules| ext_notif
+  core_services -->|renders banners| ext_ads
+  core_config -->|uses translations, images, fonts| ext_assets
+    style pres_car fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style pres_cons fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style pres_info fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style pres_intro fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style pres_mycars fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style dom_usecases fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style dom_entities fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style dom_repos fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style data_repos fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style data_ds fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style data_models fill:#ef444422,stroke:#ef4444,stroke-width:2px,color:#1e293b
+    style core_db fill:#ef444422,stroke:#ef4444,stroke-width:2px,color:#1e293b
+    style core_services fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style core_utils fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style core_widgets fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style core_config fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+    style ext_hive fill:#ef444422,stroke:#ef4444,stroke-width:2px,color:#1e293b
+    style ext_prefs fill:#ef444422,stroke:#ef4444,stroke-width:2px,color:#1e293b
+    style ext_notif fill:#a855f722,stroke:#a855f7,stroke-width:2px,color:#1e293b
+    style ext_ads fill:#ec489922,stroke:#ec4899,stroke-width:2px,color:#1e293b
+    style ext_assets fill:#6366f122,stroke:#6366f1,stroke-width:2px,color:#1e293b
+        </pre>
+      </div>
+    </div>
+    
+    </section>
+    
+        <section id="section-docker-topology" class="section">
+          <h2 class="section-title">Docker Topology</h2>
+          <div class="card placeholder-card">
+            <div class="placeholder-icon">🐳</div>
+            <h3>No Docker Services Configured</h3>
+            <p class="muted">This is a native mobile app without a containerized backend. Local persistence uses Hive NoSQL on-device storage.</p>
+          </div>
+        </section>
+        
+    <section id="section-swagger" class="section">
+      <h2 class="section-title">Swagger & OpenAPI</h2>
+      <p class="section-desc">
+        <span class="chip chip-info">Status: Not Applicable (Native Mobile App — no HTTP API server). Feature flows are documented as &#39;screen routes&#39; below.</span>
+        OpenAPI 3.0.0 • Docs at <code>N/A (on-device Flutter Navigator 2.0 Routes)</code> • Security: <code>N/A — local-only app, no user auth</code>
+      </p>
+
+      
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Interactive Swagger UI</h3>
+        </div>
+        <div id="swagger-ui" style="padding:1rem"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>API Catalog & cURL Snippets</h3></div>
+        <div class="curl-grid">
+          
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/ (Splash) /choose_language /onboarding/ (SplashScreen)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-___Splash___choose_language__onboarding___SplashScreen_')">Copy</button>
+              </div>
+              <pre id="curl-GET-___Splash___choose_language__onboarding___SplashScreen_"><code>curl -X GET &#39;http://localhost/ (Splash) /choose_language /onboarding/ (SplashScreen)&#39;</code></pre>
+              <p class="curl-desc">Initial route. Checks prefsBoolSeen + saved locale via LocaleCubit. Routes to /choose_language or /my_cars.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/ (Splash) /choose_language /onboarding/choose_language</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-___Splash___choose_language__onboarding_choose_language')">Copy</button>
+              </div>
+              <pre id="curl-GET-___Splash___choose_language__onboarding_choose_language"><code>curl -X GET &#39;http://localhost/ (Splash) /choose_language /onboarding/choose_language&#39;</code></pre>
+              <p class="curl-desc">First-run language picker (AR flag / EN flag). Calls ChangeLangUseCase → persists to SharedPreferences → advances to /onboarding.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/ (Splash) /choose_language /onboarding/onboarding</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-___Splash___choose_language__onboarding_onboarding')">Copy</button>
+              </div>
+              <pre id="curl-GET-___Splash___choose_language__onboarding_onboarding"><code>curl -X GET &#39;http://localhost/ (Splash) /choose_language /onboarding/onboarding&#39;</code></pre>
+              <p class="curl-desc">4-page smooth_page_indicator carousel explaining app features. Continue button routes to /car_info or /my_cars depending on first-time state.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-post">POST</span>
+                <code>/car_info/car_info (SaveCarUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-POST-_car_info_car_info__SaveCarUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-POST-_car_info_car_info__SaveCarUseCase_"><code>curl -X POST &#39;http://localhost/car_info/car_info (SaveCarUseCase)&#39;</code></pre>
+              <p class="curl-desc">User taps Continue. CarCubit validates controllers → Car entity → CarModel → HiveDatabaseService.saveCarModel(). On success sets prefsBoolSeen → navigates to /consumables_screen.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/car_info/car_info (GetCarUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_car_info_car_info__GetCarUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_car_info_car_info__GetCarUseCase_"><code>curl -X GET &#39;http://localhost/car_info/car_info (GetCarUseCase)&#39;</code></pre>
+              <p class="curl-desc">CarInfoScreen init → Cubit loads CarModel from Hive via DataSource → populates carType/modelYear/currentKm TextFormFields. Cubit also used cross-module by Consumables screen.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/consumables_screen /add_consumable/consumables_screen (GetConsumablesUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_consumables_screen__add_consumable_consumables_screen__GetConsumablesUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_consumables_screen__add_consumable_consumables_screen__GetConsumablesUseCase_"><code>curl -X GET &#39;http://localhost/consumables_screen /add_consumable/consumables_screen (GetConsumablesUseCase)&#39;</code></pre>
+              <p class="curl-desc">ConsumablesScreen loads the current active car&#39;s consumable list via Cubit. Initializes TextEditingControllers for each item (lastChangedAt / changeInterval / remainingKm). Displays reorderable list with bottom action buttons.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-post">POST</span>
+                <code>/consumables_screen /add_consumable/consumables_screen (SaveConsumablesUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-POST-_consumables_screen__add_consumable_consumables_screen__SaveConsumablesUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-POST-_consumables_screen__add_consumable_consumables_screen__SaveConsumablesUseCase_"><code>curl -X POST &#39;http://localhost/consumables_screen /add_consumable/consumables_screen (SaveConsumablesUseCase)&#39;</code></pre>
+              <p class="curl-desc">User taps Save: updates currentKm on active Car + writes all ConsumableModels via Repository → DataSource → HiveDatabaseService.saveConsumableModels(). BotToast &#39;Saved Successfully&#39; confirmation.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-post">POST</span>
+                <code>/consumables_screen /add_consumable/add_consumable (AddConsumableUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-POST-_consumables_screen__add_consumable_add_consumable__AddConsumableUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-POST-_consumables_screen__add_consumable_add_consumable__AddConsumableUseCase_"><code>curl -X POST &#39;http://localhost/consumables_screen /add_consumable/add_consumable (AddConsumableUseCase)&#39;</code></pre>
+              <p class="curl-desc">Add new custom consumable: name + lastChangedAt + changeInterval. Validates non-empty fields, pushes to Hive list, appends new Cubit controllers/focus nodes, returns to list.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-delete">DELETE</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/:index (RemoveConsumableUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-DELETE-_consumables_screen__add_consumable_consumables_screen__index__RemoveConsumableUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-DELETE-_consumables_screen__add_consumable_consumables_screen__index__RemoveConsumableUseCase_"><code>curl -X DELETE &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/:index (RemoveConsumableUseCase)&#39;</code></pre>
+              <p class="curl-desc">Swiped / long-press to remove one item. Removes index from Hive list, trims controller arrays.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-patch">PATCH</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/:index (ResetConsumableUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-PATCH-_consumables_screen__add_consumable_consumables_screen__index__ResetConsumableUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-PATCH-_consumables_screen__add_consumable_consumables_screen__index__ResetConsumableUseCase_"><code>curl -X PATCH &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/:index (ResetConsumableUseCase)&#39;</code></pre>
+              <p class="curl-desc">Resets lastChangedAt / changeInterval / remainingKm → 0 for a single item.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-patch">PATCH</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/reset_all (ResetAllConsumablesUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-PATCH-_consumables_screen__add_consumable_consumables_screen_reset_all__ResetAllConsumablesUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-PATCH-_consumables_screen__add_consumable_consumables_screen_reset_all__ResetAllConsumablesUseCase_"><code>curl -X PATCH &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/reset_all (ResetAllConsumablesUseCase)&#39;</code></pre>
+              <p class="curl-desc">Zeroes numeric fields across all items while preserving item names and order.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-delete">DELETE</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/remove_all (RemoveAllConsumablesUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-DELETE-_consumables_screen__add_consumable_consumables_screen_remove_all__RemoveAllConsumablesUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-DELETE-_consumables_screen__add_consumable_consumables_screen_remove_all__RemoveAllConsumablesUseCase_"><code>curl -X DELETE &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/remove_all (RemoveAllConsumablesUseCase)&#39;</code></pre>
+              <p class="curl-desc">Clears consumable_box contents and empties Cubit controller arrays.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-patch">PATCH</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/reorder (ReorderConsumablesUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-PATCH-_consumables_screen__add_consumable_consumables_screen_reorder__ReorderConsumablesUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-PATCH-_consumables_screen__add_consumable_consumables_screen_reorder__ReorderConsumablesUseCase_"><code>curl -X PATCH &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/reorder (ReorderConsumablesUseCase)&#39;</code></pre>
+              <p class="curl-desc">Drag-to-reorder. Adjusts indices (oldIndex &lt; newIndex subtracts 1) and re-saves list to Hive, reorders Cubit controllers + focus nodes in parallel.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-patch">PATCH</span>
+                <code>/consumables_screen /add_consumable/consumables_screen/:index/name (UpdateConsumableNameUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-PATCH-_consumables_screen__add_consumable_consumables_screen__index_name__UpdateConsumableNameUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-PATCH-_consumables_screen__add_consumable_consumables_screen__index_name__UpdateConsumableNameUseCase_"><code>curl -X PATCH &#39;http://localhost/consumables_screen /add_consumable/consumables_screen/:index/name (UpdateConsumableNameUseCase)&#39;</code></pre>
+              <p class="curl-desc">Renames a single consumable. Backward-compat: handles both ConsumableModel and legacy Consumable (entity) records in old boxes.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/info/info (GetDashboardItemsUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_info_info__GetDashboardItemsUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_info_info__GetDashboardItemsUseCase_"><code>curl -X GET &#39;http://localhost/info/info (GetDashboardItemsUseCase)&#39;</code></pre>
+              <p class="curl-desc">DashboardScreen opens → InfoCubit.getDashboardItemsByCategory(context, category). DataSource reads AppLists plus in-app-context localized strings (hence ContextWrapper bridge). Renders image card grid.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/info/info/search?q= (SearchDashboardItemsUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_info_info_search_q___SearchDashboardItemsUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_info_info_search_q___SearchDashboardItemsUseCase_"><code>curl -X GET &#39;http://localhost/info/info/search?q= (SearchDashboardItemsUseCase)&#39;</code></pre>
+              <p class="curl-desc">On-screen search bar matches query to dashboard item title/description in current locale. InfoCubit rebuilds filtered list.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/info/info/sort (sortDashboardItems)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_info_info_sort__sortDashboardItems_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_info_info_sort__sortDashboardItems_"><code>curl -X GET &#39;http://localhost/info/info/sort (sortDashboardItems)&#39;</code></pre>
+              <p class="curl-desc">LocalDataSource.sortDashboardItems(items, sortBy) — stable sort by severity / category / title.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/my_cars/my_cars (GetAllCarsUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_my_cars_my_cars__GetAllCarsUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_my_cars_my_cars__GetAllCarsUseCase_"><code>curl -X GET &#39;http://localhost/my_cars/my_cars (GetAllCarsUseCase)&#39;</code></pre>
+              <p class="curl-desc">MyCarsScreen loads all saved vehicle cards via Cubit. Displays each car&#39;s logo, type, year, current km, active badge. Reorderable/manageable list.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-post">POST</span>
+                <code>/my_cars/my_cars (AddCarUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-POST-_my_cars_my_cars__AddCarUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-POST-_my_cars_my_cars__AddCarUseCase_"><code>curl -X POST &#39;http://localhost/my_cars/my_cars (AddCarUseCase)&#39;</code></pre>
+              <p class="curl-desc">Create new CarListItem: name, type, modelYear, currentKm, autogenerated UUID, isActive=true (if first car). Writes new entry to CarListItem Hive storage.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-delete">DELETE</span>
+                <code>/my_cars/my_cars/:id (DeleteCarUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-DELETE-_my_cars_my_cars__id__DeleteCarUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-DELETE-_my_cars_my_cars__id__DeleteCarUseCase_"><code>curl -X DELETE &#39;http://localhost/my_cars/my_cars/:id (DeleteCarUseCase)&#39;</code></pre>
+              <p class="curl-desc">Remove a specific car from roster. If deleted car was active, next available car becomes active.</p>
+            </div>
+            
+            <div class="curl-card">
+              <div class="curl-head">
+                <span class="method-pill method-get">GET</span>
+                <code>/my_cars/my_cars/active (GetActiveCarUseCase)</code>
+                <button class="copy-btn" onclick="copyText('curl-GET-_my_cars_my_cars_active__GetActiveCarUseCase_')">Copy</button>
+              </div>
+              <pre id="curl-GET-_my_cars_my_cars_active__GetActiveCarUseCase_"><code>curl -X GET &#39;http://localhost/my_cars/my_cars/active (GetActiveCarUseCase)&#39;</code></pre>
+              <p class="curl-desc">Returns the currently active CarListItem for injection into the CarInfo/Consumables modules. Cubit uses this at launch to hydrate the active Car cubit.</p>
+            </div>
+            
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>OpenAPI 3.0 JSON Spec</h3>
+          <button class="copy-btn" onclick="copyText('openapi-json-spec')">Copy Spec</button>
+        </div>
+        <pre id="openapi-json-spec" class="json-spec"><code>{
+  &quot;openapi&quot;: &quot;3.0.0&quot;,
+  &quot;info&quot;: {
+    &quot;title&quot;: &quot;CarNote — Architecture Dashboard&quot;,
+    &quot;version&quot;: &quot;2.0.0&quot;,
+    &quot;description&quot;: &quot;Flutter Clean Architecture Mobile App for Car Maintenance Tracking&quot;
+  },
+  &quot;servers&quot;: [],
+  &quot;paths&quot;: {
+    &quot;/ (Splash) /choose_language /onboarding/ (SplashScreen)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Initial route. Checks prefsBoolSeen + saved locale via LocaleCubit. Routes to /choose_language or /my_cars.&quot;,
+        &quot;operationId&quot;: &quot;get____Splash___choose_language__onboarding___SplashScreen_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/ (Splash) /choose_language /onboarding/choose_language&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;First-run language picker (AR flag / EN flag). Calls ChangeLangUseCase → persists to SharedPreferences → advances to /onboarding.&quot;,
+        &quot;operationId&quot;: &quot;get____Splash___choose_language__onboarding_choose_language&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/ (Splash) /choose_language /onboarding/onboarding&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;4-page smooth_page_indicator carousel explaining app features. Continue button routes to /car_info or /my_cars depending on first-time state.&quot;,
+        &quot;operationId&quot;: &quot;get____Splash___choose_language__onboarding_onboarding&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/car_info/car_info (SaveCarUseCase)&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;User taps Continue. CarCubit validates controllers → Car entity → CarModel → HiveDatabaseService.saveCarModel(). On success sets prefsBoolSeen → navigates to /consumables_screen.&quot;,
+        &quot;operationId&quot;: &quot;post__car_info_car_info__SaveCarUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/car_info/car_info (GetCarUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;CarInfoScreen init → Cubit loads CarModel from Hive via DataSource → populates carType/modelYear/currentKm TextFormFields. Cubit also used cross-module by Consumables screen.&quot;,
+        &quot;operationId&quot;: &quot;get__car_info_car_info__GetCarUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen (GetConsumablesUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;ConsumablesScreen loads the current active car&#39;s consumable list via Cubit. Initializes TextEditingControllers for each item (lastChangedAt / changeInterval / remainingKm). Displays reorderable list with bottom action buttons.&quot;,
+        &quot;operationId&quot;: &quot;get__consumables_screen__add_consumable_consumables_screen__GetConsumablesUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen (SaveConsumablesUseCase)&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;User taps Save: updates currentKm on active Car + writes all ConsumableModels via Repository → DataSource → HiveDatabaseService.saveConsumableModels(). BotToast &#39;Saved Successfully&#39; confirmation.&quot;,
+        &quot;operationId&quot;: &quot;post__consumables_screen__add_consumable_consumables_screen__SaveConsumablesUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/add_consumable (AddConsumableUseCase)&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Add new custom consumable: name + lastChangedAt + changeInterval. Validates non-empty fields, pushes to Hive list, appends new Cubit controllers/focus nodes, returns to list.&quot;,
+        &quot;operationId&quot;: &quot;post__consumables_screen__add_consumable_add_consumable__AddConsumableUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/:index (RemoveConsumableUseCase)&quot;: {
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Swiped / long-press to remove one item. Removes index from Hive list, trims controller arrays.&quot;,
+        &quot;operationId&quot;: &quot;delete__consumables_screen__add_consumable_consumables_screen__index__RemoveConsumableUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/:index (ResetConsumableUseCase)&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Resets lastChangedAt / changeInterval / remainingKm → 0 for a single item.&quot;,
+        &quot;operationId&quot;: &quot;patch__consumables_screen__add_consumable_consumables_screen__index__ResetConsumableUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/reset_all (ResetAllConsumablesUseCase)&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Zeroes numeric fields across all items while preserving item names and order.&quot;,
+        &quot;operationId&quot;: &quot;patch__consumables_screen__add_consumable_consumables_screen_reset_all__ResetAllConsumablesUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/remove_all (RemoveAllConsumablesUseCase)&quot;: {
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Clears consumable_box contents and empties Cubit controller arrays.&quot;,
+        &quot;operationId&quot;: &quot;delete__consumables_screen__add_consumable_consumables_screen_remove_all__RemoveAllConsumablesUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/reorder (ReorderConsumablesUseCase)&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Drag-to-reorder. Adjusts indices (oldIndex &lt; newIndex subtracts 1) and re-saves list to Hive, reorders Cubit controllers + focus nodes in parallel.&quot;,
+        &quot;operationId&quot;: &quot;patch__consumables_screen__add_consumable_consumables_screen_reorder__ReorderConsumablesUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/consumables_screen /add_consumable/consumables_screen/:index/name (UpdateConsumableNameUseCase)&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Renames a single consumable. Backward-compat: handles both ConsumableModel and legacy Consumable (entity) records in old boxes.&quot;,
+        &quot;operationId&quot;: &quot;patch__consumables_screen__add_consumable_consumables_screen__index_name__UpdateConsumableNameUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/info/info (GetDashboardItemsUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;DashboardScreen opens → InfoCubit.getDashboardItemsByCategory(context, category). DataSource reads AppLists plus in-app-context localized strings (hence ContextWrapper bridge). Renders image card grid.&quot;,
+        &quot;operationId&quot;: &quot;get__info_info__GetDashboardItemsUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/info/info/search?q= (SearchDashboardItemsUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;On-screen search bar matches query to dashboard item title/description in current locale. InfoCubit rebuilds filtered list.&quot;,
+        &quot;operationId&quot;: &quot;get__info_info_search_q___SearchDashboardItemsUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/info/info/sort (sortDashboardItems)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;LocalDataSource.sortDashboardItems(items, sortBy) — stable sort by severity / category / title.&quot;,
+        &quot;operationId&quot;: &quot;get__info_info_sort__sortDashboardItems_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/my_cars/my_cars (GetAllCarsUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;MyCarsScreen loads all saved vehicle cards via Cubit. Displays each car&#39;s logo, type, year, current km, active badge. Reorderable/manageable list.&quot;,
+        &quot;operationId&quot;: &quot;get__my_cars_my_cars__GetAllCarsUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/my_cars/my_cars (AddCarUseCase)&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Create new CarListItem: name, type, modelYear, currentKm, autogenerated UUID, isActive=true (if first car). Writes new entry to CarListItem Hive storage.&quot;,
+        &quot;operationId&quot;: &quot;post__my_cars_my_cars__AddCarUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/my_cars/my_cars/:id (DeleteCarUseCase)&quot;: {
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Remove a specific car from roster. If deleted car was active, next available car becomes active.&quot;,
+        &quot;operationId&quot;: &quot;delete__my_cars_my_cars__id__DeleteCarUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    },
+    &quot;/my_cars/my_cars/active (GetActiveCarUseCase)&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Returns the currently active CarListItem for injection into the CarInfo/Consumables modules. Cubit uses this at launch to hydrate the active Car cubit.&quot;,
+        &quot;operationId&quot;: &quot;get__my_cars_my_cars_active__GetActiveCarUseCase_&quot;,
+        &quot;security&quot;: [],
+        &quot;parameters&quot;: [],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful operation&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;components&quot;: {
+    &quot;schemas&quot;: {
+      &quot;Car&quot;: {
+        &quot;description&quot;: &quot;Car entity: type, modelYear, currentKm (CarModel Hive-adapted)&quot;
+      },
+      &quot;Consumable&quot;: {
+        &quot;description&quot;: &quot;Consumable item: id, name, lastChangedAt, changeInterval, remainingKm&quot;
+      },
+      &quot;DashboardItem&quot;: {
+        &quot;description&quot;: &quot;Dashboard light icon: category, image, title, description, advice, severity&quot;
+      },
+      &quot;CarListItem&quot;: {
+        &quot;description&quot;: &quot;Multi-car roster entry: id, name, type, modelYear, currentKm, createdAt, isActive&quot;
+      }
+    }
+  }
+}</code></pre>
+      </div>
+
+      
+      <div class="card">
+        <div class="card-header"><h3>Schemas</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Schema Name</th><th>Description</th></tr></thead>
+            <tbody>
+        <tr>
+          <td><strong>Car</strong></td>
+          <td>Car entity: type, modelYear, currentKm (CarModel Hive-adapted)</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Consumable</strong></td>
+          <td>Consumable item: id, name, lastChangedAt, changeInterval, remainingKm</td>
+        </tr>
+        
+        <tr>
+          <td><strong>DashboardItem</strong></td>
+          <td>Dashboard light icon: category, image, title, description, advice, severity</td>
+        </tr>
+        
+        <tr>
+          <td><strong>CarListItem</strong></td>
+          <td>Multi-car roster entry: id, name, type, modelYear, currentKm, createdAt, isActive</td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </section>
+    
+    <section id="section-permissions" class="section">
+      <h2 class="section-title">Permissions (RBAC)</h2>
+      <p class="section-desc">Mobile-only application — no RBAC roles. All data is device-local. &#39;Permissions&#39; here document Android/iOS runtime permissions the app requests.</p>
+
+      <div class="card">
+        <div class="card-header"><h3>Catalog (4 permissions)</h3></div>
+        <div class="chips-wrap"><span class="chip chip-perm">notifications:schedule</span> <span class="chip chip-perm">storage:read</span> <span class="chip chip-perm">storage:write</span> <span class="chip chip-perm">ads:load</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Permission Details & Mappings</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Slug</th><th>Module</th><th>Action</th><th>Endpoints</th><th>Admin Pages</th></tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td><code>notifications:schedule</code></td>
+          <td>Consumables</td>
+          <td><span class="chip chip-action">SCHEDULE</span></td>
+          <td><span class="method-pill method-post">POST</span> <code>/consumables_screen (SaveConsumablesUseCase)</code></td>
+          <td><span class="chip">Notification Permission Dialog (Android 13+ POST_NOTIFICATIONS)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>storage:write</code></td>
+          <td>Consumables / MyCars</td>
+          <td><span class="chip chip-action">EXPORT</span></td>
+          <td><span class="method-pill method-post">POST</span> <code>FileServiceImpl.export()</code></td>
+          <td><span class="chip">Export Data (file_saver plugin storage)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>storage:read</code></td>
+          <td>Info (Dashboard Lights)</td>
+          <td><span class="chip chip-action">READ</span></td>
+          <td><span class="method-pill method-get">GET</span> <code>/info (GetDashboardItemsUseCase)</code></td>
+          <td><span class="chip">AssetManager — PNG/SVG asset bundles</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>ads:load</code></td>
+          <td>All Screens</td>
+          <td><span class="chip chip-action">LOAD</span></td>
+          <td><span class="method-pill method-get">GET</span> <code>BannerAdWidget (AdMob)</code></td>
+          <td><span class="chip">google_mobile_ads — MobileAds init in main.dart</span></td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+    <section id="section-sql-queries" class="section">
+      <h2 class="section-title">SQL Queries / Storage Operations</h2>
+      <p class="section-desc">Catalog of data-access operations mapped to repository methods and consumers. For this mobile project, Hive NoSQL box operations are documented in place of SQL.</p>
+      <div>
+        <div class="card sql-card" id="sql-q-car-save">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Save Active Car (Hive box put)</h4>
+              <p class="muted">Module: <strong>Car Information</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-car-save')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/car_info/data/data_sources/car_local_data_source.dart → lib/src/core/services/database/hive_database_service.dart</code></div>
+            <div><strong>Function:</strong> <code>HiveDatabaseService.saveCarModel(CarModel carModel)</code></div>
+            <div><strong>Tables:</strong> <span class="chip">car_box (Hive Box&lt;CarModel&gt;)</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-post">POST</span> <code>/car_info (SaveCarUseCase)</code><br/><span class="method-pill method-post">POST</span> <code>/consumables_screen (SaveConsumablesUseCase — updates car.currentKm)</code></div>
+          </div>
+          <p class="sql-purpose">Persist (or overwrite) the single active car record. Keyed by AppKeys.carBox literal. Used on /car_info Continue, and implicitly by SaveConsumablesUseCase which updates currentKm on the car record before persisting consumables.</p>
+          <pre id="sql-q-car-save" class="sql-pre"><code class="language-sql">Hive.box&lt;CarModel&gt;(&#39;car_box&#39;).put(AppKeys.carBox, carModel);
+// Equivalent pseudo-SQL:
+// UPSERT INTO car_box (key, type, modelYear, currentKm)
+//   VALUES (&#39;car_data&#39;, :type, :modelYear, :currentKm);</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-car-get">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Read Active Car</h4>
+              <p class="muted">Module: <strong>Car Information</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-car-get')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/core/services/database/hive_database_service.dart</code></div>
+            <div><strong>Function:</strong> <code>HiveDatabaseService.getCarModel() → CarModel?</code></div>
+            <div><strong>Tables:</strong> <span class="chip">car_box</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>/car_info (GetCarUseCase)</code><br/><span class="method-pill method-get">GET</span> <code>/consumables_screen (ConsumablesCubit init)</code></div>
+          </div>
+          <p class="sql-purpose">Hydrate CarInfoScreen TextFormFields on build, and provide currentKm to ConsumablesCubit&#39;s calculations.</p>
+          <pre id="sql-q-car-get" class="sql-pre"><code class="language-sql">SELECT type, modelYear, currentKm FROM car_box WHERE key = &#39;car_data&#39; LIMIT 1;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-consumable-save-all">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Persist All Consumables</h4>
+              <p class="muted">Module: <strong>Consumables</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-consumable-save-all')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/core/services/database/hive_database_service.dart</code></div>
+            <div><strong>Function:</strong> <code>HiveDatabaseService.saveConsumableModels(List&lt;ConsumableModel&gt;)</code></div>
+            <div><strong>Tables:</strong> <span class="chip">consumable_box (Hive Box&lt;List&gt; stores List&lt;ConsumableModel&gt;)</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-post">POST</span> <code>/consumables_screen (SaveConsumablesUseCase)</code><br/><span class="method-pill method-post">POST</span> <code>/add_consumable (AddConsumableUseCase)</code><br/><span class="method-pill method-delete">DELETE</span> <code>/consumables_screen/:index (RemoveConsumableUseCase)</code><br/><span class="method-pill method-patch">PATCH</span> <code>/consumables_screen/reorder (ReorderConsumablesUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">Whole-list replacement update. Used by SaveConsumablesUseCase (batch write from form controllers) and internally by add/remove/reorder/single-reset ops that rebuild list then re-save.</p>
+          <pre id="sql-q-consumable-save-all" class="sql-pre"><code class="language-sql">// Pseudo-SQL (NoSQL whole-value replace)
+UPSERT INTO consumable_box (key, value)
+  VALUES (&#39;consumable_list&#39;, :jsonArrayOfConsumableModels);</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-consumable-get-all">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Read All Consumables</h4>
+              <p class="muted">Module: <strong>Consumables</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-consumable-get-all')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/core/services/database/hive_database_service.dart</code></div>
+            <div><strong>Function:</strong> <code>HiveDatabaseService.getConsumableModels() → List&lt;ConsumableModel&gt;</code></div>
+            <div><strong>Tables:</strong> <span class="chip">consumable_box</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>/consumables_screen (GetConsumablesUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">Fetch the ordered list shown on /consumables_screen. Also called before add/remove to get current length.</p>
+          <pre id="sql-q-consumable-get-all" class="sql-pre"><code class="language-sql">SELECT json_array_elements(value) FROM consumable_box WHERE key = &#39;consumable_list&#39;;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-consumable-seed-defaults">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Seed Default Consumables (First-Run)</h4>
+              <p class="muted">Module: <strong>Consumables</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-consumable-seed-defaults')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/core/services/database/hive_database_service.dart</code></div>
+            <div><strong>Function:</strong> <code>HiveDatabaseService._initializeDefaultConsumables()</code></div>
+            <div><strong>Tables:</strong> <span class="chip">consumable_box</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>main() → DatabaseService.init() → _initializeDefaultConsumables</code></div>
+          </div>
+          <p class="sql-purpose">When prefsBoolListAdded is null (truly first run), seed box with AppLists.consumablesEnglishList[i] + AppLists.consumablesArabicList[i] concatenated names; zeros for numerics.</p>
+          <pre id="sql-q-consumable-seed-defaults" class="sql-pre"><code class="language-sql">INSERT INTO consumable_box (key, value) VALUES (&#39;consumable_list&#39;, :seededArray);
+UPDATE shared_preferences SET value=&#39;true&#39; WHERE key=&#39;prefsBoolListAdded&#39;;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-carlistitem-insert">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Add CarListItem (Multi-Car roster)</h4>
+              <p class="muted">Module: <strong>My Cars</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-carlistitem-insert')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/my_cars/data/data_sources/my_cars_local_data_source.dart → HiveDatabaseService</code></div>
+            <div><strong>Function:</strong> <code>MyCarsLocalDataSourceImpl.addCar(CarListItem)</code></div>
+            <div><strong>Tables:</strong> <span class="chip">my_cars_box (CarListItemModel Hive box)</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-post">POST</span> <code>/my_cars (AddCarUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">Insert a new CarListItem into the user&#39;s multi-vehicle roster. Sets isActive=true when roster was empty.</p>
+          <pre id="sql-q-carlistitem-insert" class="sql-pre"><code class="language-sql">INSERT INTO my_cars_box (id, name, type, modelYear, currentKm, createdAt, lastUpdated, isActive)
+  VALUES (:uuid, :name, :type, :yr, :km, NOW(), NOW(), :active);</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-carlistitem-getall">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Get All CarListItems</h4>
+              <p class="muted">Module: <strong>My Cars</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-carlistitem-getall')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/my_cars/data/data_sources/my_cars_local_data_source.dart</code></div>
+            <div><strong>Function:</strong> <code>MyCarsLocalDataSourceImpl.getAllCars() → List&lt;CarListItem&gt;</code></div>
+            <div><strong>Tables:</strong> <span class="chip">my_cars_box</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>/my_cars (GetAllCarsUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">MyCarsScreen data hydration.</p>
+          <pre id="sql-q-carlistitem-getall" class="sql-pre"><code class="language-sql">SELECT id, name, type, modelYear, currentKm, isActive, lastUpdated FROM my_cars_box ORDER BY lastUpdated DESC;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-lang-prefs-write">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Persist Locale (SharedPreferences)</h4>
+              <p class="muted">Module: <strong>Intro / Localization</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-lang-prefs-write')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/intro/data/data_sources/lang_local_data_source.dart</code></div>
+            <div><strong>Function:</strong> <code>LangLocalDataSourceImpl.changeLang(String langCode)</code></div>
+            <div><strong>Tables:</strong> <span class="chip">SharedPreferences (locale key)</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-post">POST</span> <code>/choose_language (ChangeLangUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">ChangeLangUseCase delegates here. Writes &#39;ar&#39; or &#39;en&#39; so next launch skips language selector and loads correct AppLocalizations.</p>
+          <pre id="sql-q-lang-prefs-write" class="sql-pre"><code class="language-sql">UPDATE shared_preferences SET value=:code WHERE key=&#39;app_locale&#39;;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-lang-prefs-read">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Load Saved Locale</h4>
+              <p class="muted">Module: <strong>Intro / Localization</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-lang-prefs-read')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/intro/data/data_sources/lang_local_data_source.dart</code></div>
+            <div><strong>Function:</strong> <code>LangLocalDataSourceImpl.getSavedLang() → String</code></div>
+            <div><strong>Tables:</strong> <span class="chip">SharedPreferences</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>main() → LocaleCubit initial load (GetSavedLangUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">App start. GetSavedLangUseCase → LocaleCubit → updates MaterialApp locale.</p>
+          <pre id="sql-q-lang-prefs-read" class="sql-pre"><code class="language-sql">SELECT value FROM shared_preferences WHERE key=&#39;app_locale&#39; LIMIT 1;</code></pre>
+        </div>
+        
+        <div class="card sql-card" id="sql-q-dashboard-search">
+          <div class="sql-head">
+            <div>
+              <h4>📝 Dashboard Items In-Memory Search</h4>
+              <p class="muted">Module: <strong>Dashboard Info</strong></p>
+            </div>
+            <button class="copy-btn" onclick="copyText('sql-q-dashboard-search')">Copy SQL</button>
+          </div>
+          <div class="sql-meta">
+            <div><strong>File:</strong> <code>lib/src/features/info/data/data_sources/info_local_data_source.dart</code></div>
+            <div><strong>Function:</strong> <code>InfoLocalDataSource.searchDashboardItems(context, query)</code></div>
+            <div><strong>Tables:</strong> <span class="chip">AppLists.* (in-memory list)</span></div>
+            <div><strong>Endpoints:</strong> <span class="method-pill method-get">GET</span> <code>/info/search?q= (SearchDashboardItemsUseCase)</code></div>
+          </div>
+          <p class="sql-purpose">Case-insensitive substring match across localized DashboardItem.title/description. Rebuilds Cubit list.</p>
+          <pre id="sql-q-dashboard-search" class="sql-pre"><code class="language-sql">SELECT * FROM dashboard_items
+  WHERE LOWER(title) LIKE &#39;%&#39; || LOWER(:q) || &#39;%&#39;
+     OR LOWER(description) LIKE &#39;%&#39; || LOWER(:q) || &#39;%&#39;;</code></pre>
+        </div>
+        </div>
+    </section>
+    
+    <section id="section-infrastructure" class="section">
+      <h2 class="section-title">Infrastructure & Dependencies</h2>
+      <p class="section-desc">External services, SDKs, and runtime dependencies used by the application.</p>
+      <div class="infra-grid">
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #ef4444">
+            <div class="infra-icon" style="background:#ef444422;color:#ef4444">
+              🗄️
+            </div>
+            <div class="infra-meta">
+              <h4>Hive NoSQL Database (on-device)</h4>
+              <p class="muted">Lightweight on-device key-value NoSQL database. Stores Car records, Consumable tracking lists, CarListItem multi-car roster, and cached Dashboard symbol metadata. Uses path_provider for document directory.</p>
+              <div class="infra-tags">
+                <span class="chip">database</span>
+                
+                <span class="chip">image: hive:2.2.3</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>Type-safe adapters via hive_generator</li><li>CarModel (typeId:1) → Hive box &#39;car_box&#39;</li><li>ConsumableModel (typeId:2) → Hive box &#39;consumable_box&#39;</li><li>DashboardItemModel (typeId:3) → Info module cache</li><li>CarListItemModel (typeId:4) → My Cars roster</li><li>Async openBox() bootstrap at app start</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #ef4444">
+            <div class="infra-icon" style="background:#ef444422;color:#ef4444">
+              🗄️
+            </div>
+            <div class="infra-meta">
+              <h4>SharedPreferences (User Settings)</h4>
+              <p class="muted">NSUserDefaults (iOS) / SharedPreferences (Android) wrapper for small user flags and locale persistence.</p>
+              <div class="infra-tags">
+                <span class="chip">database</span>
+                
+                <span class="chip">image: shared_preferences:2.5.3</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>prefsBoolSeen — Onboarding completion flag</li><li>prefsBoolListAdded — Default consumables seed flag</li><li>Saved locale code (ar / en)</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #a855f7">
+            <div class="infra-icon" style="background:#a855f722;color:#a855f7">
+              ⏱️
+            </div>
+            <div class="infra-meta">
+              <h4>Awesome Notifications SDK</h4>
+              <p class="muted">Local notification scheduler. Reminds users when vehicle consumables approach their change interval (based on remainingKm estimates).</p>
+              <div class="infra-tags">
+                <span class="chip">uptime</span>
+                
+                <span class="chip">image: awesome_notifications:0.10.1</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>Notification channels initialization</li><li>Scheduled kilometer-based reminders</li><li>NotificationServiceImpl (GetIt-registered)</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #ec4899">
+            <div class="infra-icon" style="background:#ec489922;color:#ec4899">
+              📊
+            </div>
+            <div class="infra-meta">
+              <h4>Google Mobile Ads (AdMob)</h4>
+              <p class="muted">Banner ad placements on core screens. MobileAds.instance.initialize() called in main().</p>
+              <div class="infra-tags">
+                <span class="chip">monitoring</span>
+                
+                <span class="chip">image: google_mobile_ads:6.0.0</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>BannerAdWidget reusable component</li><li>Inline ad cards on dashboard flows</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #14b8a6">
+            <div class="infra-icon" style="background:#14b8a622;color:#14b8a6">
+              📝
+            </div>
+            <div class="infra-meta">
+              <h4>FileSaver (Export/Backup)</h4>
+              <p class="muted">Export user data (car history, consumable logs) to device storage.</p>
+              <div class="infra-tags">
+                <span class="chip">logging</span>
+                
+                <span class="chip">image: file_saver:0.3.0</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>FileServiceImpl registered in DI container</li><li>Export to device downloads directory</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #0ea5e9">
+            <div class="infra-icon" style="background:#0ea5e922;color:#0ea5e9">
+              🌐
+            </div>
+            <div class="infra-meta">
+              <h4>GetIt Service Locator (DI Container)</h4>
+              <p class="muted">Dependency injection container. Registers Cubits (factory), UseCases (lazySingleton), Repositories, DataSources, Core Services, and SharedPreferences.</p>
+              <div class="infra-tags">
+                <span class="chip">proxy</span>
+                
+                <span class="chip">image: get_it:8.0.3</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>injection_container.dart contains full module registrations</li><li>5 feature init functions + core + external</li><li>validateDependencies() check function</li></ul>
+        </div>
+        
+        <div class="card infra-card">
+          <div class="infra-head" style="border-left:5px solid #14b8a6">
+            <div class="infra-icon" style="background:#14b8a622;color:#14b8a6">
+              📝
+            </div>
+            <div class="infra-meta">
+              <h4>Tutorial Coach Mark</h4>
+              <p class="muted">First-run app tour highlighting key UI elements.</p>
+              <div class="infra-tags">
+                <span class="chip">logging</span>
+                
+                <span class="chip">image: tutorial_coach_mark:1.3.0</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list"><li>AppTourService (feature-discover overlay)</li></ul>
+        </div>
+        </div>
+    </section>
+    
+    <section id="section-core-layer" class="section">
+      <h2 class="section-title">Core Layer</h2>
+      <p class="section-desc">Cross-cutting library used by all 5 feature modules. Structured as: services (behavioral classes), utils (constants &amp; helpers), widgets (reusable UI), plus config (themes/routes/i18n).</p>
+      
+        <div class="card">
+          <div class="card-header"><h3>🛠️ Services</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>File</th><th>Description</th></tr></thead>
+              <tbody>
+            <tr>
+              <td><strong>DatabaseService (abstract)</strong></td>
+              <td><code>lib/src/core/services/database/database_service.dart</code></td>
+              <td>Repository-facing interface for Hive persistence operations on CarModel / ConsumableModel / CarListItemModel.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>HiveDatabaseService</strong></td>
+              <td><code>lib/src/core/services/database/hive_database_service.dart</code></td>
+              <td>Concrete implementation. Registers 4 Hive adapters, opens boxes, seeds defaults, exposes CRUD methods.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>NotificationService (abstract)</strong></td>
+              <td><code>lib/src/core/services/notification/notification_service.dart</code></td>
+              <td>Schedule cancel, permission-check abstraction over awesome_notifications.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>NotificationServiceImpl</strong></td>
+              <td><code>lib/src/core/services/notification/notification_service_impl.dart</code></td>
+              <td>Concrete scheduler; kilometer-approaching reminders triggered via SaveConsumablesUseCase.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>NotificationsHelper</strong></td>
+              <td><code>lib/src/core/services/notification/notifications_helper.dart</code></td>
+              <td>Static bootstrap. Called in main() before runApp to create channels.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>FileService (abstract)</strong></td>
+              <td><code>lib/src/core/services/file/file_service.dart</code></td>
+              <td>Export/save user data.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>FileServiceImpl</strong></td>
+              <td><code>lib/src/core/services/file/file_service_impl.dart</code></td>
+              <td>Uses file_saver package to write exports to device filesystem.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>DialogHelper</strong></td>
+              <td><code>lib/src/core/services/dialogs/dialog_helper.dart</code></td>
+              <td>Reusable alert/confirm/warning dialog builders for use cases.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AnimationHelper</strong></td>
+              <td><code>lib/src/core/services/animations/animation_helper.dart</code></td>
+              <td>Curves, tweens and staggered-animation builders for flutter_staggered_animations integration.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppTourService</strong></td>
+              <td><code>lib/src/core/services/app_tutorial/app_tour_service.dart</code></td>
+              <td>Wraps tutorial_coach_mark. Sequence of targets for new users on /consumables_screen.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>FormValidation</strong></td>
+              <td><code>lib/src/core/services/form_validation/form_validation.dart</code></td>
+              <td>Validator pipeline. Combines ValidationItem list (error/value). Used by car_info_text_form_field and consumable_name_text_field.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>ValidationItem</strong></td>
+              <td><code>lib/src/core/services/form_validation/validation_item.dart</code></td>
+              <td>Value/error pair tuple for ChangeNotifier-based form field state.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </div>
+        
+      
+        <div class="card">
+          <div class="card-header"><h3>🧰 Utilities</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>File</th><th>Description</th></tr></thead>
+              <tbody>
+            <tr>
+              <td><strong>AppColors</strong></td>
+              <td><code>lib/src/core/utils/app_colors.dart</code></td>
+              <td>Material Design palette constants: primarySwatch, error, custom brand accent.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppKeys</strong></td>
+              <td><code>lib/src/core/utils/app_keys.dart</code></td>
+              <td>Literal string keys: Hive box names (&#39;car_box&#39;, &#39;consumable_box&#39;), SharedPreferences keys (&#39;prefsBoolSeen&#39;, &#39;prefsBoolListAdded&#39;).</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppLists</strong></td>
+              <td><code>lib/src/core/utils/app_lists.dart</code></td>
+              <td>Seeded default consumables names in English/Arabic parallel arrays, dashboard light categories.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppStrings / AppTexts</strong></td>
+              <td><code>lib/src/core/utils/app_strings.dart</code></td>
+              <td>Context-aware localized string helper getters: dataSavedSuccessfully, somethingWentWrong, etc.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppDimens / AppNums</strong></td>
+              <td><code>lib/src/core/utils/app_dimens.dart</code></td>
+              <td>Padding, radii, animation duration numeric constants.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppIds</strong></td>
+              <td><code>lib/src/core/utils/app_ids.dart</code></td>
+              <td>AdMob ad unit IDs (banner, interstitial), Hive typeId values.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AppInputBorders</strong></td>
+              <td><code>lib/src/core/utils/app_input_borders.dart</code></td>
+              <td>OutlineInputBorder factories shared across text field themes.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>AssetManager</strong></td>
+              <td><code>lib/src/core/utils/asset_manager.dart</code></td>
+              <td>String paths to images/onboarding/dashboard_lights assets.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>MediaQueryValues (extension)</strong></td>
+              <td><code>lib/src/core/extensions/media_query_values.dart</code></td>
+              <td>BuildContext.screenHeight / .screenWidth / .textScaleFactor getters.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>StringHelper (extension)</strong></td>
+              <td><code>lib/src/core/extensions/string_helper.dart</code></td>
+              <td>removeThousandSeparator() and toThousands() formatter helpers.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </div>
+        
+      
+        <div class="card">
+          <div class="card-header"><h3>🎨 Widgets</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>File</th><th>Description</th></tr></thead>
+              <tbody>
+            <tr>
+              <td><strong>AnimatedButton / AnimatedButtonWithIcon / AnimatedIconButton</strong></td>
+              <td><code>lib/src/core/widgets/buttons/</code></td>
+              <td>Tap-scale ElevatedButton wrappers. Used by every &#39;Continue / Save / Add&#39; flow.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>CustomTextFormField + ConsumableNameTextField</strong></td>
+              <td><code>lib/src/core/widgets/text_fields/</code></td>
+              <td>Shared InputDecoration, locale-aware textDirection, validator wiring via FormValidation.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>WarningDialog</strong></td>
+              <td><code>lib/src/core/widgets/dialogs/warning_dialog.dart</code></td>
+              <td>Confirm destructive action (removeAll, delete car). Animates in with scale.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>CustomProgressIndicator</strong></td>
+              <td><code>lib/src/core/widgets/indicators/custom_progress_indictor.dart</code></td>
+              <td>Themed CircularProgressIndicator used during database writes.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>LogoWidget</strong></td>
+              <td><code>lib/src/core/widgets/logo/logo_widget.dart</code></td>
+              <td>Asset image + app title in a hero, used on /splash and /my_cars screens.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>BannerAdWidget</strong></td>
+              <td><code>lib/src/core/widgets/ads/banner_ad_widget.dart</code></td>
+              <td>google_mobile_ads AdWidget wrapper with adaptive size + automatic fallback to empty SizedBox.</td>
+            </tr>
+            
+            <tr>
+              <td><strong>TitleText</strong></td>
+              <td><code>lib/src/core/widgets/texts/title_text.dart</code></td>
+              <td>HeadlineMedium-styled title builder used in onboarding and dialogs.</td>
+            </tr>
+            </tbody>
+            </table>
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="section-request-pipeline" class="section">
+      <h2 class="section-title">Request Pipeline / Feature Flow</h2>
+      <p class="section-desc">Clean Architecture user-flow for each feature. Flutter UI (Widget) → Cubit (BLoC state emitter) → UseCase (single-responsibility) → Repository (interface) → DataSource (impl) → DatabaseService (Hive).</p>
+      
+    <div class="card diagram-card">
+      <div class="card-header">
+        <h3>Clean Architecture Flow</h3>
+        
+      </div>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+flowchart LR
+  pres_widget["UI (Widget/Screen)"]
+  pres_cubit["Cubit (State Management)"]
+  dom_usecase["UseCase (Domain Action)"]
+  dom_repo["Repository Interface"]
+  data_repo_impl["Repository Impl (Entity↔Model)"]
+  data_ds["LocalDataSource"]
+  core_db["DatabaseService (Hive I/O)"]
+  pres_widget --> pres_cubit
+  pres_cubit --> dom_usecase
+  dom_usecase --> dom_repo
+  dom_repo --> data_repo_impl
+  data_repo_impl --> data_ds
+  data_ds --> core_db
+  style pres_widget fill:#0ea5e922,stroke:#0ea5e9,stroke-width:2px
+  style pres_cubit fill:#6366f122,stroke:#6366f1,stroke-width:2px
+  style dom_usecase fill:#10b98122,stroke:#10b981,stroke-width:2px
+  style dom_repo fill:#14b8a622,stroke:#14b8a6,stroke-width:2px
+  style data_repo_impl fill:#f59e0b22,stroke:#f59e0b,stroke-width:2px
+  style data_ds fill:#ef444422,stroke:#ef4444,stroke-width:2px
+  style core_db fill:#8b5cf622,stroke:#8b5cf6,stroke-width:2px
+        </pre>
+      </div>
+    </div>
+    
+      <div class="card">
+        <div class="card-header"><h3>Feature Execution Paths</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Feature</th><th>Trigger</th><th>Layers Traversed</th></tr></thead>
+            <tbody>
+        <tr>
+          <td><strong>Save Active Car Info</strong></td>
+          <td>User taps &#39;Continue&#39; on /car_info</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">CarInfoScreen → ContinueButton onPressed()</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">CarCubit.saveCar() → calls SaveCarUseCase → emits success state → BotToast</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">SaveCarUseCase.call(car) → CarRepository.save()</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">CarRepository.save() (abstract)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">CarRepositoryImpl: Car → CarModel.fromEntity() → CarLocalDataSource.save()</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">CarLocalDataSourceImpl.saveCarModel() → DatabaseService.saveCarModel()</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">HiveDatabaseService: await _carBox.put(AppKeys.carBox, carModel); return != null</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>List Consumables &amp; Compute Remaining</strong></td>
+          <td>User navigates to /consumables_screen</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">ConsumablesScreen (initState)</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">ConsumableCubit.getConsumables() → emits ConsumablesSuccess(list). Also cross-calls GetCarUseCase to populate currentKm in AppBar.</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">GetConsumablesUseCase.call() → ConsumableRepository.getConsumables()</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">ConsumableRepository (interface)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">ConsumableRepositoryImpl: List&lt;ConsumableModel&gt; → model.toEntity() map</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">ConsumableLocalDataSourceImpl.getConsumables() → db.getConsumableModels()</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">HiveDatabaseService: _consumableBox.get(AppKeys.consumableBox) → List&lt;ConsumableModel&gt; cast</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>Add Custom Consumable Item</strong></td>
+          <td>User fills form on /add_consumable and taps Add</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">AddConsumableScreen &#39;Add&#39; Button → validates name/lastChangedAt/changeInterval controllers</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">ConsumableCubit.addConsumable(Consumable) → returns bool; if true Navigator.pop</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">AddConsumableUseCase.call(Consumable) → ConsumableRepository.add()</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">ConsumableRepository.add(Consumable)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">ConsumableRepositoryImpl: Consumable → ConsumableModel.fromEntity() → delegate to DS</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">ConsumableLocalDataSourceImpl.addConsumable → db.addConsumableModel()</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">HiveDatabaseService: get list → ConsumableModel(id=length) append → saveConsumableModels(list)</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>Change App Locale</strong></td>
+          <td>User taps &#39;Continue&#39; on /choose_language after picking AR/EN flag</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">LanguageSelectionWidget → onLocaleChanged callback → ContinueButton</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">LocaleCubit.changeLang(code) → call usecase → emit LocaleState with Locale(code) → App rebuilds via BlocProvider</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">ChangeLangUseCase.call(&#39;ar&#39;|&#39;en&#39;) → LangRepository.changeLang()</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">LangRepository (interface)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">LangRepositoryImpl: passes code → LangLocalDataSource.changeLang()</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">LangLocalDataSourceImpl(sharedPreferences) → write locale code</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">SharedPreferences.setString(&#39;app_locale&#39;, code)</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>Dashboard Lights Search</strong></td>
+          <td>User types in /info search bar</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">DashboardScreen AppBar search TextField onChanged → debounced via Cubit</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">InfoCubit.search(q) → SearchDashboardItemsUseCase → InfoSuccess(filtered)</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">SearchDashboardItemsUseCase(query) → InfoRepository.searchDashboardItemsWithContext(context, q)</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">InfoRepository (interface — uses ContextWrapper bridge because info strings need AppLocalizations of BuildContext)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">InfoRepositoryContextWrapper.searchDashboardItemsWithContext → localDataSource.searchDashboardItems(context, query)</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">InfoLocalDataSourceImpl: iterate AppLists dashboard catalog, context.title(context) localization → substring match → List&lt;DashboardItem&gt;</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">In-memory reads. No Hive I/O in typical search path (seeded by static lists).</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>Add a new Car in My Cars</strong></td>
+          <td>User taps + on /my_cars → fills AddCar dialog → confirm</td>
+          <td><span class="chip chip-layer" style="background:#0ea5e922;border:1px solid #0ea5e9">MyCarsScreen → AddCarDialog → Confirm</span> → <span class="chip chip-layer" style="background:#6366f122;border:1px solid #6366f1">MyCarsCubit.addCar(CarListItem) → MyCarsAdded → MyCarsLoaded refreshed list</span> → <span class="chip chip-layer" style="background:#10b98122;border:1px solid #10b981">AddCarUseCase.call(CarListItem) → MyCarsRepository.add()</span> → <span class="chip chip-layer" style="background:#14b8a622;border:1px solid #14b8a6">MyCarsRepository (interface)</span> → <span class="chip chip-layer" style="background:#f59e0b22;border:1px solid #f59e0b">MyCarsRepositoryImpl: entity→CarListItemModel via fromEntity → DS</span> → <span class="chip chip-layer" style="background:#ef444422;border:1px solid #ef4444">MyCarsLocalDataSourceImpl.addCar(model) → DatabaseService persistence</span> → <span class="chip chip-layer" style="background:#8b5cf622;border:1px solid #8b5cf6">Hive box write for CarListItemModel (typeId:4) → read back via GetAllCarsUseCase on next screen state</span></td>
+        </tr>
+        </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Section navigation
+    function switchSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const sec = document.getElementById('section-' + id);
+      if (sec) sec.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-section="${id}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Copy helper
+    function copyText(id) {
+      const el = document.getElementById(id);
+      const txt = el ? (el.innerText || el.textContent) : '';
+      navigator.clipboard.writeText(txt).then(() => {
+        const btns = document.querySelectorAll('button');
+        btns.forEach(b => {
+          if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(id)) {
+            const old = b.innerText;
+            b.innerText = 'Copied!';
+            setTimeout(() => b.innerText = old, 1500);
+          }
+        });
+      });
+    }
+
+    // Mermaid init
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
+      });
+    }
+
+    // Highlight.js
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(block => {
+        try { hljs.highlightElement(block); } catch(e) {}
+      });
+    }
+
+    // Swagger UI
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {  }, 200);
+    });
+  </script>
+</body>
+</html>

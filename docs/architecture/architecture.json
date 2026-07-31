@@ -1,0 +1,817 @@
+{
+  "meta": {
+    "title": "CarNote — Architecture Dashboard",
+    "subtitle": "Flutter Clean Architecture Mobile App for Car Maintenance Tracking",
+    "version": "2.0.0",
+    "generatedAt": "2026-08-01",
+    "techStack": [
+      "Flutter 3.x",
+      "Dart SDK 2.18+",
+      "flutter_bloc (Cubit)",
+      "GetIt (DI)",
+      "Hive (Local NoSQL)",
+      "SharedPreferences",
+      "awesome_notifications",
+      "google_mobile_ads",
+      "JSON Serializable",
+      "path_provider",
+      "file_saver",
+      "tutorial_coach_mark",
+      "flutter_screenutil",
+      "dartz (Functional Either)",
+      "equatable",
+      "intl (i18n)"
+    ]
+  },
+  "workspaces": [
+    {
+      "id": "car-note-mobile",
+      "name": "car_note (lib/)",
+      "type": "frontend",
+      "description": "Cross-platform Flutter mobile app. iOS + Android targets. Tracks car details, consumables (oil, filters, etc.), dashboard lights reference, and multi-car management with bilingual (AR/EN) support.",
+      "port": null,
+      "entrypoint": "lib/main.dart"
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "infra-hive",
+      "name": "Hive NoSQL Database (on-device)",
+      "type": "database",
+      "image": "hive:2.2.3",
+      "port": null,
+      "description": "Lightweight on-device key-value NoSQL database. Stores Car records, Consumable tracking lists, CarListItem multi-car roster, and cached Dashboard symbol metadata. Uses path_provider for document directory.",
+      "features": [
+        "Type-safe adapters via hive_generator",
+        "CarModel (typeId:1) → Hive box 'car_box'",
+        "ConsumableModel (typeId:2) → Hive box 'consumable_box'",
+        "DashboardItemModel (typeId:3) → Info module cache",
+        "CarListItemModel (typeId:4) → My Cars roster",
+        "Async openBox() bootstrap at app start"
+      ]
+    },
+    {
+      "id": "infra-sharedprefs",
+      "name": "SharedPreferences (User Settings)",
+      "type": "database",
+      "image": "shared_preferences:2.5.3",
+      "port": null,
+      "description": "NSUserDefaults (iOS) / SharedPreferences (Android) wrapper for small user flags and locale persistence.",
+      "features": [
+        "prefsBoolSeen — Onboarding completion flag",
+        "prefsBoolListAdded — Default consumables seed flag",
+        "Saved locale code (ar / en)"
+      ]
+    },
+    {
+      "id": "infra-notifications",
+      "name": "Awesome Notifications SDK",
+      "type": "uptime",
+      "image": "awesome_notifications:0.10.1",
+      "port": null,
+      "description": "Local notification scheduler. Reminds users when vehicle consumables approach their change interval (based on remainingKm estimates).",
+      "features": [
+        "Notification channels initialization",
+        "Scheduled kilometer-based reminders",
+        "NotificationServiceImpl (GetIt-registered)"
+      ]
+    },
+    {
+      "id": "infra-admob",
+      "name": "Google Mobile Ads (AdMob)",
+      "type": "monitoring",
+      "image": "google_mobile_ads:6.0.0",
+      "port": null,
+      "description": "Banner ad placements on core screens. MobileAds.instance.initialize() called in main().",
+      "features": [
+        "BannerAdWidget reusable component",
+        "Inline ad cards on dashboard flows"
+      ]
+    },
+    {
+      "id": "infra-file",
+      "name": "FileSaver (Export/Backup)",
+      "type": "logging",
+      "image": "file_saver:0.3.0",
+      "port": null,
+      "description": "Export user data (car history, consumable logs) to device storage.",
+      "features": [
+        "FileServiceImpl registered in DI container",
+        "Export to device downloads directory"
+      ]
+    },
+    {
+      "id": "infra-getit",
+      "name": "GetIt Service Locator (DI Container)",
+      "type": "proxy",
+      "image": "get_it:8.0.3",
+      "port": null,
+      "description": "Dependency injection container. Registers Cubits (factory), UseCases (lazySingleton), Repositories, DataSources, Core Services, and SharedPreferences.",
+      "features": [
+        "injection_container.dart contains full module registrations",
+        "5 feature init functions + core + external",
+        "validateDependencies() check function"
+      ]
+    },
+    {
+      "id": "infra-tutorial",
+      "name": "Tutorial Coach Mark",
+      "type": "logging",
+      "image": "tutorial_coach_mark:1.3.0",
+      "port": null,
+      "description": "First-run app tour highlighting key UI elements.",
+      "features": [
+        "AppTourService (feature-discover overlay)"
+      ]
+    }
+  ],
+  "dockerDiagram": {
+    "description": "No Docker topology — native mobile app. Data and state live on-device via Hive and SharedPreferences. The 'infrastructure' tab documents on-device services.",
+    "nodes": [],
+    "edges": []
+  },
+  "systemArchitectureDiagram": {
+    "description": "Clean Architecture: feature modules split into Presentation (Cubit/pages/widgets) → Domain (UseCases/repo interfaces/entities) → Data (Repository impls + local data sources + models). Core layer provides shared services.",
+    "subgraphs": [
+      {
+        "id": "layer_presentation",
+        "label": "Presentation Layer (lib/src/features/*/presentation)",
+        "nodes": [
+          {"id": "pres_car", "label": "CarInfo Cubit + Screens", "type": "frontend"},
+          {"id": "pres_cons", "label": "Consumables Cubit + Screens", "type": "frontend"},
+          {"id": "pres_info", "label": "Dashboard Info Cubit + Screen", "type": "frontend"},
+          {"id": "pres_intro", "label": "Intro/Locale Cubit + Screens", "type": "frontend"},
+          {"id": "pres_mycars", "label": "MyCars Cubit + Screen", "type": "frontend"}
+        ]
+      },
+      {
+        "id": "layer_domain",
+        "label": "Domain Layer (lib/src/features/*/domain)",
+        "nodes": [
+          {"id": "dom_usecases", "label": "16 Use Cases (CRUD operations)", "type": "app"},
+          {"id": "dom_entities", "label": "Car, Consumable, DashboardItem, CarListItem, OnboardingPage Entities", "type": "app"},
+          {"id": "dom_repos", "label": "5 Repository Interfaces (Car, Consumable, Info, MyCars, Lang)", "type": "app"}
+        ]
+      },
+      {
+        "id": "layer_data",
+        "label": "Data Layer (lib/src/features/*/data)",
+        "nodes": [
+          {"id": "data_repos", "label": "Repository Impls (5)", "type": "app"},
+          {"id": "data_ds", "label": "Local Data Sources (5): Car/Consumable/Info/MyCars/Lang", "type": "app"},
+          {"id": "data_models", "label": "Hive Models (4): CarModel, ConsumableModel, DashboardItemModel, CarListItemModel", "type": "database"}
+        ]
+      },
+      {
+        "id": "layer_core",
+        "label": "Core Layer (lib/src/core + lib/src/config)",
+        "nodes": [
+          {"id": "core_db", "label": "Hive DatabaseService + DatabaseHelper", "type": "database"},
+          {"id": "core_services", "label": "Notifications, File, Dialog, Animation, FormValidation, AppTutorial", "type": "app"},
+          {"id": "core_utils", "label": "AppColors, AppKeys, AppLists, AssetManager, Extensions", "type": "app"},
+          {"id": "core_widgets", "label": "Buttons, TextFields, Ads, Logo, Indicators, WarningDialog", "type": "frontend"},
+          {"id": "core_config", "label": "Routes (AppRoutes), Themes, Locale i18n (AR/EN)", "type": "frontend"}
+        ]
+      },
+      {
+        "id": "layer_external",
+        "label": "External / On-Device Infrastructure",
+        "nodes": [
+          {"id": "ext_hive", "label": "Hive Boxes (car_box, consumable_box)", "type": "database"},
+          {"id": "ext_prefs", "label": "SharedPreferences (flags, locale)", "type": "database"},
+          {"id": "ext_notif", "label": "Local Notifications (awesome_notifications)", "type": "uptime"},
+          {"id": "ext_ads", "label": "AdMob Banner Ads", "type": "monitoring"},
+          {"id": "ext_assets", "label": "Assets: Images, Fonts (ArabicTwo, ProductSans), Translations (AR/EN JSON)", "type": "app"}
+        ]
+      }
+    ],
+    "edges": [
+      {"from": "pres_car", "to": "dom_usecases", "label": "calls SaveCarUseCase / GetCarUseCase"},
+      {"from": "pres_cons", "to": "dom_usecases", "label": "calls 9 consumable use cases"},
+      {"from": "pres_info", "to": "dom_usecases", "label": "calls GetDashboardItems / Search"},
+      {"from": "pres_intro", "to": "dom_usecases", "label": "calls GetSavedLang / ChangeLang"},
+      {"from": "pres_mycars", "to": "dom_usecases", "label": "calls Add/Delete/GetAll/GetActive Car"},
+      {"from": "dom_usecases", "to": "dom_repos", "label": "invokes"},
+      {"from": "dom_repos", "to": "data_repos", "label": "implemented by"},
+      {"from": "data_repos", "to": "data_ds", "label": "delegates to"},
+      {"from": "data_ds", "to": "data_models", "label": "maps entity<->model"},
+      {"from": "data_ds", "to": "core_db", "label": "uses DatabaseService (Hive)"},
+      {"from": "data_models", "to": "ext_hive", "label": "persisted to Hive boxes"},
+      {"from": "pres_car", "to": "core_services", "label": "Dialogs, Notifications"},
+      {"from": "pres_cons", "to": "core_services", "label": "Notification scheduling"},
+      {"from": "pres_intro", "to": "ext_prefs", "label": "locale read/write"},
+      {"from": "core_db", "to": "ext_hive", "label": "wraps Hive.box()"},
+      {"from": "core_services", "to": "ext_notif", "label": "schedules"},
+      {"from": "core_services", "to": "ext_ads", "label": "renders banners"},
+      {"from": "core_config", "to": "ext_assets", "label": "uses translations, images, fonts"}
+    ]
+  },
+  "swaggerSchemas": {
+    "matchStatus": "Not Applicable (Native Mobile App — no HTTP API server). Feature flows are documented as 'screen routes' below.",
+    "openapi": "3.0.0",
+    "servedAt": "N/A (on-device Flutter Navigator 2.0 Routes)",
+    "securityScheme": "N/A — local-only app, no user auth",
+    "servers": [],
+    "schemas": [
+      {"name": "Car", "description": "Car entity: type, modelYear, currentKm (CarModel Hive-adapted)"},
+      {"name": "Consumable", "description": "Consumable item: id, name, lastChangedAt, changeInterval, remainingKm"},
+      {"name": "DashboardItem", "description": "Dashboard light icon: category, image, title, description, advice, severity"},
+      {"name": "CarListItem", "description": "Multi-car roster entry: id, name, type, modelYear, currentKm, createdAt, isActive"}
+    ]
+  },
+  "modules": [
+    {
+      "id": "mod-intro",
+      "name": "Intro / Localization (Onboarding)",
+      "basePath": "/ (Splash) /choose_language /onboarding",
+      "description": "App entry screens. First-run language selection (Arabic / English), 4-page onboarding flow, splash screen with deferred routing based on onboarding completion.",
+      "color": "#3b82f6",
+      "icon": "🌐",
+      "files": [
+        "lang_local_data_source.dart",
+        "lang_repository_impl.dart",
+        "lang_repository.dart",
+        "onboarding_page.dart",
+        "change_lang_use_case.dart",
+        "get_saved_lang_use_case.dart",
+        "locale_cubit.dart",
+        "locale_state.dart",
+        "language_selection_screen.dart",
+        "onboarding_screen.dart",
+        "splash_screen.dart"
+      ],
+      "permissions": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/ (SplashScreen)",
+          "auth": false,
+          "permission": null,
+          "description": "Initial route. Checks prefsBoolSeen + saved locale via LocaleCubit. Routes to /choose_language or /my_cars."
+        },
+        {
+          "method": "GET",
+          "path": "/choose_language",
+          "auth": false,
+          "permission": null,
+          "description": "First-run language picker (AR flag / EN flag). Calls ChangeLangUseCase → persists to SharedPreferences → advances to /onboarding."
+        },
+        {
+          "method": "GET",
+          "path": "/onboarding",
+          "auth": false,
+          "permission": null,
+          "description": "4-page smooth_page_indicator carousel explaining app features. Continue button routes to /car_info or /my_cars depending on first-time state."
+        }
+      ]
+    },
+    {
+      "id": "mod-car-info",
+      "name": "Car Information",
+      "basePath": "/car_info",
+      "description": "Capture and persist active car's details: type/name, model year, current kilometer reading. Feeds downstream Consumables calculations.",
+      "color": "#10b981",
+      "icon": "🚗",
+      "files": [
+        "car_local_data_source.dart",
+        "car_model.dart",
+        "car_model.g.dart",
+        "car_repository_impl.dart",
+        "car.dart (entity)",
+        "car_repository.dart",
+        "get_car_use_case.dart",
+        "save_car_use_case.dart",
+        "car_cubit.dart",
+        "car_state.dart",
+        "car_info_screen.dart"
+      ],
+      "permissions": [],
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/car_info (SaveCarUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "User taps Continue. CarCubit validates controllers → Car entity → CarModel → HiveDatabaseService.saveCarModel(). On success sets prefsBoolSeen → navigates to /consumables_screen."
+        },
+        {
+          "method": "GET",
+          "path": "/car_info (GetCarUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "CarInfoScreen init → Cubit loads CarModel from Hive via DataSource → populates carType/modelYear/currentKm TextFormFields. Cubit also used cross-module by Consumables screen."
+        }
+      ]
+    },
+    {
+      "id": "mod-consumables",
+      "name": "Consumables Tracking",
+      "basePath": "/consumables_screen /add_consumable",
+      "description": "Core module: track vehicle consumables (oil change, air filter, brake pads, etc.) with last-change km, change-interval km, and computed remaining km. Supports reorder, add custom items, reset single/all, remove, edit names, seed-defaults (bilingual).",
+      "color": "#f59e0b",
+      "icon": "🔧",
+      "files": [
+        "consumable_local_data_source.dart",
+        "consumable_model.dart",
+        "consumable_model.g.dart",
+        "consumable_repository_impl.dart",
+        "consumable.dart (entity)",
+        "consumable_repository.dart",
+        "add_consumable_use_case.dart",
+        "get_consumables_use_case.dart",
+        "remove_all_consumables_use_case.dart",
+        "remove_consumable_use_case.dart",
+        "reorder_consumables_use_case.dart",
+        "reset_all_consumables_use_case.dart",
+        "reset_consumable_use_case.dart",
+        "save_consumables_use_case.dart",
+        "update_consumable_name_use_case.dart",
+        "consumable_cubit.dart",
+        "consumable_state.dart",
+        "consumables_screen.dart",
+        "add_consumable.dart"
+      ],
+      "permissions": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/consumables_screen (GetConsumablesUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "ConsumablesScreen loads the current active car's consumable list via Cubit. Initializes TextEditingControllers for each item (lastChangedAt / changeInterval / remainingKm). Displays reorderable list with bottom action buttons."
+        },
+        {
+          "method": "POST",
+          "path": "/consumables_screen (SaveConsumablesUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "User taps Save: updates currentKm on active Car + writes all ConsumableModels via Repository → DataSource → HiveDatabaseService.saveConsumableModels(). BotToast 'Saved Successfully' confirmation."
+        },
+        {
+          "method": "POST",
+          "path": "/add_consumable (AddConsumableUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Add new custom consumable: name + lastChangedAt + changeInterval. Validates non-empty fields, pushes to Hive list, appends new Cubit controllers/focus nodes, returns to list."
+        },
+        {
+          "method": "DELETE",
+          "path": "/consumables_screen/:index (RemoveConsumableUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Swiped / long-press to remove one item. Removes index from Hive list, trims controller arrays."
+        },
+        {
+          "method": "PATCH",
+          "path": "/consumables_screen/:index (ResetConsumableUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Resets lastChangedAt / changeInterval / remainingKm → 0 for a single item."
+        },
+        {
+          "method": "PATCH",
+          "path": "/consumables_screen/reset_all (ResetAllConsumablesUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Zeroes numeric fields across all items while preserving item names and order."
+        },
+        {
+          "method": "DELETE",
+          "path": "/consumables_screen/remove_all (RemoveAllConsumablesUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Clears consumable_box contents and empties Cubit controller arrays."
+        },
+        {
+          "method": "PATCH",
+          "path": "/consumables_screen/reorder (ReorderConsumablesUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Drag-to-reorder. Adjusts indices (oldIndex < newIndex subtracts 1) and re-saves list to Hive, reorders Cubit controllers + focus nodes in parallel."
+        },
+        {
+          "method": "PATCH",
+          "path": "/consumables_screen/:index/name (UpdateConsumableNameUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Renames a single consumable. Backward-compat: handles both ConsumableModel and legacy Consumable (entity) records in old boxes."
+        }
+      ]
+    },
+    {
+      "id": "mod-info",
+      "name": "Dashboard Lights Reference (Info)",
+      "basePath": "/info",
+      "description": "Catalog of ~150 car dashboard warning/advisory/info indicator lights. Categorized (0=Info, 1=Advisory, 2=Warning). Bilingual icon set (PNG+SVG). Search + filter + sort. Uses context-aware InfoRepositoryContextWrapper.",
+      "color": "#8b5cf6",
+      "icon": "💡",
+      "files": [
+        "info_local_data_source.dart",
+        "dashboard_item_model.dart",
+        "dashboard_item_model.g.dart",
+        "info_repository_impl.dart",
+        "dashboard_item.dart (entity)",
+        "info_repository.dart",
+        "get_dashboard_items_use_case.dart",
+        "search_dashboard_items_use_case.dart",
+        "info_cubit.dart",
+        "info_state.dart",
+        "dashboard_screen.dart",
+        "dashboard_symbols_card.dart"
+      ],
+      "permissions": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/info (GetDashboardItemsUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "DashboardScreen opens → InfoCubit.getDashboardItemsByCategory(context, category). DataSource reads AppLists plus in-app-context localized strings (hence ContextWrapper bridge). Renders image card grid."
+        },
+        {
+          "method": "GET",
+          "path": "/info/search?q= (SearchDashboardItemsUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "On-screen search bar matches query to dashboard item title/description in current locale. InfoCubit rebuilds filtered list."
+        },
+        {
+          "method": "GET",
+          "path": "/info/sort (sortDashboardItems)",
+          "auth": false,
+          "permission": null,
+          "description": "LocalDataSource.sortDashboardItems(items, sortBy) — stable sort by severity / category / title."
+        }
+      ]
+    },
+    {
+      "id": "mod-my-cars",
+      "name": "My Cars (Multi-Car Management)",
+      "basePath": "/my_cars",
+      "description": "Manage multiple vehicle profiles. Add/delete cars, mark one active. Active car is the one consumed by CarInfo and Consumables screens. Allows switching tracked vehicle.",
+      "color": "#ef4444",
+      "icon": "🚙",
+      "files": [
+        "my_cars_local_data_source.dart",
+        "car_list_item_model.dart",
+        "car_list_item_model.g.dart",
+        "my_cars_repository_impl.dart",
+        "car_list_item.dart (entity)",
+        "my_cars_repository.dart",
+        "add_car_use_case.dart",
+        "delete_car_use_case.dart",
+        "get_active_car_use_case.dart",
+        "get_all_cars_use_case.dart",
+        "my_cars_cubit.dart",
+        "my_cars_state.dart",
+        "my_cars_screen.dart"
+      ],
+      "permissions": [],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/my_cars (GetAllCarsUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "MyCarsScreen loads all saved vehicle cards via Cubit. Displays each car's logo, type, year, current km, active badge. Reorderable/manageable list."
+        },
+        {
+          "method": "POST",
+          "path": "/my_cars (AddCarUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Create new CarListItem: name, type, modelYear, currentKm, autogenerated UUID, isActive=true (if first car). Writes new entry to CarListItem Hive storage."
+        },
+        {
+          "method": "DELETE",
+          "path": "/my_cars/:id (DeleteCarUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Remove a specific car from roster. If deleted car was active, next available car becomes active."
+        },
+        {
+          "method": "GET",
+          "path": "/my_cars/active (GetActiveCarUseCase)",
+          "auth": false,
+          "permission": null,
+          "description": "Returns the currently active CarListItem for injection into the CarInfo/Consumables modules. Cubit uses this at launch to hydrate the active Car cubit."
+        }
+      ]
+    }
+  ],
+  "permissions": {
+    "description": "Mobile-only application — no RBAC roles. All data is device-local. 'Permissions' here document Android/iOS runtime permissions the app requests.",
+    "catalog": [
+      "notifications:schedule",
+      "storage:read",
+      "storage:write",
+      "ads:load"
+    ],
+    "details": [
+      {
+        "slug": "notifications:schedule",
+        "module": "Consumables",
+        "action": "SCHEDULE",
+        "endpoints": [
+          {"method": "POST", "path": "/consumables_screen (SaveConsumablesUseCase)"}
+        ],
+        "adminPages": ["Notification Permission Dialog (Android 13+ POST_NOTIFICATIONS)"]
+      },
+      {
+        "slug": "storage:write",
+        "module": "Consumables / MyCars",
+        "action": "EXPORT",
+        "endpoints": [
+          {"method": "POST", "path": "FileServiceImpl.export()"}
+        ],
+        "adminPages": ["Export Data (file_saver plugin storage)"]
+      },
+      {
+        "slug": "storage:read",
+        "module": "Info (Dashboard Lights)",
+        "action": "READ",
+        "endpoints": [
+          {"method": "GET", "path": "/info (GetDashboardItemsUseCase)"}
+        ],
+        "adminPages": ["AssetManager — PNG/SVG asset bundles"]
+      },
+      {
+        "slug": "ads:load",
+        "module": "All Screens",
+        "action": "LOAD",
+        "endpoints": [
+          {"method": "GET", "path": "BannerAdWidget (AdMob)"}
+        ],
+        "adminPages": ["google_mobile_ads — MobileAds init in main.dart"]
+      }
+    ]
+  },
+  "sqlQueries": [
+    {
+      "id": "q-car-save",
+      "label": "Save Active Car (Hive box put)",
+      "module": "Car Information",
+      "file": "lib/src/features/car_info/data/data_sources/car_local_data_source.dart → lib/src/core/services/database/hive_database_service.dart",
+      "function": "HiveDatabaseService.saveCarModel(CarModel carModel)",
+      "tables": ["car_box (Hive Box<CarModel>)"],
+      "purpose": "Persist (or overwrite) the single active car record. Keyed by AppKeys.carBox literal. Used on /car_info Continue, and implicitly by SaveConsumablesUseCase which updates currentKm on the car record before persisting consumables.",
+      "sql": "Hive.box<CarModel>('car_box').put(AppKeys.carBox, carModel);\n// Equivalent pseudo-SQL:\n// UPSERT INTO car_box (key, type, modelYear, currentKm)\n//   VALUES ('car_data', :type, :modelYear, :currentKm);",
+      "endpoints": [
+        {"method": "POST", "path": "/car_info (SaveCarUseCase)"},
+        {"method": "POST", "path": "/consumables_screen (SaveConsumablesUseCase — updates car.currentKm)"}
+      ]
+    },
+    {
+      "id": "q-car-get",
+      "label": "Read Active Car",
+      "module": "Car Information",
+      "file": "lib/src/core/services/database/hive_database_service.dart",
+      "function": "HiveDatabaseService.getCarModel() → CarModel?",
+      "tables": ["car_box"],
+      "purpose": "Hydrate CarInfoScreen TextFormFields on build, and provide currentKm to ConsumablesCubit's calculations.",
+      "sql": "SELECT type, modelYear, currentKm FROM car_box WHERE key = 'car_data' LIMIT 1;",
+      "endpoints": [
+        {"method": "GET", "path": "/car_info (GetCarUseCase)"},
+        {"method": "GET", "path": "/consumables_screen (ConsumablesCubit init)"}
+      ]
+    },
+    {
+      "id": "q-consumable-save-all",
+      "label": "Persist All Consumables",
+      "module": "Consumables",
+      "file": "lib/src/core/services/database/hive_database_service.dart",
+      "function": "HiveDatabaseService.saveConsumableModels(List<ConsumableModel>)",
+      "tables": ["consumable_box (Hive Box<List> stores List<ConsumableModel>)"],
+      "purpose": "Whole-list replacement update. Used by SaveConsumablesUseCase (batch write from form controllers) and internally by add/remove/reorder/single-reset ops that rebuild list then re-save.",
+      "sql": "// Pseudo-SQL (NoSQL whole-value replace)\nUPSERT INTO consumable_box (key, value)\n  VALUES ('consumable_list', :jsonArrayOfConsumableModels);",
+      "endpoints": [
+        {"method": "POST", "path": "/consumables_screen (SaveConsumablesUseCase)"},
+        {"method": "POST", "path": "/add_consumable (AddConsumableUseCase)"},
+        {"method": "DELETE", "path": "/consumables_screen/:index (RemoveConsumableUseCase)"},
+        {"method": "PATCH", "path": "/consumables_screen/reorder (ReorderConsumablesUseCase)"}
+      ]
+    },
+    {
+      "id": "q-consumable-get-all",
+      "label": "Read All Consumables",
+      "module": "Consumables",
+      "file": "lib/src/core/services/database/hive_database_service.dart",
+      "function": "HiveDatabaseService.getConsumableModels() → List<ConsumableModel>",
+      "tables": ["consumable_box"],
+      "purpose": "Fetch the ordered list shown on /consumables_screen. Also called before add/remove to get current length.",
+      "sql": "SELECT json_array_elements(value) FROM consumable_box WHERE key = 'consumable_list';",
+      "endpoints": [
+        {"method": "GET", "path": "/consumables_screen (GetConsumablesUseCase)"}
+      ]
+    },
+    {
+      "id": "q-consumable-seed-defaults",
+      "label": "Seed Default Consumables (First-Run)",
+      "module": "Consumables",
+      "file": "lib/src/core/services/database/hive_database_service.dart",
+      "function": "HiveDatabaseService._initializeDefaultConsumables()",
+      "tables": ["consumable_box"],
+      "purpose": "When prefsBoolListAdded is null (truly first run), seed box with AppLists.consumablesEnglishList[i] + AppLists.consumablesArabicList[i] concatenated names; zeros for numerics.",
+      "sql": "INSERT INTO consumable_box (key, value) VALUES ('consumable_list', :seededArray);\nUPDATE shared_preferences SET value='true' WHERE key='prefsBoolListAdded';",
+      "endpoints": [
+        {"method": "GET", "path": "main() → DatabaseService.init() → _initializeDefaultConsumables"}
+      ]
+    },
+    {
+      "id": "q-carlistitem-insert",
+      "label": "Add CarListItem (Multi-Car roster)",
+      "module": "My Cars",
+      "file": "lib/src/features/my_cars/data/data_sources/my_cars_local_data_source.dart → HiveDatabaseService",
+      "function": "MyCarsLocalDataSourceImpl.addCar(CarListItem)",
+      "tables": ["my_cars_box (CarListItemModel Hive box)"],
+      "purpose": "Insert a new CarListItem into the user's multi-vehicle roster. Sets isActive=true when roster was empty.",
+      "sql": "INSERT INTO my_cars_box (id, name, type, modelYear, currentKm, createdAt, lastUpdated, isActive)\n  VALUES (:uuid, :name, :type, :yr, :km, NOW(), NOW(), :active);",
+      "endpoints": [
+        {"method": "POST", "path": "/my_cars (AddCarUseCase)"}
+      ]
+    },
+    {
+      "id": "q-carlistitem-getall",
+      "label": "Get All CarListItems",
+      "module": "My Cars",
+      "file": "lib/src/features/my_cars/data/data_sources/my_cars_local_data_source.dart",
+      "function": "MyCarsLocalDataSourceImpl.getAllCars() → List<CarListItem>",
+      "tables": ["my_cars_box"],
+      "purpose": "MyCarsScreen data hydration.",
+      "sql": "SELECT id, name, type, modelYear, currentKm, isActive, lastUpdated FROM my_cars_box ORDER BY lastUpdated DESC;",
+      "endpoints": [
+        {"method": "GET", "path": "/my_cars (GetAllCarsUseCase)"}
+      ]
+    },
+    {
+      "id": "q-lang-prefs-write",
+      "label": "Persist Locale (SharedPreferences)",
+      "module": "Intro / Localization",
+      "file": "lib/src/features/intro/data/data_sources/lang_local_data_source.dart",
+      "function": "LangLocalDataSourceImpl.changeLang(String langCode)",
+      "tables": ["SharedPreferences (locale key)"],
+      "purpose": "ChangeLangUseCase delegates here. Writes 'ar' or 'en' so next launch skips language selector and loads correct AppLocalizations.",
+      "sql": "UPDATE shared_preferences SET value=:code WHERE key='app_locale';",
+      "endpoints": [
+        {"method": "POST", "path": "/choose_language (ChangeLangUseCase)"}
+      ]
+    },
+    {
+      "id": "q-lang-prefs-read",
+      "label": "Load Saved Locale",
+      "module": "Intro / Localization",
+      "file": "lib/src/features/intro/data/data_sources/lang_local_data_source.dart",
+      "function": "LangLocalDataSourceImpl.getSavedLang() → String",
+      "tables": ["SharedPreferences"],
+      "purpose": "App start. GetSavedLangUseCase → LocaleCubit → updates MaterialApp locale."
+    ,
+      "sql": "SELECT value FROM shared_preferences WHERE key='app_locale' LIMIT 1;",
+      "endpoints": [
+        {"method": "GET", "path": "main() → LocaleCubit initial load (GetSavedLangUseCase)"}
+      ]
+    },
+    {
+      "id": "q-dashboard-search",
+      "label": "Dashboard Items In-Memory Search",
+      "module": "Dashboard Info",
+      "file": "lib/src/features/info/data/data_sources/info_local_data_source.dart",
+      "function": "InfoLocalDataSource.searchDashboardItems(context, query)",
+      "tables": ["AppLists.* (in-memory list)"],
+      "purpose": "Case-insensitive substring match across localized DashboardItem.title/description. Rebuilds Cubit list.",
+      "sql": "SELECT * FROM dashboard_items\n  WHERE LOWER(title) LIKE '%' || LOWER(:q) || '%'\n     OR LOWER(description) LIKE '%' || LOWER(:q) || '%';",
+      "endpoints": [
+        {"method": "GET", "path": "/info/search?q= (SearchDashboardItemsUseCase)"}
+      ]
+    }
+  ],
+  "coreLayer": {
+    "description": "Cross-cutting library used by all 5 feature modules. Structured as: services (behavioral classes), utils (constants & helpers), widgets (reusable UI), plus config (themes/routes/i18n).",
+    "services": [
+      {"name": "DatabaseService (abstract)", "file": "lib/src/core/services/database/database_service.dart", "description": "Repository-facing interface for Hive persistence operations on CarModel / ConsumableModel / CarListItemModel."},
+      {"name": "HiveDatabaseService", "file": "lib/src/core/services/database/hive_database_service.dart", "description": "Concrete implementation. Registers 4 Hive adapters, opens boxes, seeds defaults, exposes CRUD methods."},
+      {"name": "NotificationService (abstract)", "file": "lib/src/core/services/notification/notification_service.dart", "description": "Schedule cancel, permission-check abstraction over awesome_notifications."},
+      {"name": "NotificationServiceImpl", "file": "lib/src/core/services/notification/notification_service_impl.dart", "description": "Concrete scheduler; kilometer-approaching reminders triggered via SaveConsumablesUseCase."},
+      {"name": "NotificationsHelper", "file": "lib/src/core/services/notification/notifications_helper.dart", "description": "Static bootstrap. Called in main() before runApp to create channels."},
+      {"name": "FileService (abstract)", "file": "lib/src/core/services/file/file_service.dart", "description": "Export/save user data."},
+      {"name": "FileServiceImpl", "file": "lib/src/core/services/file/file_service_impl.dart", "description": "Uses file_saver package to write exports to device filesystem."},
+      {"name": "DialogHelper", "file": "lib/src/core/services/dialogs/dialog_helper.dart", "description": "Reusable alert/confirm/warning dialog builders for use cases."},
+      {"name": "AnimationHelper", "file": "lib/src/core/services/animations/animation_helper.dart", "description": "Curves, tweens and staggered-animation builders for flutter_staggered_animations integration."},
+      {"name": "AppTourService", "file": "lib/src/core/services/app_tutorial/app_tour_service.dart", "description": "Wraps tutorial_coach_mark. Sequence of targets for new users on /consumables_screen."},
+      {"name": "FormValidation", "file": "lib/src/core/services/form_validation/form_validation.dart", "description": "Validator pipeline. Combines ValidationItem list (error/value). Used by car_info_text_form_field and consumable_name_text_field."},
+      {"name": "ValidationItem", "file": "lib/src/core/services/form_validation/validation_item.dart", "description": "Value/error pair tuple for ChangeNotifier-based form field state."}
+    ],
+    "utils": [
+      {"name": "AppColors", "file": "lib/src/core/utils/app_colors.dart", "description": "Material Design palette constants: primarySwatch, error, custom brand accent."},
+      {"name": "AppKeys", "file": "lib/src/core/utils/app_keys.dart", "description": "Literal string keys: Hive box names ('car_box', 'consumable_box'), SharedPreferences keys ('prefsBoolSeen', 'prefsBoolListAdded')."},
+      {"name": "AppLists", "file": "lib/src/core/utils/app_lists.dart", "description": "Seeded default consumables names in English/Arabic parallel arrays, dashboard light categories."},
+      {"name": "AppStrings / AppTexts", "file": "lib/src/core/utils/app_strings.dart", "description": "Context-aware localized string helper getters: dataSavedSuccessfully, somethingWentWrong, etc."},
+      {"name": "AppDimens / AppNums", "file": "lib/src/core/utils/app_dimens.dart", "description": "Padding, radii, animation duration numeric constants."},
+      {"name": "AppIds", "file": "lib/src/core/utils/app_ids.dart", "description": "AdMob ad unit IDs (banner, interstitial), Hive typeId values."},
+      {"name": "AppInputBorders", "file": "lib/src/core/utils/app_input_borders.dart", "description": "OutlineInputBorder factories shared across text field themes."},
+      {"name": "AssetManager", "file": "lib/src/core/utils/asset_manager.dart", "description": "String paths to images/onboarding/dashboard_lights assets."},
+      {"name": "MediaQueryValues (extension)", "file": "lib/src/core/extensions/media_query_values.dart", "description": "BuildContext.screenHeight / .screenWidth / .textScaleFactor getters."},
+      {"name": "StringHelper (extension)", "file": "lib/src/core/extensions/string_helper.dart", "description": "removeThousandSeparator() and toThousands() formatter helpers."}
+    ],
+    "widgets": [
+      {"name": "AnimatedButton / AnimatedButtonWithIcon / AnimatedIconButton", "file": "lib/src/core/widgets/buttons/", "description": "Tap-scale ElevatedButton wrappers. Used by every 'Continue / Save / Add' flow."},
+      {"name": "CustomTextFormField + ConsumableNameTextField", "file": "lib/src/core/widgets/text_fields/", "description": "Shared InputDecoration, locale-aware textDirection, validator wiring via FormValidation."},
+      {"name": "WarningDialog", "file": "lib/src/core/widgets/dialogs/warning_dialog.dart", "description": "Confirm destructive action (removeAll, delete car). Animates in with scale."},
+      {"name": "CustomProgressIndicator", "file": "lib/src/core/widgets/indicators/custom_progress_indictor.dart", "description": "Themed CircularProgressIndicator used during database writes."},
+      {"name": "LogoWidget", "file": "lib/src/core/widgets/logo/logo_widget.dart", "description": "Asset image + app title in a hero, used on /splash and /my_cars screens."},
+      {"name": "BannerAdWidget", "file": "lib/src/core/widgets/ads/banner_ad_widget.dart", "description": "google_mobile_ads AdWidget wrapper with adaptive size + automatic fallback to empty SizedBox."},
+      {"name": "TitleText", "file": "lib/src/core/widgets/texts/title_text.dart", "description": "HeadlineMedium-styled title builder used in onboarding and dialogs."}
+    ]
+  },
+  "requestPipeline": {
+    "description": "Clean Architecture user-flow for each feature. Flutter UI (Widget) → Cubit (BLoC state emitter) → UseCase (single-responsibility) → Repository (interface) → DataSource (impl) → DatabaseService (Hive).",
+    "layers": [
+      {"id": "pres_widget", "label": "UI (Widget/Screen)", "color": "#0ea5e9"},
+      {"id": "pres_cubit", "label": "Cubit (State Management)", "color": "#6366f1"},
+      {"id": "dom_usecase", "label": "UseCase (Domain Action)", "color": "#10b981"},
+      {"id": "dom_repo", "label": "Repository Interface", "color": "#14b8a6"},
+      {"id": "data_repo_impl", "label": "Repository Impl (Entity↔Model)", "color": "#f59e0b"},
+      {"id": "data_ds", "label": "LocalDataSource", "color": "#ef4444"},
+      {"id": "core_db", "label": "DatabaseService (Hive I/O)", "color": "#8b5cf6"}
+    ],
+    "flow": [
+      {
+        "feature": "Save Active Car Info",
+        "trigger": "User taps 'Continue' on /car_info",
+        "layers": [
+          {"id": "pres_widget", "label": "CarInfoScreen → ContinueButton onPressed()"},
+          {"id": "pres_cubit", "label": "CarCubit.saveCar() → calls SaveCarUseCase → emits success state → BotToast"},
+          {"id": "dom_usecase", "label": "SaveCarUseCase.call(car) → CarRepository.save()"},
+          {"id": "dom_repo", "label": "CarRepository.save() (abstract)"},
+          {"id": "data_repo_impl", "label": "CarRepositoryImpl: Car → CarModel.fromEntity() → CarLocalDataSource.save()"},
+          {"id": "data_ds", "label": "CarLocalDataSourceImpl.saveCarModel() → DatabaseService.saveCarModel()"},
+          {"id": "core_db", "label": "HiveDatabaseService: await _carBox.put(AppKeys.carBox, carModel); return != null"}
+        ]
+      },
+      {
+        "feature": "List Consumables & Compute Remaining",
+        "trigger": "User navigates to /consumables_screen",
+        "layers": [
+          {"id": "pres_widget", "label": "ConsumablesScreen (initState)"},
+          {"id": "pres_cubit", "label": "ConsumableCubit.getConsumables() → emits ConsumablesSuccess(list). Also cross-calls GetCarUseCase to populate currentKm in AppBar."},
+          {"id": "dom_usecase", "label": "GetConsumablesUseCase.call() → ConsumableRepository.getConsumables()"},
+          {"id": "dom_repo", "label": "ConsumableRepository (interface)"},
+          {"id": "data_repo_impl", "label": "ConsumableRepositoryImpl: List<ConsumableModel> → model.toEntity() map"},
+          {"id": "data_ds", "label": "ConsumableLocalDataSourceImpl.getConsumables() → db.getConsumableModels()"},
+          {"id": "core_db", "label": "HiveDatabaseService: _consumableBox.get(AppKeys.consumableBox) → List<ConsumableModel> cast"}
+        ]
+      },
+      {
+        "feature": "Add Custom Consumable Item",
+        "trigger": "User fills form on /add_consumable and taps Add",
+        "layers": [
+          {"id": "pres_widget", "label": "AddConsumableScreen 'Add' Button → validates name/lastChangedAt/changeInterval controllers"},
+          {"id": "pres_cubit", "label": "ConsumableCubit.addConsumable(Consumable) → returns bool; if true Navigator.pop"},
+          {"id": "dom_usecase", "label": "AddConsumableUseCase.call(Consumable) → ConsumableRepository.add()"},
+          {"id": "dom_repo", "label": "ConsumableRepository.add(Consumable)"},
+          {"id": "data_repo_impl", "label": "ConsumableRepositoryImpl: Consumable → ConsumableModel.fromEntity() → delegate to DS"},
+          {"id": "data_ds", "label": "ConsumableLocalDataSourceImpl.addConsumable → db.addConsumableModel()"},
+          {"id": "core_db", "label": "HiveDatabaseService: get list → ConsumableModel(id=length) append → saveConsumableModels(list)"}
+        ]
+      },
+      {
+        "feature": "Change App Locale",
+        "trigger": "User taps 'Continue' on /choose_language after picking AR/EN flag",
+        "layers": [
+          {"id": "pres_widget", "label": "LanguageSelectionWidget → onLocaleChanged callback → ContinueButton"},
+          {"id": "pres_cubit", "label": "LocaleCubit.changeLang(code) → call usecase → emit LocaleState with Locale(code) → App rebuilds via BlocProvider"},
+          {"id": "dom_usecase", "label": "ChangeLangUseCase.call('ar'|'en') → LangRepository.changeLang()"},
+          {"id": "dom_repo", "label": "LangRepository (interface)"},
+          {"id": "data_repo_impl", "label": "LangRepositoryImpl: passes code → LangLocalDataSource.changeLang()"},
+          {"id": "data_ds", "label": "LangLocalDataSourceImpl(sharedPreferences) → write locale code"},
+          {"id": "core_db", "label": "SharedPreferences.setString('app_locale', code)"}
+        ]
+      },
+      {
+        "feature": "Dashboard Lights Search",
+        "trigger": "User types in /info search bar",
+        "layers": [
+          {"id": "pres_widget", "label": "DashboardScreen AppBar search TextField onChanged → debounced via Cubit"},
+          {"id": "pres_cubit", "label": "InfoCubit.search(q) → SearchDashboardItemsUseCase → InfoSuccess(filtered)"},
+          {"id": "dom_usecase", "label": "SearchDashboardItemsUseCase(query) → InfoRepository.searchDashboardItemsWithContext(context, q)"},
+          {"id": "dom_repo", "label": "InfoRepository (interface — uses ContextWrapper bridge because info strings need AppLocalizations of BuildContext)"},
+          {"id": "data_repo_impl", "label": "InfoRepositoryContextWrapper.searchDashboardItemsWithContext → localDataSource.searchDashboardItems(context, query)"},
+          {"id": "data_ds", "label": "InfoLocalDataSourceImpl: iterate AppLists dashboard catalog, context.title(context) localization → substring match → List<DashboardItem>"},
+          {"id": "core_db", "label": "In-memory reads. No Hive I/O in typical search path (seeded by static lists)."}
+        ]
+      },
+      {
+        "feature": "Add a new Car in My Cars",
+        "trigger": "User taps + on /my_cars → fills AddCar dialog → confirm",
+        "layers": [
+          {"id": "pres_widget", "label": "MyCarsScreen → AddCarDialog → Confirm"},
+          {"id": "pres_cubit", "label": "MyCarsCubit.addCar(CarListItem) → MyCarsAdded → MyCarsLoaded refreshed list"},
+          {"id": "dom_usecase", "label": "AddCarUseCase.call(CarListItem) → MyCarsRepository.add()"},
+          {"id": "dom_repo", "label": "MyCarsRepository (interface)"},
+          {"id": "data_repo_impl", "label": "MyCarsRepositoryImpl: entity→CarListItemModel via fromEntity → DS"},
+          {"id": "data_ds", "label": "MyCarsLocalDataSourceImpl.addCar(model) → DatabaseService persistence"},
+          {"id": "core_db", "label": "Hive box write for CarListItemModel (typeId:4) → read back via GetAllCarsUseCase on next screen state"}
+        ]
+      }
+    ]
+  }
+}
