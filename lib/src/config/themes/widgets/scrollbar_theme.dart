@@ -8,7 +8,8 @@ class AppScrollbarThemes {
       thumbVisibility: WidgetStateProperty.all(true),
       trackVisibility: WidgetStateProperty.all(true),
       trackBorderColor: WidgetStateProperty.all(Colors.transparent),
-      thumbColor: WidgetStateProperty.all(isLight ? AppColors.hintLight : AppColors.hintDark),
+      thumbColor: WidgetStateProperty.all(
+          isLight ? AppColors.hintLight : AppColors.hintDark),
     );
   }
 }

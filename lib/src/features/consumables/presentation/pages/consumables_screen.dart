@@ -1,10 +1,10 @@
 // lib/src/features/consumables/presentation/pages/consumables_screen.dart
 import 'package:car_note/src/core/services/app_tutorial/app_tour_service.dart';
+import 'package:car_note/src/core/services/dialogs/dialog_helper.dart';
 import 'package:car_note/src/core/services/notification/notifications_helper.dart';
 import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/core/utils/app_ids.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
-import 'package:car_note/src/core/services/dialogs/dialog_helper.dart';
 import 'package:car_note/src/core/widgets/ads/banner_ad_widget.dart';
 import 'package:car_note/src/features/consumables/presentation/cubit/consumable_cubit.dart';
 import 'package:car_note/src/features/consumables/presentation/widgets/app_bar_current_kilometer_text_field.dart';
@@ -14,7 +14,6 @@ import 'package:car_note/src/features/consumables/presentation/widgets/consumabl
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/foundation.dart';
 
 class ConsumablesScreen extends StatefulWidget {
   const ConsumablesScreen({super.key});
@@ -66,13 +65,15 @@ class _ConsumablesScreenState extends State<ConsumablesScreen> {
         // Only trigger notifications on specific state changes that indicate data was saved
         if (state is DataSaved) {
           Future.delayed(const Duration(milliseconds: 500), () {
-            if (mounted) {
-              final consumableCubit = ConsumableCubit.get(context);
-              debugPrint(
-                  "🔔 ConsumablesScreen: Data saved, triggering notifications");
-              NotificationsHelper.showAlarmingNotifications(
-                  context, consumableCubit);
-            }
+            if (!mounted) return;
+            // ignore: use_build_context_synchronously
+            final consumableCubit = ConsumableCubit.get(context);
+            debugPrint(
+                "🔔 ConsumablesScreen: Data saved, triggering notifications");
+            if (!mounted) return;
+            // ignore: use_build_context_synchronously
+            NotificationsHelper.showAlarmingNotifications(
+                context, consumableCubit);
           });
         }
       },
@@ -83,7 +84,7 @@ class _ConsumablesScreenState extends State<ConsumablesScreen> {
 
           return PopScope(
             canPop: _canPop,
-            onPopInvoked: (didPop) {
+            onPopInvokedWithResult: (didPop, _) {
               if (DialogHelper.showOnWillPopDialogs(context, consumableCubit)) {
                 setState(() => _canPop = true);
               }

@@ -1,10 +1,10 @@
 ﻿// Bridge class for backward compatibility during migration
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/core/services/database/database_service.dart';
 import 'package:car_note/src/features/car_info/data/models/car_model.dart';
 import 'package:car_note/src/features/car_info/domain/entities/car.dart';
 import 'package:car_note/src/features/consumables/data/models/consumable_model.dart';
 import 'package:car_note/src/features/consumables/domain/entities/consumable.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 /// Bridge class to gradually migrate from DatabaseHelper to new architecture
 /// This provides backward compatibility while moving to clean architecture
@@ -29,7 +29,8 @@ class DatabaseHelperBridge {
   }
 
   static Future<void> saveConsumables(List<Consumable> consumables) async {
-    final models = consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
+    final models =
+        consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
     await _databaseService.saveConsumableModels(models);
   }
 

@@ -12,7 +12,8 @@ class LangRepositoryImpl implements LangRepository {
   @override
   Future<Either<Failure, bool>> changeLang({required String langCode}) async {
     try {
-      final langIsChanged = await langLocalDataSource.changeLang(langCode: langCode);
+      final langIsChanged =
+          await langLocalDataSource.changeLang(langCode: langCode);
       return Right(langIsChanged);
     } on CacheException {
       return Left(CacheFailure());

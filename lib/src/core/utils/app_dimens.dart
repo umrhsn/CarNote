@@ -16,12 +16,17 @@ class AppDimens {
   static const double padding30 = 30;
 
   /// SizedBoxes
+  static const double sizedBox5 = 5;
   static const double sizedBox8 = 8;
   static const double sizedBox10 = 10;
   static const double sizedBox15 = 15;
   static const double sizedBox20 = 20;
   static const double sizedBox30 = 30;
+  static const double sizedBox40 = 40;
+  static const double sizedBox50 = 50;
+  static const double sizedBox80 = 50;
   static const double sizedBox100 = 80;
+  static const double sizedBox200 = 200;
 
   /// Flexes
   static int flex30 = 30;
@@ -53,7 +58,8 @@ class AppDimens {
   static const double iconSize50 = 50;
 
   /// TextFields
-  static double textFieldWidth(BuildContext context) => context.isTablet ? 270.w : double.infinity;
+  static double textFieldWidth(BuildContext context) =>
+      context.isTablet ? 270.w : double.infinity;
 
   /// Buttons
   static const double elevatedButtonElevation = 3;
@@ -65,5 +71,26 @@ class AppDimens {
   /// Border Radii
   static const double borderRadius10 = 10;
   static const double borderRadius15 = 15;
+  static const double borderRadius20 = 20;
+  static const double borderRadius25 = 25;
   static const double borderRadius30 = 30;
+
+  /// Card / Widget sizes
+  static const double languageCardWidth = 150;
+  static const double languageCardHeight = 180;
+  static const double languageCardFlagSize = 80;
+
+  /// Elevations
+  static const double elevatedCardElevation = 12;
+  static const double selectedCardElevation = 24;
+
+  /// Strokes
+  static const double selectedCardBorderWidth = 3;
+  static const double defaultCardBorderWidth = 1.5;
+
+  /// Blur / backdrop sigma
+  static const double backdropBlurSigma = 18;
+
+  /// Progress
+  static const double progressIndicatorLineHeight = 6;
 }

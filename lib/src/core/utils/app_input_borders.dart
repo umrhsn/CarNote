@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 
 class AppInputBorders {
   /// ConsumablesScreen
-  static OutlineInputBorder getFocusedBorder(BuildContext context) => OutlineInputBorder(
+  static OutlineInputBorder getFocusedBorder(BuildContext context) =>
+      OutlineInputBorder(
         borderSide: BorderSide(
           color: AppColors.getTextFieldBorderAndLabelFocused(context),
           strokeAlign: 0,
@@ -13,7 +14,8 @@ class AppInputBorders {
         ),
       );
 
-  static OutlineInputBorder getDefaultBorder(BuildContext context) => OutlineInputBorder(
+  static OutlineInputBorder getDefaultBorder(BuildContext context) =>
+      OutlineInputBorder(
         borderSide: BorderSide(
           color: AppColors.getHintColor(context),
           width: 1.2,
@@ -22,27 +24,57 @@ class AppInputBorders {
       );
 
   static OutlineInputBorder getErrorBorder(BuildContext context) =>
-      OutlineInputBorder(borderSide: BorderSide(color: AppColors.getErrorColor(context), width: 2));
+      OutlineInputBorder(
+          borderSide:
+              BorderSide(color: AppColors.getErrorColor(context), width: 2));
 
   static OutlineInputBorder getWarningBorder(BuildContext context) =>
-      OutlineInputBorder(borderSide: BorderSide(color: AppColors.getWarningColor(context), width: 2));
+      OutlineInputBorder(
+          borderSide:
+              BorderSide(color: AppColors.getWarningColor(context), width: 2));
 
-  static OutlineInputBorder getLastChangedAndChangeIntervalFocusedBorderIndexed(BuildContext context,
+  static OutlineInputBorder getLastChangedAndChangeIntervalFocusedBorderIndexed(
+          BuildContext context,
+          {required ConsumableCubit cubit,
+          required int index}) =>
+      AppTexts.getLastChangedKmValidatingText(context,
+                      cubit: cubit, index: index)
+                  .data !=
+              ''
+          ? getErrorBorder(context)
+          : getFocusedBorder(context);
+
+  static OutlineInputBorder getLastChangedAndChangeIntervalFocusedBorder(
+          BuildContext context,
+          {required ConsumableCubit cubit}) =>
+      cubit.getAddLastChangedKmValidatingText(context).data != ''
+          ? getErrorBorder(context)
+          : getFocusedBorder(context);
+
+  static OutlineInputBorder getLastChangedAndChangeIntervalEnabledBorderIndexed(
+          BuildContext context,
+          {required ConsumableCubit cubit,
+          required int index}) =>
+      AppTexts.getLastChangedKmValidatingText(context,
+                      cubit: cubit, index: index)
+                  .data !=
+              ''
+          ? getErrorBorder(context)
+          : getDefaultBorder(context);
+
+  static OutlineInputBorder getLastChangedAndChangeIntervalEnabledBorder(
+          BuildContext context,
+          {required ConsumableCubit cubit}) =>
+      cubit.getAddLastChangedKmValidatingText(context).data != ''
+          ? getErrorBorder(context)
+          : getDefaultBorder(context);
+
+  static OutlineInputBorder getRemainingKmDisabledBorder(BuildContext context,
           {required ConsumableCubit cubit, required int index}) =>
-      AppTexts.getLastChangedKmValidatingText(context, cubit: cubit, index: index).data != '' ? getErrorBorder(context) : getFocusedBorder(context);
-
-  static OutlineInputBorder getLastChangedAndChangeIntervalFocusedBorder(BuildContext context, {required ConsumableCubit cubit}) =>
-      cubit.getAddLastChangedKmValidatingText(context).data != '' ? getErrorBorder(context) : getFocusedBorder(context);
-
-  static OutlineInputBorder getLastChangedAndChangeIntervalEnabledBorderIndexed(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
-      AppTexts.getLastChangedKmValidatingText(context, cubit: cubit, index: index).data != '' ? getErrorBorder(context) : getDefaultBorder(context);
-
-  static OutlineInputBorder getLastChangedAndChangeIntervalEnabledBorder(BuildContext context, {required ConsumableCubit cubit}) =>
-      cubit.getAddLastChangedKmValidatingText(context).data != '' ? getErrorBorder(context) : getDefaultBorder(context);
-
-  static OutlineInputBorder getRemainingKmDisabledBorder(BuildContext context, {required ConsumableCubit cubit, required int index}) =>
-      AppTexts.getRemainingKmValidatingText(context, cubit: cubit, index: index).data != '' && !cubit.isNormalText(index)
+      AppTexts.getRemainingKmValidatingText(context, cubit: cubit, index: index)
+                      .data !=
+                  '' &&
+              !cubit.isNormalText(index)
           ? cubit.isWarningText(index)
               ? getWarningBorder(context)
               : getErrorBorder(context)

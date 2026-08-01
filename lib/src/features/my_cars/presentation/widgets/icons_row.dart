@@ -1,8 +1,8 @@
 import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:car_note/src/core/widgets/buttons/animated_icon_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 class IconsRow extends StatelessWidget {
   const IconsRow({
@@ -17,9 +17,21 @@ class IconsRow extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Flexible(child: AnimatedIconButton(icon: MdiIcons.pencil, onPressed: () {}, tooltip: AppStrings.editCarDataTooltip(context))),
-            Flexible(child: AnimatedIconButton(icon: MdiIcons.deleteForever, onPressed: () {}, tooltip: AppStrings.removeCarTooltip(context))),
-            Flexible(child: AnimatedIconButton(icon: MdiIcons.share, onPressed: () {}, tooltip: AppStrings.shareCarDataTooltip(context))),
+            Flexible(
+                child: AnimatedIconButton(
+                    icon: MdiIcons.pencil,
+                    onPressed: () {},
+                    tooltip: AppStrings.editCarDataTooltip(context))),
+            Flexible(
+                child: AnimatedIconButton(
+                    icon: MdiIcons.deleteForever,
+                    onPressed: () {},
+                    tooltip: AppStrings.removeCarTooltip(context))),
+            Flexible(
+                child: AnimatedIconButton(
+                    icon: MdiIcons.share,
+                    onPressed: () {},
+                    tooltip: AppStrings.shareCarDataTooltip(context))),
           ],
         ),
       ),

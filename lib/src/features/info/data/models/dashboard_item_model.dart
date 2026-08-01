@@ -7,19 +7,19 @@ part 'dashboard_item_model.g.dart';
 class DashboardItemModel extends HiveObject {
   @HiveField(0)
   final int category;
-  
+
   @HiveField(1)
   final String image;
-  
+
   @HiveField(2)
   final String title;
-  
+
   @HiveField(3)
   final String description;
-  
+
   @HiveField(4)
   final String advice;
-  
+
   @HiveField(5)
   final int severity;
 

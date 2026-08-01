@@ -29,9 +29,13 @@ class DashboardSymbolsCard extends StatelessWidget {
     required this.severity,
   });
 
-  final TextDirection _direction = LocaleCubit.currentLangCode == 'en' ? TextDirection.ltr : TextDirection.rtl;
+  final TextDirection _direction = LocaleCubit.currentLangCode == 'en'
+      ? TextDirection.ltr
+      : TextDirection.rtl;
 
-  final TextDirection _directionReversed = LocaleCubit.currentLangCode == 'en' ? TextDirection.rtl : TextDirection.ltr;
+  final TextDirection _directionReversed = LocaleCubit.currentLangCode == 'en'
+      ? TextDirection.rtl
+      : TextDirection.ltr;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +55,8 @@ class DashboardSymbolsCard extends StatelessWidget {
                 child: ScaleAnimation(
                   child: FadeInAnimation(
                     child: Directionality(
-                      textDirection: reverseDirection ? _directionReversed : _direction,
+                      textDirection:
+                          reverseDirection ? _directionReversed : _direction,
                       child: Card(
                         child: Padding(
                           padding: EdgeInsets.all(20.w),
@@ -65,49 +70,64 @@ class DashboardSymbolsCard extends StatelessWidget {
                                 child: Directionality(
                                   textDirection: _direction,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         title,
                                         softWrap: true,
                                         style: TextStyle(
                                           fontWeight: FontWeight.bold,
-                                          fontSize: Theme.of(context).textTheme.titleMedium!.fontSize,
+                                          fontSize: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium!
+                                              .fontSize,
                                         ),
                                       ),
                                       Directionality(
                                         textDirection: _direction,
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               description,
                                               softWrap: true,
                                               style: TextStyle(
-                                                color: AppColors.getHintColor(context),
+                                                color: AppColors.getHintColor(
+                                                    context),
                                               ),
                                             ),
                                             SizedBox(height: 10.h),
                                             Text(
                                               '${AppStrings.advice(context)}:',
-                                              style: const TextStyle(fontWeight: FontWeight.bold),
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.bold),
                                             ),
                                             Text(
                                               advice,
                                               softWrap: true,
                                               style: TextStyle(
-                                                color: AppColors.getHintColor(context),
+                                                color: AppColors.getHintColor(
+                                                    context),
                                               ),
                                             ),
                                             SizedBox(height: 10.h),
                                             Text(
                                               '${AppStrings.severity(context)}:',
-                                              style: const TextStyle(fontWeight: FontWeight.bold),
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.bold),
                                             ),
                                             Text(
-                                              LocaleCubit.currentLangCode == AppStrings.en ? '$severity / 10' : '$severity / 10'.toArabicNumerals(),
+                                              LocaleCubit.currentLangCode ==
+                                                      AppStrings.en
+                                                  ? '$severity / 10'
+                                                  : '$severity / 10'
+                                                      .toArabicNumerals(),
                                               softWrap: true,
-                                              style: TextStyle(color: AppColors.getHintColor(context)),
+                                              style: TextStyle(
+                                                  color: AppColors.getHintColor(
+                                                      context)),
                                             ),
                                           ],
                                         ),

@@ -43,6 +43,7 @@ class BottomButtonsWidget extends StatelessWidget {
                       : int.parse(cubit.changeIntervalController.text
                           .removeThousandSeparator()),
                 );
+                if (!context.mounted) return;
                 Navigator.pop(context);
                 _resetControllersValues();
               },

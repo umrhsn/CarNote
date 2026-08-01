@@ -1,5 +1,6 @@
 // lib/src/features/consumables/presentation/cubit/consumable_cubit.dart
 import 'package:bot_toast/bot_toast.dart';
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/core/extensions/string_helper.dart';
 import 'package:car_note/src/core/services/notification/notifications_helper.dart';
 import 'package:car_note/src/core/use_cases/use_case.dart';
@@ -24,7 +25,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 part 'consumable_state.dart';
 

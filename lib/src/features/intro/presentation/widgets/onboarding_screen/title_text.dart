@@ -13,6 +13,9 @@ class TitleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text, style: const TextStyle(fontSize: AppDimens.fontSize20, fontWeight: FontWeight.bold), textAlign: textAlign);
+    return Text(text,
+        style: const TextStyle(
+            fontSize: AppDimens.fontSize20, fontWeight: FontWeight.bold),
+        textAlign: textAlign);
   }
 }

@@ -14,14 +14,16 @@ class MyCarsList extends StatelessWidget {
     return Flexible(
       child: AnimationLimiter(
         child: ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(AppDimens.borderRadius15)),
+          borderRadius:
+              const BorderRadius.all(Radius.circular(AppDimens.borderRadius15)),
           child: ListView.builder(
             shrinkWrap: true,
             itemCount: 1, // TODO: replace with cars list length
             itemBuilder: (context, index) {
               return AnimationConfiguration.staggeredList(
                 position: index,
-                duration: const Duration(milliseconds: AppNums.durationCardAnimation),
+                duration:
+                    const Duration(milliseconds: AppNums.durationCardAnimation),
                 child: const SlideAnimation(
                   child: FadeInAnimation(
                     child: MyCarsListItem(),

@@ -24,4 +24,3 @@ class MyCarsScreenWidget extends StatelessWidget {
     );
   }
 }
-

@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 
 class AppTexts {
   /// Error and warning Text widgets
-  static Text getCurrentKmValidatingText(BuildContext context, {required ConsumableCubit cubit}) => Text(
+  static Text getCurrentKmValidatingText(BuildContext context,
+          {required ConsumableCubit cubit}) =>
+      Text(
         cubit.validateCurrentKilometer(context) ?? '',
         style: TextStyle(
           color: AppColors.getErrorColor(context),
@@ -14,21 +16,29 @@ class AppTexts {
         ),
       );
 
-  static Text getLastChangedKmValidatingText(BuildContext context, {required ConsumableCubit cubit, required int index}) => Text(
+  static Text getLastChangedKmValidatingText(BuildContext context,
+          {required ConsumableCubit cubit, required int index}) =>
+      Text(
         cubit.validateLastChangedKilometer(index, context) ?? '',
         style: TextStyle(
           color: AppColors.getErrorColor(context),
-          height: cubit.validateLastChangedKilometer(index, context) != null ? 2 : 0,
+          height: cubit.validateLastChangedKilometer(index, context) != null
+              ? 2
+              : 0,
           fontSize: 11,
         ),
       );
 
-  static Text getRemainingKmValidatingText(BuildContext context, {required ConsumableCubit cubit, required int index}) => Text(
+  static Text getRemainingKmValidatingText(BuildContext context,
+          {required ConsumableCubit cubit, required int index}) =>
+      Text(
         cubit.validateRemainingKilometer(index, context) ?? '',
         style: TextStyle(
           fontFamily: AppStrings.fontFamily,
-          color: AppColors.getValidatingTextColor(context, cubit: cubit, index: index),
-          height: cubit.validateRemainingKilometer(index, context) != '' ? 2 : 0,
+          color: AppColors.getValidatingTextColor(context,
+              cubit: cubit, index: index),
+          height:
+              cubit.validateRemainingKilometer(index, context) != '' ? 2 : 0,
           fontSize: 11,
         ),
       );

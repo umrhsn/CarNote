@@ -3,9 +3,9 @@ import 'package:car_note/src/core/use_cases/use_case.dart';
 import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:car_note/src/features/intro/domain/use_cases/change_lang_use_case.dart';
 import 'package:car_note/src/features/intro/domain/use_cases/get_saved_lang_use_case.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:equatable/equatable.dart';
 
 part 'locale_state.dart';
 
@@ -13,10 +13,13 @@ class LocaleCubit extends Cubit<LocaleState> {
   final GetSavedLangUseCase getSavedLangUseCase;
   final ChangeLangUseCase changeLangUseCase;
 
-  LocaleCubit({required this.getSavedLangUseCase, required this.changeLangUseCase}) : super(const ChangeLocaleState(Locale(AppStrings.en)));
+  LocaleCubit(
+      {required this.getSavedLangUseCase, required this.changeLangUseCase})
+      : super(const ChangeLocaleState(Locale(AppStrings.en)));
 
   /// Easy access object of Cubit
-  static LocaleCubit get(BuildContext context) => BlocProvider.of<LocaleCubit>(context);
+  static LocaleCubit get(BuildContext context) =>
+      BlocProvider.of<LocaleCubit>(context);
 
   static String currentLangCode = AppStrings.en;
 
@@ -39,13 +42,17 @@ class LocaleCubit extends Cubit<LocaleState> {
 
   void toEnglish(BuildContext context, {required bool showToast}) {
     _changeLang(AppStrings.en).then((value) {
-      if (showToast) BotToast.showText(text: AppStrings.langChangedToast(context));
+      if (!context.mounted) return;
+      if (showToast)
+        BotToast.showText(text: AppStrings.langChangedToast(context));
     });
   }
 
   void toArabic(BuildContext context, {required bool showToast}) {
     _changeLang(AppStrings.ar).then((value) {
-      if (showToast) BotToast.showText(text: AppStrings.langChangedToast(context));
+      if (!context.mounted) return;
+      if (showToast)
+        BotToast.showText(text: AppStrings.langChangedToast(context));
     });
   }
 }

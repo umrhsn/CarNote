@@ -6,7 +6,7 @@ publish_to: 'none'
 version: 2.0.0+1
 
 environment:
-  sdk: '>=2.18.6 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   # Flutter SDK
@@ -41,7 +41,7 @@ dependencies:
   tutorial_coach_mark: ^1.3.0
   flutter_screenutil: ^5.9.3
   smooth_page_indicator: ^1.2.1
-  material_design_icons_flutter: ^7.0.7296
+  flutter_material_design_icons: ^3.1.0+7447
 
   # Ads and Analytics
   google_mobile_ads: ^6.0.0

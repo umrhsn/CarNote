@@ -62,9 +62,9 @@ class _ConsumablesListWidgetState extends State<ConsumablesListWidget> {
                           ),
                         );
                       },
-                      onReorder: (oldIndex, newIndex) => setState(() => widget
-                          .consumableCubit
-                          .reorderConsumables(context, oldIndex, newIndex))),
+                      onReorderItem: (oldIndex, newIndex) => setState(() =>
+                          widget.consumableCubit.reorderConsumables(
+                              context, oldIndex, newIndex))),
                 ),
               ),
             ),

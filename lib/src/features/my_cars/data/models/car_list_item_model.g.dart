@@ -31,7 +31,7 @@ class CarListItemModelAdapter extends TypeAdapter<CarListItemModel> {
   @override
   void write(BinaryWriter writer, CarListItemModel obj) {
     writer
-      ..writeByte(8)  // Number of fields
+      ..writeByte(8) // Number of fields
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)

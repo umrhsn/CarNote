@@ -19,28 +19,6 @@ class AppBarCurrentKilometerTextField extends StatelessWidget {
 
   final ConsumableCubit consumableCubit;
 
-  String _getCarDisplayText(BuildContext context) {
-    // Get car data from CarCubit
-    final carCubit = BlocProvider.of<CarCubit>(context);
-
-    return BlocBuilder<CarCubit, CarState>(
-      builder: (context, state) {
-        if (state is CarLoaded && state.car != null) {
-          final car = state.car!;
-          return Text('${car.type} ${car.modelYear}');
-        } else if (state is CarError) {
-          return Text('Error loading car');
-        } else if (state is CarLoading) {
-          return Text('Loading...');
-        } else {
-          // Try to get car data if not loaded
-          carCubit.getCar();
-          return Text('No car data');
-        }
-      },
-    ).toString();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Stack(

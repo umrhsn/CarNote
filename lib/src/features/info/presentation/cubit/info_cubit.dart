@@ -17,7 +17,8 @@ class InfoCubit extends Cubit<InfoState> {
     required this.searchDashboardItemsUseCase,
   }) : super(InfoInitial());
 
-  static InfoCubit get(BuildContext context) => BlocProvider.of<InfoCubit>(context);
+  static InfoCubit get(BuildContext context) =>
+      BlocProvider.of<InfoCubit>(context);
 
   List<DashboardItem> _allItems = [];
   List<DashboardItem> _filteredItems = [];
@@ -27,9 +28,13 @@ class InfoCubit extends Cubit<InfoState> {
 
   // Getters
   List<DashboardItem> get allItems => _allItems;
+
   List<DashboardItem> get filteredItems => _filteredItems;
+
   int? get selectedIndex => _selectedIndex;
+
   bool get switchToListView => _switchToListView;
+
   String get currentSortBy => _currentSortBy;
 
   Future<void> loadDashboardItems() async {
@@ -86,7 +91,8 @@ class InfoCubit extends Cubit<InfoState> {
   }
 
   void filterByCategory(int category) {
-    final filtered = _allItems.where((item) => item.category == category).toList();
+    final filtered =
+        _allItems.where((item) => item.category == category).toList();
     _filteredItems = filtered;
     _selectedIndex = null;
     emit(InfoFiltered(category, filtered));

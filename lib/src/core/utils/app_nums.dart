@@ -9,7 +9,8 @@ class AppNums {
   /// Text Inputs
   static const int lengthLimit4 = 4; // model year text field
   static const int lengthLimit7 = 7; // change interval text field
-  static const int lengthLimit9 = 9; // current kilometer and last changed text fields
+  static const int lengthLimit9 =
+      9; // current kilometer and last changed text fields
 
   /// Durations
   static const int durationForwardButtonAnimation = 150; // milliseconds
@@ -20,6 +21,11 @@ class AppNums {
   static const int durationToastShort = 2; // seconds
   static const int durationToastLong = 7; // seconds
   static const int durationTutorialDelay = 1; // seconds
+
+  /// Intro-specific durations (milliseconds)
+  static const int durationIntroCardPress = 100;
+  static const int durationIntroSlideTransition = 600;
+  static const int durationIntroPageScroll = 400;
 
   /// Opacities
   static const double tutorialOpacityShadow = 0.5;

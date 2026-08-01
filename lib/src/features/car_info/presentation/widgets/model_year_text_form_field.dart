@@ -29,8 +29,10 @@ class ModelYearTextFormField extends StatelessWidget {
       ],
       style: TextStyle(fontFamily: AppStrings.fontFamily),
       validationItem: validator.modelYear,
-      validateItemForm: (value) => validator.validateModelYearForm(value, context),
-      onFieldSubmitted: (_) => CustomTextFormField.requestFocus(context, carCubit.currentKmFocus),
+      validateItemForm: (value) =>
+          validator.validateModelYearForm(value, context),
+      onFieldSubmitted: (_) =>
+          CustomTextFormField.requestFocus(context, carCubit.currentKmFocus),
     );
   }
 }

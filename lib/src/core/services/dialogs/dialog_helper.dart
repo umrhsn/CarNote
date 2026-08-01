@@ -23,7 +23,7 @@ class DialogHelper {
     }
 
     for (int index = 0; index < consumableCubit.consumableCount; index++) {
-      final consumable = consumableCubit.consumables[index];
+      final _ = consumableCubit.consumables[index];
 
       /// Case 1 - Current kilometer doesn't match the database value
       if (consumableCubit.currentKmController.text.isNotEmpty) {
@@ -93,6 +93,7 @@ class DialogHelper {
           content: AppStrings.sureToResetMsg(context),
           positiveAction: () async {
             await consumableCubit.resetConsumable(index, context);
+            if (!context.mounted) return;
             Navigator.pop(context);
           },
           positiveText: AppStrings.resetItem(context),
@@ -110,6 +111,7 @@ class DialogHelper {
           content: AppStrings.sureToRemoveMsg(context),
           positiveAction: () async {
             await consumableCubit.removeConsumable(index, context);
+            if (!context.mounted) return;
             Navigator.pop(context);
           },
           positiveText: AppStrings.removeItem(context),
@@ -145,6 +147,7 @@ class DialogHelper {
           content: AppStrings.resetAllCardsAssuringDialogContent(context),
           positiveAction: () async {
             await consumableCubit.resetAllConsumables(context);
+            if (!context.mounted) return;
             Navigator.pop(context);
           },
           positiveText: AppStrings.eraseData(context),
@@ -181,6 +184,7 @@ class DialogHelper {
           content: AppStrings.removeAllCardsAssuringDialogContent(context),
           positiveAction: () async {
             await consumableCubit.removeAllConsumables(context);
+            if (!context.mounted) return;
             Navigator.pop(context);
           },
           positiveText: AppStrings.removeCards(context),

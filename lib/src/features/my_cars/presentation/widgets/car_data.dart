@@ -15,7 +15,8 @@ class CarData extends StatelessWidget {
         'Nissan Sunny 2011',
         style: TextStyle(
           fontStyle: FontStyle.italic,
-          fontSize: context.isTablet ? AppDimens.labelSmall : AppDimens.labelLarge,
+          fontSize:
+              context.isTablet ? AppDimens.labelSmall : AppDimens.labelLarge,
         ),
       ),
     );

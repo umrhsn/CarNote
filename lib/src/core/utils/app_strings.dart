@@ -22,7 +22,7 @@ class AppStrings {
   static const String en = 'en';
   static const String ar = 'ar';
 
-  static String _translate(context, String stringKey) =>
+  static String _translate(BuildContext context, String stringKey) =>
       AppLocalizations.of(context)!.translate(stringKey)!;
 
   /// Buttons
@@ -220,10 +220,10 @@ class AppStrings {
   static String exitWithoutSaving(BuildContext context) =>
       _translate(context, AppKeys.exit_without_saving).toUpperCase();
 
-  static String resettingItem(context, int index) =>
+  static String resettingItem(BuildContext context, int index) =>
       "${_translate(context, AppKeys.resetting_item)}\n'${DatabaseHelper.consumableBox.get(AppKeys.consumableBox)![index].name}'";
 
-  static String removingItem(context, int index) =>
+  static String removingItem(BuildContext context, int index) =>
       "${_translate(context, AppKeys.removing_item)}\n'${DatabaseHelper.consumableBox.get(AppKeys.consumableBox)![index].name}'";
 
   static String resetItem(BuildContext context) =>

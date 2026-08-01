@@ -48,3 +48,4 @@ android/key.properties
 upload-keystore.jks
 *.keystore
 *.jks
+/.local-jdks/

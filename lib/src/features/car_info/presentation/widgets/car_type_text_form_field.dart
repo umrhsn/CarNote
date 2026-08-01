@@ -23,8 +23,10 @@ class CarTypeTextFormField extends StatelessWidget {
       textAlign: TextAlign.start,
       hintText: AppStrings.carTypeHint(context),
       validationItem: validator.carType,
-      validateItemForm: (value) => validator.validateCarTypeForm(value, context),
-      onFieldSubmitted: (_) => CustomTextFormField.requestFocus(context, carCubit.modelYearFocus),
+      validateItemForm: (value) =>
+          validator.validateCarTypeForm(value, context),
+      onFieldSubmitted: (_) =>
+          CustomTextFormField.requestFocus(context, carCubit.modelYearFocus),
     );
   }
 }

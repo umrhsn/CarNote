@@ -20,13 +20,17 @@ class AnimatedButton extends StatefulWidget {
   State<AnimatedButton> createState() => _AnimatedButtonState();
 }
 
-class _AnimatedButtonState extends State<AnimatedButton> with SingleTickerProviderStateMixin {
+class _AnimatedButtonState extends State<AnimatedButton>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: AppNums.durationForwardButtonAnimation));
+    _animationController = AnimationController(
+        vsync: this,
+        duration: const Duration(
+            milliseconds: AppNums.durationForwardButtonAnimation));
   }
 
   @override
@@ -38,24 +42,32 @@ class _AnimatedButtonState extends State<AnimatedButton> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     return ScaleTransition(
-      scale: Tween<double>(begin: AppNums.tweenBegin, end: AppNums.tweenEnd).animate(_animationController),
+      scale: Tween<double>(begin: AppNums.tweenBegin, end: AppNums.tweenEnd)
+          .animate(_animationController),
       child: ElevatedButton(
         onPressed: widget.btnEnabled
             ? () {
                 _animationController.forward();
-                Future.delayed(const Duration(milliseconds: AppNums.durationReverseButtonAnimation), () => _animationController.reverse());
+                Future.delayed(
+                    const Duration(
+                        milliseconds: AppNums.durationReverseButtonAnimation),
+                    () => _animationController.reverse());
                 widget.onPressed!();
               }
             : null,
         style: !widget.btnEnabled
             ? ButtonStyle(
                 elevation: WidgetStateProperty.all(0),
-                foregroundColor: WidgetStateProperty.all(AppColors.getBtnDisabledForeground(context)),
-                backgroundColor: WidgetStateProperty.all(AppColors.getBtnDisabledBackground(context)),
-                fixedSize: WidgetStateProperty.all(const Size(double.maxFinite, AppDimens.elevatedButtonHeight)),
+                foregroundColor: WidgetStateProperty.all(
+                    AppColors.getBtnDisabledForeground(context)),
+                backgroundColor: WidgetStateProperty.all(
+                    AppColors.getBtnDisabledBackground(context)),
+                fixedSize: WidgetStateProperty.all(const Size(
+                    double.maxFinite, AppDimens.elevatedButtonHeight)),
               )
             : ButtonStyle(
-                fixedSize: WidgetStateProperty.all(const Size(double.maxFinite, AppDimens.elevatedButtonHeight)),
+                fixedSize: WidgetStateProperty.all(const Size(
+                    double.maxFinite, AppDimens.elevatedButtonHeight)),
               ),
         child: Text(widget.text),
       ),

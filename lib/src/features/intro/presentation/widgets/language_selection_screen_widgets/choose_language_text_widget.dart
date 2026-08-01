@@ -1,18 +1,12 @@
+import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChooseLanguageTextWidget extends StatelessWidget {
-  const ChooseLanguageTextWidget({
-    super.key,
-  });
+  const ChooseLanguageTextWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return FittedBox(
-      child: Text(
-        "اخــــتَـــــــر اللُّــــغَــــــــة\nCHOOSE LANGUAGE",
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: Theme.of(context).textTheme.titleLarge!.fontSize, fontWeight: FontWeight.bold),
-      ),
-    );
+    return SizedBox(height: AppDimens.sizedBox80.r);
   }
 }

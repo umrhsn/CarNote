@@ -30,7 +30,7 @@ class AddConsumableScreenState extends State<AddConsumableScreen> {
     return BlocBuilder<ConsumableCubit, ConsumableState>(
       builder: (context, state) => PopScope(
         canPop: true,
-        onPopInvoked: (didPop) => _resetControllersValues(),
+        onPopInvokedWithResult: (didPop, _) => _resetControllersValues(),
         child: Scaffold(
           appBar: AppBar(
             toolbarHeight: AppDimens.appBarHeight80,
@@ -47,7 +47,8 @@ class AddConsumableScreenState extends State<AddConsumableScreen> {
                 const Spacer(),
                 BottomButtonsWidget(cubit: cubit),
                 const SizedBox(height: AppDimens.sizedBox15),
-                const BannerAdWidget(androidAdUnitId: AppIDs.adUnitAddConsumable),
+                const BannerAdWidget(
+                    androidAdUnitId: AppIDs.adUnitAddConsumable),
               ],
             ),
           ),

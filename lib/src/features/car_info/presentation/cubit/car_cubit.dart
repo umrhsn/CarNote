@@ -1,5 +1,6 @@
 // lib/src/features/car_info/presentation/cubit/car_cubit.dart
 import 'package:bot_toast/bot_toast.dart';
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/config/routes/app_routes.dart';
 import 'package:car_note/src/core/use_cases/use_case.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
@@ -11,7 +12,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 part 'car_state.dart';
 

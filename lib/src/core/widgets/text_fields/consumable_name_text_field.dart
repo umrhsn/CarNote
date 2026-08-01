@@ -14,7 +14,8 @@ class ConsumableNameTextField extends StatefulWidget {
   ConsumableNameTextField({super.key, this.index});
 
   @override
-  State<ConsumableNameTextField> createState() => _ConsumableNameTextFieldState();
+  State<ConsumableNameTextField> createState() =>
+      _ConsumableNameTextFieldState();
 }
 
 class _ConsumableNameTextFieldState extends State<ConsumableNameTextField> {
@@ -26,26 +27,63 @@ class _ConsumableNameTextFieldState extends State<ConsumableNameTextField> {
       children: [
         TextFormField(
           controller: cubit.consumableNameController,
-          onEditingComplete: () => widget.index == null ? CustomTextFormField.requestFocus(context, cubit.lastChangedFocus) : null,
+          onEditingComplete: () => widget.index == null
+              ? CustomTextFormField.requestFocus(
+                  context, cubit.lastChangedFocus)
+              : null,
           decoration: InputDecoration(
             filled: false,
-            hintText:
-                widget.index == null ? AppStrings.nameHint(context) : DatabaseHelper.consumableBox.get(AppKeys.consumableBox)![widget.index!].name,
-            hintStyle: TextStyle(fontWeight: FontWeight.normal, color: context.isLight ? AppColors.hintLight : AppColors.hintDark),
-            labelStyle: TextStyle(color: context.isLight ? AppColors.hintLight : AppColors.hintDark),
-            focusColor: context.isLight ? AppColors.textFieldFocusedLight : AppColors.textFieldFocusedDark,
+            hintText: widget.index == null
+                ? AppStrings.nameHint(context)
+                : DatabaseHelper.consumableBox
+                    .get(AppKeys.consumableBox)![widget.index!]
+                    .name,
+            hintStyle: TextStyle(
+                fontWeight: FontWeight.normal,
+                color:
+                    context.isLight ? AppColors.hintLight : AppColors.hintDark),
+            labelStyle: TextStyle(
+                color:
+                    context.isLight ? AppColors.hintLight : AppColors.hintDark),
+            focusColor: context.isLight
+                ? AppColors.textFieldFocusedLight
+                : AppColors.textFieldFocusedDark,
             border: UnderlineInputBorder(
-                borderSide: BorderSide(color: context.isLight ? AppColors.hintLight : AppColors.hintDark, width: 1.2, strokeAlign: 0)),
+                borderSide: BorderSide(
+                    color: context.isLight
+                        ? AppColors.hintLight
+                        : AppColors.hintDark,
+                    width: 1.2,
+                    strokeAlign: 0)),
             enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: context.isLight ? AppColors.hintLight : AppColors.hintDark, width: 1.2, strokeAlign: 0)),
+                borderSide: BorderSide(
+                    color: context.isLight
+                        ? AppColors.hintLight
+                        : AppColors.hintDark,
+                    width: 1.2,
+                    strokeAlign: 0)),
             disabledBorder: null,
             focusedErrorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: context.isLight ? AppColors.errorLight : AppColors.errorDark, width: 2, strokeAlign: 0)),
+                borderSide: BorderSide(
+                    color: context.isLight
+                        ? AppColors.errorLight
+                        : AppColors.errorDark,
+                    width: 2,
+                    strokeAlign: 0)),
             errorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: context.isLight ? AppColors.errorLight : AppColors.errorDark, width: 1.2, strokeAlign: 0)),
+                borderSide: BorderSide(
+                    color: context.isLight
+                        ? AppColors.errorLight
+                        : AppColors.errorDark,
+                    width: 1.2,
+                    strokeAlign: 0)),
             focusedBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                    color: context.isLight ? AppColors.textFieldFocusedLight : AppColors.textFieldFocusedDark, strokeAlign: 0, width: 1.2)),
+                    color: context.isLight
+                        ? AppColors.textFieldFocusedLight
+                        : AppColors.textFieldFocusedDark,
+                    strokeAlign: 0,
+                    width: 1.2)),
           ),
           validator: (value) {
             if (cubit.consumableNameController.text.isEmpty) {
@@ -54,7 +92,9 @@ class _ConsumableNameTextFieldState extends State<ConsumableNameTextField> {
             return null;
           },
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          textInputAction: widget.index == null ? TextInputAction.next : TextInputAction.done,
+          textInputAction: widget.index == null
+              ? TextInputAction.next
+              : TextInputAction.done,
         ),
       ],
     );

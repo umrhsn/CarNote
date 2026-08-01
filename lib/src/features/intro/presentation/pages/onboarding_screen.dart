@@ -10,6 +10,7 @@ import 'package:car_note/src/core/utils/app_nums.dart';
 import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:car_note/src/core/widgets/ads/banner_ad_widget.dart';
 import 'package:car_note/src/core/widgets/buttons/animated_button.dart';
+import 'package:car_note/src/core/widgets/buttons/animated_icon_button.dart';
 import 'package:car_note/src/features/intro/presentation/widgets/onboarding_screen/pager_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,16 +31,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    _sliderTimer = Timer.periodic(const Duration(seconds: AppNums.durationOnboarding), (timer) {
-      if (_currentShowIndex == 0) {
-        _pageController.animateTo(context.width, duration: const Duration(seconds: 1), curve: Curves.fastOutSlowIn);
-      } else if (_currentShowIndex == 1) {
-        _pageController.animateTo(context.width * 2, duration: const Duration(seconds: 1), curve: Curves.fastOutSlowIn);
-      } else if (_currentShowIndex == 2) {
-        _pageController.animateTo(context.width * 3, duration: const Duration(seconds: 1), curve: Curves.fastOutSlowIn);
-      } else if (_currentShowIndex == 3) {
-        _pageController.animateTo(0, duration: const Duration(seconds: 1), curve: Curves.fastOutSlowIn);
-      }
+    _sliderTimer = Timer.periodic(
+        const Duration(seconds: AppNums.durationOnboarding), (timer) {
+      final int next = (_currentShowIndex + 1) % AppLists.onboardingPagesCount;
+      _pageController.animateToPage(
+        next,
+        duration: const Duration(milliseconds: AppNums.durationIntroPageScroll),
+        curve: Curves.fastOutSlowIn,
+      );
     });
   }
 
@@ -53,55 +52,170 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      body: _buildBodyContent(),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+      extendBodyBehindAppBar: true,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildBackgroundAccent(),
+          Column(
+            children: [
+              SizedBox(height: context.paddingTop),
+              _buildTopActions(),
+              Expanded(child: _buildPager(context)),
+              _buildPageIndicator(),
+              _buildPageButtons(context),
+              const BannerAdWidget(androidAdUnitId: AppIDs.adUnitOnboarding),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
-  Column _buildBodyContent() => Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          SizedBox(height: context.paddingTop),
-          _buildPager(),
-          _buildPageIndicator(),
-          _buildPageButtons(context),
-          const BannerAdWidget(androidAdUnitId: AppIDs.adUnitOnboarding)
-        ],
-      );
-
-  Padding _buildPageButtons(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(AppDimens.padding20),
-        child: SafeArea(
-          child: Column(
-            children: [
-              AnimatedButton(
-                text: AppStrings.btnContinue(context),
-                onPressed: () => Navigator.pushReplacementNamed(context, Routes.carInfoRoute),
-              ),
-            ],
+  Widget _buildBackgroundAccent() {
+    return Stack(
+      children: [
+        Positioned(
+          top: -AppDimens.sizedBox100.r,
+          left: -AppDimens.sizedBox100.r,
+          child: Container(
+            width: AppDimens.sizedBox200.r * 2,
+            height: AppDimens.sizedBox200.r * 2,
+            decoration: BoxDecoration(
+              color: AppColors.getSuccessColor(context).withValues(alpha: 0.06),
+              shape: BoxShape.circle,
+            ),
           ),
         ),
-      );
+        Positioned(
+          bottom: -AppDimens.sizedBox100.r,
+          right: -AppDimens.sizedBox100.r,
+          child: Container(
+            width: AppDimens.sizedBox200.r * 2,
+            height: AppDimens.sizedBox200.r * 2,
+            decoration: BoxDecoration(
+              color: AppColors.getWarningColor(context).withValues(alpha: 0.06),
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTopActions() {
+    final bool isLast = _currentShowIndex == AppLists.onboardingPagesCount - 1;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppDimens.padding15.r),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          AnimatedOpacity(
+            opacity: _currentShowIndex > 0 ? 1 : 0,
+            duration:
+                const Duration(milliseconds: AppNums.durationIntroCardPress),
+            child: AnimatedIconButton(
+              icon: Icons.arrow_back_ios_new,
+              onPressed: () {
+                if (_currentShowIndex > 0) {
+                  _pageController.animateToPage(
+                    _currentShowIndex - 1,
+                    duration: const Duration(
+                        milliseconds: AppNums.durationIntroPageScroll),
+                    curve: Curves.fastOutSlowIn,
+                  );
+                }
+              },
+            ),
+          ),
+          TextButton(
+            onPressed: () =>
+                Navigator.pushReplacementNamed(context, Routes.carInfoRoute),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppDimens.padding15.r,
+                vertical: AppDimens.padding10.r,
+              ),
+              foregroundColor: AppColors.getHintColor(context),
+            ),
+            child: Text(
+              isLast ? '' : AppStrings.skip(context),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Padding _buildPageButtons(BuildContext context) {
+    final bool isLast = _currentShowIndex == AppLists.onboardingPagesCount - 1;
+    return Padding(
+      padding: EdgeInsets.all(AppDimens.padding20.r),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: isLast
+                      ? AnimatedButton(
+                          text: AppStrings.btnContinue(context),
+                          onPressed: () => Navigator.pushReplacementNamed(
+                              context, Routes.carInfoRoute),
+                        )
+                      : AnimatedButton(
+                          text: AppStrings.btnContinue(context),
+                          onPressed: () {
+                            _pageController.nextPage(
+                              duration: const Duration(
+                                  milliseconds:
+                                      AppNums.durationIntroPageScroll),
+                              curve: Curves.fastOutSlowIn,
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   SmoothPageIndicator _buildPageIndicator() => SmoothPageIndicator(
-        controller: _pageController, // PageController
+        controller: _pageController,
         count: AppLists.onboardingPages(context).length,
+        onDotClicked: (index) => _pageController.animateToPage(
+          index,
+          duration:
+              const Duration(milliseconds: AppNums.durationIntroPageScroll),
+          curve: Curves.fastOutSlowIn,
+        ),
         effect: WormEffect(
           activeDotColor: AppColors.getPrimaryColor(context),
           dotColor: AppColors.getHintColor(context).withAlpha(100),
-          dotHeight: 6.r,
-          dotWidth: 16.r,
-          spacing: 15.r,
+          dotHeight: AppDimens.progressIndicatorLineHeight.r,
+          dotWidth: AppDimens.sizedBox20.r,
+          spacing: AppDimens.sizedBox15.r,
         ),
       );
 
-  Expanded _buildPager() => Expanded(
-        child: PageView(
-          controller: _pageController,
-          pageSnapping: true,
-          onPageChanged: (index) => _currentShowIndex = index,
-          scrollDirection: Axis.horizontal,
-          children: List.generate(AppLists.onboardingPagesCount, (index) => PagerWidget(data: AppLists.onboardingPages(context)[index])),
+  PageView _buildPager(BuildContext context) => PageView(
+        controller: _pageController,
+        pageSnapping: true,
+        onPageChanged: (index) => setState(() => _currentShowIndex = index),
+        scrollDirection: Axis.horizontal,
+        children: List.generate(
+          AppLists.onboardingPagesCount,
+          (index) =>
+              PagerWidget(data: AppLists.onboardingPages(context)[index]),
         ),
       );
 }

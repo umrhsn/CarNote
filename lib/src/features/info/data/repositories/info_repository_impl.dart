@@ -25,9 +25,11 @@ class InfoRepositoryImpl implements InfoRepository {
   }
 
   @override
-  Either<Failure, List<DashboardItem>> getDashboardItemsByCategory(int category) {
+  Either<Failure, List<DashboardItem>> getDashboardItemsByCategory(
+      int category) {
     try {
-      final dashboardItems = localDataSource.getDashboardItemsByCategory(context, category);
+      final dashboardItems =
+          localDataSource.getDashboardItemsByCategory(context, category);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to get dashboard items by category'));
@@ -37,7 +39,8 @@ class InfoRepositoryImpl implements InfoRepository {
   @override
   Either<Failure, List<DashboardItem>> searchDashboardItems(String query) {
     try {
-      final dashboardItems = localDataSource.searchDashboardItems(context, query);
+      final dashboardItems =
+          localDataSource.searchDashboardItems(context, query);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to search dashboard items'));
@@ -45,7 +48,8 @@ class InfoRepositoryImpl implements InfoRepository {
   }
 
   @override
-  Either<Failure, List<DashboardItem>> sortDashboardItems(List<DashboardItem> items, String sortBy) {
+  Either<Failure, List<DashboardItem>> sortDashboardItems(
+      List<DashboardItem> items, String sortBy) {
     try {
       final sortedItems = localDataSource.sortDashboardItems(items, sortBy);
       return Right(sortedItems);

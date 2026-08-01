@@ -22,7 +22,8 @@ class CarListItem extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, name, type, modelYear, currentKm, createdAt, lastUpdated, isActive];
+  List<Object?> get props =>
+      [id, name, type, modelYear, currentKm, createdAt, lastUpdated, isActive];
 
   CarListItem copyWith({
     String? id,

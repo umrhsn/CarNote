@@ -22,13 +22,17 @@ class AnimatedIconButton extends StatefulWidget {
   State<AnimatedIconButton> createState() => _AnimatedIconButtonState();
 }
 
-class _AnimatedIconButtonState extends State<AnimatedIconButton> with TickerProviderStateMixin {
+class _AnimatedIconButtonState extends State<AnimatedIconButton>
+    with TickerProviderStateMixin {
   late AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: AppNums.durationForwardButtonAnimation));
+    _animationController = AnimationController(
+        vsync: this,
+        duration: const Duration(
+            milliseconds: AppNums.durationForwardButtonAnimation));
   }
 
   @override
@@ -40,18 +44,27 @@ class _AnimatedIconButtonState extends State<AnimatedIconButton> with TickerProv
   @override
   Widget build(BuildContext context) {
     return ScaleTransition(
-      scale: Tween<double>(begin: AppNums.tweenBegin, end: AppNums.tweenEnd).animate(_animationController),
+      scale: Tween<double>(begin: AppNums.tweenBegin, end: AppNums.tweenEnd)
+          .animate(_animationController),
       child: IconButton(
         onPressed: widget.btnEnabled
             ? () {
                 _animationController.forward();
-                Future.delayed(const Duration(milliseconds: AppNums.durationReverseButtonAnimation), () => _animationController.reverse());
+                Future.delayed(
+                    const Duration(
+                        milliseconds: AppNums.durationReverseButtonAnimation),
+                    () => _animationController.reverse());
                 widget.onPressed!();
               }
             : null,
         style: !widget.btnEnabled
-            ? ButtonStyle(foregroundColor: WidgetStateProperty.all(AppColors.getBtnDisabledBackground(context)))
-            : ButtonStyle(foregroundColor: WidgetStateProperty.all(context.isLight ? AppColors.iconButtonLight : AppColors.iconButtonDark)),
+            ? ButtonStyle(
+                foregroundColor: WidgetStateProperty.all(
+                    AppColors.getBtnDisabledBackground(context)))
+            : ButtonStyle(
+                foregroundColor: WidgetStateProperty.all(context.isLight
+                    ? AppColors.iconButtonLight
+                    : AppColors.iconButtonDark)),
         icon: Icon(widget.icon),
         tooltip: widget.tooltip,
       ),

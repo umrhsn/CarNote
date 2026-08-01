@@ -5,12 +5,15 @@ class AppTextFieldThemes {
   static InputDecorationTheme inputDecorationTheme({required bool isLight}) {
     UnderlineInputBorder focusedBorder = UnderlineInputBorder(
       borderSide: BorderSide(
-        color: isLight ? AppColors.textFieldFocusedLight : AppColors.textFieldFocusedDark,
+        color: isLight
+            ? AppColors.textFieldFocusedLight
+            : AppColors.textFieldFocusedDark,
         width: 2.0,
       ),
     );
 
-    UnderlineInputBorder underlineInputBorderWithColorHint = UnderlineInputBorder(
+    UnderlineInputBorder underlineInputBorderWithColorHint =
+        UnderlineInputBorder(
       borderSide: BorderSide(
         color: isLight ? AppColors.hintLight : AppColors.hintDark,
         width: 0,
@@ -33,13 +36,16 @@ class AppTextFieldThemes {
 
     return InputDecorationTheme(
       filled: true,
-      fillColor: isLight ? AppColors.textFieldFillLight : AppColors.textFieldFillDark,
+      fillColor:
+          isLight ? AppColors.textFieldFillLight : AppColors.textFieldFillDark,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       floatingLabelStyle: TextStyle(
         color: isLight ? AppColors.primaryLight : AppColors.primaryDark,
         fontWeight: FontWeight.w600,
       ),
-      focusColor: isLight ? AppColors.textFieldFocusedLight : AppColors.textFieldFocusedDark,
+      focusColor: isLight
+          ? AppColors.textFieldFocusedLight
+          : AppColors.textFieldFocusedDark,
       labelStyle: TextStyle(
         color: isLight ? AppColors.hintLight : AppColors.hintDark,
         fontWeight: FontWeight.w500,
@@ -48,7 +54,9 @@ class AppTextFieldThemes {
       // enabledBorder: underlineInputBorderWithColorHint,
       disabledBorder: underlineInputBorderWithColorHint.copyWith(
         borderSide: BorderSide(
-          color: isLight ? AppColors.hintLight.withOpacity(0.3) : AppColors.hintDark.withOpacity(0.3),
+          color: isLight
+              ? AppColors.hintLight.withValues(alpha: 0.3)
+              : AppColors.hintDark.withValues(alpha: 0.3),
           width: 1.0,
         ),
       ),
@@ -66,7 +74,9 @@ class AppTextFieldThemes {
       ),
       hintStyle: TextStyle(
           fontWeight: FontWeight.normal,
-          color: isLight ? AppColors.hintLight.withOpacity(0.7) : AppColors.hintDark.withOpacity(0.7)),
+          color: isLight
+              ? AppColors.hintLight.withValues(alpha: 0.7)
+              : AppColors.hintDark.withValues(alpha: 0.7)),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:bot_toast/bot_toast.dart';
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/config/locale/app_localizations_setup.dart';
 import 'package:car_note/src/core/services/form_validation/form_validation.dart';
 import 'package:car_note/src/features/car_info/presentation/cubit/car_cubit.dart';
@@ -8,9 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+
 import 'src/config/routes/app_routes.dart';
 import 'src/config/themes/app_theme.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class CarNote extends StatelessWidget {
   const CarNote({super.key});
@@ -21,12 +22,14 @@ class CarNote extends StatelessWidget {
       create: (BuildContext context) => FormValidation(),
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => di.sl<LocaleCubit>()..getSavedLang()),
+          BlocProvider(
+              create: (context) => di.sl<LocaleCubit>()..getSavedLang()),
           BlocProvider(create: (context) => di.sl<CarCubit>()),
           BlocProvider(create: (context) => di.sl<ConsumableCubit>()),
         ],
         child: BlocBuilder<LocaleCubit, LocaleState>(
-          buildWhen: (previousState, currentState) => previousState != currentState,
+          buildWhen: (previousState, currentState) =>
+              previousState != currentState,
           builder: (context, state) => ScreenUtilInit(
             builder: (context, child) => MaterialApp(
               builder: BotToastInit(),
@@ -37,8 +40,10 @@ class CarNote extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               locale: state.locale,
               supportedLocales: AppLocalizationsSetup.supportedLocales,
-              localeResolutionCallback: AppLocalizationsSetup.localeResolutionCallback,
-              localizationsDelegates: AppLocalizationsSetup.localizationsDelegates,
+              localeResolutionCallback:
+                  AppLocalizationsSetup.localeResolutionCallback,
+              localizationsDelegates:
+                  AppLocalizationsSetup.localizationsDelegates,
             ),
           ),
         ),

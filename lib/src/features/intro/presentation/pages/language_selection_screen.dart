@@ -1,4 +1,5 @@
 import 'package:car_note/src/core/extensions/media_query_values.dart';
+import 'package:car_note/src/core/utils/app_colors.dart';
 import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/core/utils/app_ids.dart';
 import 'package:car_note/src/core/utils/app_nums.dart';
@@ -15,10 +16,12 @@ class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
 
   @override
-  State<LanguageSelectionScreen> createState() => _LanguageSelectionScreenState();
+  State<LanguageSelectionScreen> createState() =>
+      _LanguageSelectionScreenState();
 }
 
-class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> with TickerProviderStateMixin {
+class _LanguageSelectionScreenState extends State<LanguageSelectionScreen>
+    with TickerProviderStateMixin {
   late AnimationController _arAnimationController;
   late AnimationController _enAnimationController;
   bool _arSelected = false;
@@ -27,8 +30,14 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> with 
   @override
   void initState() {
     super.initState();
-    _arAnimationController = AnimationController(vsync: this, duration: const Duration(milliseconds: AppNums.durationForwardButtonAnimation));
-    _enAnimationController = AnimationController(vsync: this, duration: const Duration(milliseconds: AppNums.durationForwardButtonAnimation));
+    _arAnimationController = AnimationController(
+        vsync: this,
+        duration: const Duration(
+            milliseconds: AppNums.durationForwardButtonAnimation));
+    _enAnimationController = AnimationController(
+        vsync: this,
+        duration: const Duration(
+            milliseconds: AppNums.durationForwardButtonAnimation));
   }
 
   @override
@@ -41,46 +50,108 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> with 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+      extendBodyBehindAppBar: true,
       body: Stack(
+        fit: StackFit.expand,
         children: [
-          Center(
+          _buildBackgroundAccent(),
+          SafeArea(
+            bottom: false,
             child: Directionality(
               textDirection: TextDirection.ltr,
-              child: SizedBox(
-                width: context.isTablet ? 190.w : 190.h,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const ChooseLanguageTextWidget(),
-                    SizedBox(height: AppDimens.sizedBox15.r),
-                    _buildLangWidgetsRow(context),
-                    ContinueButtonWidget(arSelected: _arSelected, enSelected: _enSelected),
-                  ],
-                ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: AppDimens.padding20.r),
+                    child: ConstrainedBox(
+                      constraints:
+                          BoxConstraints(minHeight: constraints.maxHeight),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const ChooseLanguageTextWidget(),
+                            _buildLangCards(context),
+                            SizedBox(height: AppDimens.sizedBox20.r),
+                            ContinueButtonWidget(
+                                arSelected: _arSelected,
+                                enSelected: _enSelected),
+                            SizedBox(height: AppDimens.sizedBox80.r),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),
-          const BannerAdWidget(androidAdUnitId: AppIDs.adUnitLangSelection),
+          const Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: BannerAdWidget(androidAdUnitId: AppIDs.adUnitLangSelection),
+          ),
         ],
       ),
     );
   }
 
-  Row _buildLangWidgetsRow(BuildContext context) => Row(
+  Widget _buildBackgroundAccent() {
+    return Stack(
+      children: [
+        Positioned(
+          top: -AppDimens.sizedBox100.r,
+          right: -AppDimens.sizedBox100.r,
+          child: Container(
+            width: AppDimens.sizedBox200.r * 2,
+            height: AppDimens.sizedBox200.r * 2,
+            decoration: BoxDecoration(
+              color: AppColors.getPrimaryColor(context).withValues(alpha: 0.08),
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: -AppDimens.sizedBox100.r,
+          left: -AppDimens.sizedBox100.r,
+          child: Container(
+            width: AppDimens.sizedBox200.r * 2,
+            height: AppDimens.sizedBox200.r * 2,
+            decoration: BoxDecoration(
+              color: AppColors.getSuccessColor(context).withValues(alpha: 0.06),
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLangCards(BuildContext context) {
+    final double width = context.isTablet ? 190.w : 190.h;
+    return SizedBox(
+      width: width,
+      child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _buildArLangWidget(context),
-          SizedBox(width: AppDimens.sizedBox10.r),
+          SizedBox(width: AppDimens.sizedBox20.r),
           _buildEnLangWidget(context),
         ],
-      );
+      ),
+    );
+  }
 
-  InkWell _buildArLangWidget(BuildContext context) => InkWell(
+  Widget _buildArLangWidget(BuildContext context) => InkWell(
         highlightColor: Colors.transparent,
         splashFactory: NoSplash.splashFactory,
+        borderRadius: BorderRadius.circular(AppDimens.borderRadius30.r),
         onTap: () {
           _triggerAnimation(controller: _arAnimationController);
           setState(() {
@@ -93,12 +164,15 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> with 
           isSelected: _arSelected,
           image: AssetManager.ar,
           animationController: _arAnimationController,
+          languageName: 'Arabic',
+          languageNativeLabel: 'العربية',
         ),
       );
 
-  InkWell _buildEnLangWidget(BuildContext context) => InkWell(
+  Widget _buildEnLangWidget(BuildContext context) => InkWell(
         highlightColor: Colors.transparent,
         splashFactory: NoSplash.splashFactory,
+        borderRadius: BorderRadius.circular(AppDimens.borderRadius30.r),
         onTap: () {
           _triggerAnimation(controller: _enAnimationController);
           setState(() {
@@ -111,11 +185,15 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> with 
           isSelected: _enSelected,
           image: AssetManager.en,
           animationController: _enAnimationController,
+          languageName: 'English',
+          languageNativeLabel: 'English',
         ),
       );
 
   void _triggerAnimation({required AnimationController controller}) {
     controller.forward();
-    Future.delayed(const Duration(milliseconds: AppNums.durationReverseButtonAnimation), () => controller.reverse());
+    Future.delayed(
+        const Duration(milliseconds: AppNums.durationReverseButtonAnimation),
+        () => controller.reverse());
   }
 }

@@ -24,6 +24,8 @@ class AppSystemUiOverlayStyle {
 
   static SystemUiOverlayStyle setSystemUiOverlayStyle({required bool isLight}) {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    return isLight ? AppSystemUiOverlayStyle.light : AppSystemUiOverlayStyle.dark;
+    return isLight
+        ? AppSystemUiOverlayStyle.light
+        : AppSystemUiOverlayStyle.dark;
   }
 }

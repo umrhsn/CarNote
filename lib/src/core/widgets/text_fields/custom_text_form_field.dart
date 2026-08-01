@@ -54,7 +54,9 @@ class CustomTextFormField extends StatelessWidget {
           errorText: validationItem!.error,
           errorStyle: TextStyle(
             color: AppColors.getErrorColor(context),
-            fontFamily: LocaleCubit.currentLangCode == AppStrings.en ? AppStrings.fontFamilyEn : AppStrings.fontFamilyAr,
+            fontFamily: LocaleCubit.currentLangCode == AppStrings.en
+                ? AppStrings.fontFamilyEn
+                : AppStrings.fontFamilyAr,
           ),
         ),
         onChanged: (String? value) => validateItemForm!(value),
@@ -66,5 +68,7 @@ class CustomTextFormField extends StatelessWidget {
     );
   }
 
-  static void requestFocus(BuildContext context, FocusNode? requestedFocusNode) => FocusScope.of(context).requestFocus(requestedFocusNode);
+  static void requestFocus(
+          BuildContext context, FocusNode? requestedFocusNode) =>
+      FocusScope.of(context).requestFocus(requestedFocusNode);
 }

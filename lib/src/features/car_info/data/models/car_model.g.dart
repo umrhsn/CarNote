@@ -26,7 +26,7 @@ class CarModelAdapter extends TypeAdapter<CarModel> {
   @override
   void write(BinaryWriter writer, CarModel obj) {
     writer
-      ..writeByte(3)  // Number of fields
+      ..writeByte(3) // Number of fields
       ..writeByte(0)
       ..write(obj.type)
       ..writeByte(1)

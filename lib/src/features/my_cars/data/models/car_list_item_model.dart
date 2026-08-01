@@ -7,25 +7,25 @@ part 'car_list_item_model.g.dart';
 class CarListItemModel extends HiveObject {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String name;
-  
+
   @HiveField(2)
   final String type;
-  
+
   @HiveField(3)
   final int modelYear;
-  
+
   @HiveField(4)
   final int currentKm;
-  
+
   @HiveField(5)
   final DateTime createdAt;
-  
+
   @HiveField(6)
   final DateTime lastUpdated;
-  
+
   @HiveField(7)
   final bool isActive;
 
@@ -76,8 +76,10 @@ class CarListItemModel extends HiveObject {
       type: json['type'] ?? '',
       modelYear: json['modelYear'] ?? 0,
       currentKm: json['currentKm'] ?? 0,
-      createdAt: DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
-      lastUpdated: DateTime.parse(json['lastUpdated'] ?? DateTime.now().toIso8601String()),
+      createdAt:
+          DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+      lastUpdated: DateTime.parse(
+          json['lastUpdated'] ?? DateTime.now().toIso8601String()),
       isActive: json['isActive'] ?? false,
     );
   }

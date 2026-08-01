@@ -17,7 +17,8 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace = "com.umrhsn.car_note"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "27.0.12077973"
+    buildToolsVersion = "36.0.0"
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -57,6 +58,6 @@ flutter {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.0")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.20")
     implementation("com.google.android.material:material:1.9.0")
 }

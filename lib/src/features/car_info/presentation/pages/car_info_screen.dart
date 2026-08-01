@@ -4,11 +4,11 @@ import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/core/utils/app_ids.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
 import 'package:car_note/src/core/widgets/ads/banner_ad_widget.dart';
+import 'package:car_note/src/core/widgets/logo/logo_widget.dart';
 import 'package:car_note/src/features/car_info/presentation/cubit/car_cubit.dart';
 import 'package:car_note/src/features/car_info/presentation/widgets/car_type_text_form_field.dart';
 import 'package:car_note/src/features/car_info/presentation/widgets/continue_button.dart';
 import 'package:car_note/src/features/car_info/presentation/widgets/current_kilometer_text_form_field.dart';
-import 'package:car_note/src/core/widgets/logo/logo_widget.dart';
 import 'package:car_note/src/features/car_info/presentation/widgets/model_year_text_form_field.dart';
 import 'package:car_note/src/features/car_info/presentation/widgets/switch_lang_button_widget.dart';
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
@@ -27,7 +27,8 @@ class _MyHomePageState extends State<CarInfoScreen> {
   @override
   void initState() {
     super.initState();
-    if (AppTourService.shouldBeginTour(prefsBoolKey: AppKeys.prefsBoolBeginCarInfoScreenTour)) {
+    if (AppTourService.shouldBeginTour(
+        prefsBoolKey: AppKeys.prefsBoolBeginCarInfoScreenTour)) {
       AppTourService.beginCarInfoScreenTour(context);
     }
   }
@@ -52,9 +53,12 @@ class _MyHomePageState extends State<CarInfoScreen> {
                     children: [
                       const LogoWidget(),
                       SizedBox(height: AppDimens.sizedBox20.r),
-                      CarTypeTextFormField(carCubit: carCubit, validator: validator),
-                      ModelYearTextFormField(carCubit: carCubit, validator: validator),
-                      CurrentKilometerTextFormField(carCubit: carCubit, validator: validator),
+                      CarTypeTextFormField(
+                          carCubit: carCubit, validator: validator),
+                      ModelYearTextFormField(
+                          carCubit: carCubit, validator: validator),
+                      CurrentKilometerTextFormField(
+                          carCubit: carCubit, validator: validator),
                       SizedBox(height: AppDimens.sizedBox15.r),
                       ContinueButton(validator: validator, carCubit: carCubit),
                     ],

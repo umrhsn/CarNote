@@ -1,8 +1,8 @@
 import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/core/utils/app_strings.dart';
-import 'package:car_note/src/features/my_cars/presentation/widgets/switch_lang_button_widget.dart';
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
 import 'package:car_note/src/features/my_cars/presentation/widgets/my_cars_screen_widget.dart';
+import 'package:car_note/src/features/my_cars/presentation/widgets/switch_lang_button_widget.dart';
 import 'package:flutter/material.dart';
 
 class MyCarsScreen extends StatefulWidget {

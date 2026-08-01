@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class ChangeIntervalTextFormField extends StatelessWidget {
-  const ChangeIntervalTextFormField({super.key, required this.cubit, required this.index});
+  const ChangeIntervalTextFormField(
+      {super.key, required this.cubit, required this.index});
 
   final ConsumableCubit cubit;
   final int index;
@@ -27,7 +28,8 @@ class ChangeIntervalTextFormField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: AppStrings.changeIntervalLabel(context),
           floatingLabelStyle: TextStyle(
-            color: AppColors.getChangeIntervalLabelColorIndexed(context, cubit: cubit, index: index),
+            color: AppColors.getChangeIntervalLabelColorIndexed(context,
+                cubit: cubit, index: index),
             fontWeight: FontWeight.bold,
           ),
         ),

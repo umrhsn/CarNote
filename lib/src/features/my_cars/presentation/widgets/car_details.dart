@@ -1,8 +1,8 @@
 import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/features/my_cars/presentation/widgets/car_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 class CarDetails extends StatelessWidget {
   const CarDetails({

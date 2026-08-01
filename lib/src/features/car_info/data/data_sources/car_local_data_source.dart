@@ -4,6 +4,7 @@ import 'package:car_note/src/features/car_info/domain/entities/car.dart';
 
 abstract class CarLocalDataSource {
   Future<bool> saveCar(Car car);
+
   Car? getCar();
 }
 

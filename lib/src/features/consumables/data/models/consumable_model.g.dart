@@ -28,7 +28,7 @@ class ConsumableModelAdapter extends TypeAdapter<ConsumableModel> {
   @override
   void write(BinaryWriter writer, ConsumableModel obj) {
     writer
-      ..writeByte(5)  // Number of fields
+      ..writeByte(5) // Number of fields
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)

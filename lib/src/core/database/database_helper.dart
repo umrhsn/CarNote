@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:bot_toast/bot_toast.dart';
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/core/extensions/string_helper.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
 import 'package:car_note/src/core/utils/app_lists.dart';
@@ -16,7 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class DatabaseHelper {
   Future<void> init() async {
@@ -140,8 +140,10 @@ class DatabaseHelper {
         );
       }
 
-      writeConsumablesData(context).then((value) =>
-          BotToast.showText(text: AppStrings.dataSavedSuccessfully(context)));
+      writeConsumablesData(context).then((value) {
+        if (!context.mounted) return;
+        BotToast.showText(text: AppStrings.dataSavedSuccessfully(context));
+      });
       return true;
     }
   }

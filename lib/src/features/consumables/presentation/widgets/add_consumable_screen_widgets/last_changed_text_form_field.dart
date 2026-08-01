@@ -28,18 +28,26 @@ class LastChangedTextFormField extends StatelessWidget {
               controller: cubit.lastChangedController,
               focusNode: cubit.lastChangedFocus,
               cursorColor: AppColors.getTextFieldBorderAndLabelFocused(context),
-              onChanged: (_) => cubit.getAddLastChangedKmValidatingText(context),
-              onEditingComplete: () => CustomTextFormField.requestFocus(context, cubit.changeIntervalFocus),
+              onChanged: (_) =>
+                  cubit.getAddLastChangedKmValidatingText(context),
+              onEditingComplete: () => CustomTextFormField.requestFocus(
+                  context, cubit.changeIntervalFocus),
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 labelText: AppStrings.lastChangedAtLabel(context),
                 floatingLabelStyle: TextStyle(
-                  color: AppColors.getLastChangedAndChangeIntervalLabelColor(context, cubit: cubit),
+                  color: AppColors.getLastChangedAndChangeIntervalLabelColor(
+                      context,
+                      cubit: cubit),
                   fontWeight: FontWeight.bold,
                 ),
-                focusedBorder: AppInputBorders.getLastChangedAndChangeIntervalFocusedBorder(context, cubit: cubit),
-                enabledBorder: AppInputBorders.getLastChangedAndChangeIntervalEnabledBorder(context, cubit: cubit),
+                focusedBorder: AppInputBorders
+                    .getLastChangedAndChangeIntervalFocusedBorder(context,
+                        cubit: cubit),
+                enabledBorder: AppInputBorders
+                    .getLastChangedAndChangeIntervalEnabledBorder(context,
+                        cubit: cubit),
               ),
               inputFormatters: [
                 LengthLimitingTextInputFormatter(AppNums.lengthLimit9),

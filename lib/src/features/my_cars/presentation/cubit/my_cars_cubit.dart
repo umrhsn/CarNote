@@ -23,12 +23,14 @@ class MyCarsCubit extends Cubit<MyCarsState> {
     required this.deleteCarUseCase,
   }) : super(MyCarsInitial());
 
-  static MyCarsCubit get(BuildContext context) => BlocProvider.of<MyCarsCubit>(context);
+  static MyCarsCubit get(BuildContext context) =>
+      BlocProvider.of<MyCarsCubit>(context);
 
   List<CarListItem> _cars = [];
   CarListItem? _activeCar;
 
   List<CarListItem> get cars => _cars;
+
   CarListItem? get activeCar => _activeCar;
 
   Future<void> loadCars() async {

@@ -1,4 +1,5 @@
 // lib/src/core/services/notifications/notifications_helper.dart
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/core/extensions/string_helper.dart';
 import 'package:car_note/src/core/services/notification/notification_service.dart';
 import 'package:car_note/src/core/utils/app_colors.dart';
@@ -6,7 +7,6 @@ import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:car_note/src/features/consumables/presentation/cubit/consumable_cubit.dart';
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class NotificationsHelper {
   static final NotificationService _notificationService =

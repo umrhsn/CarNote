@@ -24,19 +24,26 @@ class AppRoutes {
   static Route? onGenerateRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case Routes.initialRoute:
-        return MaterialPageRoute(builder: ((context) => const SplashScreen())); // SplashScreen MyCarsScreen
+        return MaterialPageRoute(
+            builder: ((context) =>
+                const SplashScreen())); // SplashScreen MyCarsScreen
       case Routes.chooseLanguageRoute:
-        return MaterialPageRoute(builder: ((context) => const LanguageSelectionScreen()));
+        return MaterialPageRoute(
+            builder: ((context) => const LanguageSelectionScreen()));
       case Routes.onboardingRoute:
-        return MaterialPageRoute(builder: ((context) => const OnboardingScreen()));
+        return MaterialPageRoute(
+            builder: ((context) => const OnboardingScreen()));
       case Routes.carInfoRoute:
         return MaterialPageRoute(builder: ((context) => const CarInfoScreen()));
       case Routes.consumablesRoute:
-        return MaterialPageRoute(builder: ((context) => const ConsumablesScreen()));
+        return MaterialPageRoute(
+            builder: ((context) => const ConsumablesScreen()));
       case Routes.addConsumableRoute:
-        return MaterialPageRoute(builder: ((context) => const AddConsumableScreen()));
+        return MaterialPageRoute(
+            builder: ((context) => const AddConsumableScreen()));
       case Routes.infoRoute:
-        return MaterialPageRoute(builder: ((context) => const DashboardScreen()));
+        return MaterialPageRoute(
+            builder: ((context) => const DashboardScreen()));
       case Routes.myCarsRoute:
         return MaterialPageRoute(builder: ((context) => const MyCarsScreen()));
       default:
@@ -44,5 +51,7 @@ class AppRoutes {
     }
   }
 
-  static Route<dynamic> undefinedRoute() => MaterialPageRoute(builder: (context) => const Scaffold(body: Center(child: Text(Routes.noRouteFound))));
+  static Route<dynamic> undefinedRoute() => MaterialPageRoute(
+      builder: (context) =>
+          const Scaffold(body: Center(child: Text(Routes.noRouteFound))));
 }

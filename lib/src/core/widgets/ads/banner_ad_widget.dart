@@ -1,9 +1,11 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class BannerAdWidget extends StatefulWidget {
-  const BannerAdWidget({super.key, required this.androidAdUnitId, this.iOSAdUnitId});
+  const BannerAdWidget(
+      {super.key, required this.androidAdUnitId, this.iOSAdUnitId});
 
   final String androidAdUnitId;
   final String? iOSAdUnitId;
@@ -21,7 +23,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   /// Loads a banner ad.
   void _loadAd(BuildContext context) {
     _bannerAd = BannerAd(
-      adUnitId: Platform.isAndroid ? widget.androidAdUnitId : widget.iOSAdUnitId!,
+      adUnitId:
+          Platform.isAndroid ? widget.androidAdUnitId : widget.iOSAdUnitId!,
       request: const AdRequest(),
       size: AdSize.fullBanner,
       listener: BannerAdListener(
@@ -44,7 +47,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) => _loadAd(context));
+    WidgetsBinding.instance
+        .addPostFrameCallback((timeStamp) => _loadAd(context));
   }
 
   @override

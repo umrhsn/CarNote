@@ -1,19 +1,19 @@
 // lib/src/features/consumables/presentation/widgets/app_bar_icon_buttons_row.dart
 import 'package:bot_toast/bot_toast.dart';
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/config/locale/app_localizations.dart';
 import 'package:car_note/src/config/routes/app_routes.dart';
+import 'package:car_note/src/core/services/dialogs/dialog_helper.dart';
 import 'package:car_note/src/core/services/file/file_service.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
 import 'package:car_note/src/core/utils/app_nums.dart';
 import 'package:car_note/src/core/utils/app_strings.dart';
-import 'package:car_note/src/core/services/dialogs/dialog_helper.dart';
 import 'package:car_note/src/core/widgets/buttons/animated_icon_button.dart';
 import 'package:car_note/src/features/consumables/presentation/cubit/consumable_cubit.dart';
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class AppBarIconButtonsRow extends StatelessWidget {
   AppBarIconButtonsRow({
@@ -75,6 +75,8 @@ class AppBarIconButtonsRow extends StatelessWidget {
               final result =
                   await fileService.writeDataToFile(fileName, fileData);
 
+              if (!context.mounted) return;
+              if (!context.mounted) return;
               BotToast.showText(
                 duration: Duration(
                   seconds: result

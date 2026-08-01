@@ -21,13 +21,15 @@ class AnimatedButtonWithIcon extends StatefulWidget {
   State<AnimatedButtonWithIcon> createState() => _AnimatedButtonWithIconState();
 }
 
-class _AnimatedButtonWithIconState extends State<AnimatedButtonWithIcon> with SingleTickerProviderStateMixin {
+class _AnimatedButtonWithIconState extends State<AnimatedButtonWithIcon>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 150));
+    _animationController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 150));
   }
 
   @override
@@ -38,7 +40,8 @@ class _AnimatedButtonWithIconState extends State<AnimatedButtonWithIcon> with Si
         onPressed: widget.btnEnabled
             ? () {
                 _animationController.forward();
-                Future.delayed(const Duration(milliseconds: 200), () => _animationController.reverse());
+                Future.delayed(const Duration(milliseconds: 200),
+                    () => _animationController.reverse());
                 widget.onPressed!();
               }
             : null,
@@ -46,8 +49,10 @@ class _AnimatedButtonWithIconState extends State<AnimatedButtonWithIcon> with Si
             ? ButtonStyle(
                 padding: WidgetStateProperty.all(EdgeInsets.zero),
                 elevation: WidgetStateProperty.all(0),
-                foregroundColor: WidgetStateProperty.all(AppColors.getBtnDisabledForeground(context)),
-                backgroundColor: WidgetStateProperty.all(AppColors.getBtnDisabledBackground(context)),
+                foregroundColor: WidgetStateProperty.all(
+                    AppColors.getBtnDisabledForeground(context)),
+                backgroundColor: WidgetStateProperty.all(
+                    AppColors.getBtnDisabledBackground(context)),
                 fixedSize: WidgetStateProperty.all(const Size(60, 60)),
               )
             : ButtonStyle(

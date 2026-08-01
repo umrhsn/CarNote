@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/config/routes/app_routes.dart';
 import 'package:car_note/src/core/database/database_helper.dart';
 import 'package:car_note/src/core/services/animations/animation_helper.dart';
@@ -8,7 +10,6 @@ import 'package:car_note/src/core/utils/asset_manager.dart';
 import 'package:car_note/src/core/widgets/indicators/custom_progress_indictor.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,7 +18,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
   final SharedPreferences _prefs = di.sl<SharedPreferences>();
 
   @override
@@ -39,8 +41,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     _navigate(_prefs.getBool(AppKeys.prefsBoolSeen) ?? false);
   }
 
-  void _navigate(bool seen) =>
-      seen ? Navigator.pushReplacementNamed(context, Routes.consumablesRoute) : Navigator.pushReplacementNamed(context, Routes.chooseLanguageRoute);
+  void _navigate(bool seen) => seen
+      ? Navigator.pushReplacementNamed(context, Routes.consumablesRoute)
+      : Navigator.pushReplacementNamed(context, Routes.chooseLanguageRoute);
 
   late AnimationController _animationController;
   late Animation<double> _animation;
@@ -52,9 +55,14 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   }
 
   void _fadeInOutAnimation() {
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
-    _animation = Tween<double>(begin: AppNums.animationSplashBegin, end: AppNums.animationSplashEnd).animate(_animationController);
-    AnimationHelper.continuousReversibleAnimation(_animationController, _animation);
+    _animationController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 700));
+    _animation = Tween<double>(
+            begin: AppNums.animationSplashBegin,
+            end: AppNums.animationSplashEnd)
+        .animate(_animationController);
+    AnimationHelper.continuousReversibleAnimation(
+        _animationController, _animation);
   }
 
   @override
@@ -65,7 +73,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         child: Center(
           child: Column(children: [
             Expanded(
-              child: Center(child: FadeTransition(opacity: _animation, child: AssetManager.splashImage())),
+              child: Center(
+                  child: FadeTransition(
+                      opacity: _animation, child: AssetManager.splashImage())),
             ),
             const CustomProgressIndicator()
           ]),

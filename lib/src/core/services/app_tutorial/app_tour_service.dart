@@ -1,4 +1,6 @@
 import 'dart:ui';
+
+import 'package:car_note/injection_container.dart' as di;
 import 'package:car_note/src/core/utils/app_colors.dart';
 import 'package:car_note/src/core/utils/app_dimens.dart';
 import 'package:car_note/src/core/utils/app_keys.dart';
@@ -7,12 +9,12 @@ import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
-import 'package:car_note/injection_container.dart' as di;
 
 class AppTourService {
   static late TutorialCoachMark _tutorialCoachMark;
 
-  static void showTutorial(BuildContext context) => _tutorialCoachMark.show(context: context);
+  static void showTutorial(BuildContext context) =>
+      _tutorialCoachMark.show(context: context);
 
   static bool shouldBeginTour({required String prefsBoolKey}) {
     SharedPreferences prefs = di.sl<SharedPreferences>();
@@ -24,21 +26,33 @@ class AppTourService {
   static void beginCarInfoScreenTour(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createCarInfoScreenTour(context);
-      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay), () => AppTourService.showTutorial(context));
+      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
+          () {
+        if (!context.mounted) return;
+        AppTourService.showTutorial(context);
+      });
     });
   }
 
   static void beginConsumablesScreenTour(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createConsumablesScreenTour(context);
-      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay), () => AppTourService.showTutorial(context));
+      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
+          () {
+        if (!context.mounted) return;
+        AppTourService.showTutorial(context);
+      });
     });
   }
 
   static void beginDashboardScreenTour(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createDashboardScreenTour(context);
-      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay), () => AppTourService.showTutorial(context));
+      Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
+          () {
+        if (!context.mounted) return;
+        AppTourService.showTutorial(context);
+      });
     });
   }
 
@@ -47,12 +61,17 @@ class AppTourService {
       targets: _createCarInfoScreenTargets(context),
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
-      textStyleSkip: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      textStyleSkip:
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
-      imageFilter: ImageFilter.blur(sigmaX: AppNums.tutorialImageFilterSigmaX, sigmaY: AppNums.tutorialImageFilterSigmaY),
+      imageFilter: ImageFilter.blur(
+          sigmaX: AppNums.tutorialImageFilterSigmaX,
+          sigmaY: AppNums.tutorialImageFilterSigmaY),
     );
-    di.sl<SharedPreferences>().setBool(AppKeys.prefsBoolBeginCarInfoScreenTour, false);
+    di
+        .sl<SharedPreferences>()
+        .setBool(AppKeys.prefsBoolBeginCarInfoScreenTour, false);
   }
 
   static void _createConsumablesScreenTour(BuildContext context) {
@@ -60,12 +79,17 @@ class AppTourService {
       targets: _createConsumablesScreenTargets(context),
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
-      textStyleSkip: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      textStyleSkip:
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
-      imageFilter: ImageFilter.blur(sigmaX: AppNums.tutorialImageFilterSigmaX, sigmaY: AppNums.tutorialImageFilterSigmaY),
+      imageFilter: ImageFilter.blur(
+          sigmaX: AppNums.tutorialImageFilterSigmaX,
+          sigmaY: AppNums.tutorialImageFilterSigmaY),
     );
-    di.sl<SharedPreferences>().setBool(AppKeys.prefsBoolBeginConsumablesScreenTour, false);
+    di
+        .sl<SharedPreferences>()
+        .setBool(AppKeys.prefsBoolBeginConsumablesScreenTour, false);
   }
 
   static void _createDashboardScreenTour(BuildContext context) {
@@ -73,12 +97,17 @@ class AppTourService {
       targets: _createDashboardScreenTargets(context),
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
-      textStyleSkip: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      textStyleSkip:
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
-      imageFilter: ImageFilter.blur(sigmaX: AppNums.tutorialImageFilterSigmaX, sigmaY: AppNums.tutorialImageFilterSigmaY),
+      imageFilter: ImageFilter.blur(
+          sigmaX: AppNums.tutorialImageFilterSigmaX,
+          sigmaY: AppNums.tutorialImageFilterSigmaY),
     );
-    di.sl<SharedPreferences>().setBool(AppKeys.prefsBoolBeginDashboardScreenTour, false);
+    di
+        .sl<SharedPreferences>()
+        .setBool(AppKeys.prefsBoolBeginDashboardScreenTour, false);
   }
 
   static List<TargetFocus> _createCarInfoScreenTargets(BuildContext context) {
@@ -93,7 +122,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetSwitchLang(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetSwitchLang(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -102,7 +133,8 @@ class AppTourService {
     return targets;
   }
 
-  static List<TargetFocus> _createConsumablesScreenTargets(BuildContext context) {
+  static List<TargetFocus> _createConsumablesScreenTargets(
+      BuildContext context) {
     List<TargetFocus> targets = [];
 
     targets.add(
@@ -234,10 +266,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetEditName(context),
-                style: const TextStyle(
-                  color: Colors.white,
-                )),
+            builder: (context, controller) =>
+                Text(AppStrings.tourTargetEditName(context),
+                    style: const TextStyle(
+                      color: Colors.white,
+                    )),
           ),
         ],
       ),
@@ -252,14 +285,16 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetResetItem(context),
-                style: const TextStyle(
-                  color: Colors.white,
-                )),
+            builder: (context, controller) =>
+                Text(AppStrings.tourTargetResetItem(context),
+                    style: const TextStyle(
+                      color: Colors.white,
+                    )),
           ),
         ],
       ),
-    );    targets.add(
+    );
+    targets.add(
       TargetFocus(
         identify: AppKeys.key_remove_card,
         keyTarget: AppKeys.keyRemoveCard,
@@ -268,10 +303,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetRemoveItem(context),
-                style: const TextStyle(
-                  color: Colors.white,
-                )),
+            builder: (context, controller) =>
+                Text(AppStrings.tourTargetRemoveItem(context),
+                    style: const TextStyle(
+                      color: Colors.white,
+                    )),
           ),
         ],
       ),
@@ -346,7 +382,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetMyCars(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetMyCars(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -361,7 +399,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetToggleDetailedMode(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetToggleDetailedMode(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -376,7 +416,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetSaveToFile(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetSaveToFile(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -391,7 +433,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetResetAllCards(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetResetAllCards(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -406,7 +450,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetRemoveAllCards(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetRemoveAllCards(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -421,7 +467,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetInfo(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetInfo(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -436,7 +484,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetSwitchLang(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetSwitchLang(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -477,7 +527,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetSwitchListGrid(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetSwitchListGrid(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -492,7 +544,9 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(AppStrings.tourTargetSwitchLang(context), style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) => Text(
+                AppStrings.tourTargetSwitchLang(context),
+                style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

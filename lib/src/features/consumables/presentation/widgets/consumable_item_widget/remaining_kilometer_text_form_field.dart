@@ -31,16 +31,24 @@ class RemainingKilometerTextFormField extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
           decoration: InputDecoration(
-            labelText: cubit.isErrorText(index) ? AppStrings.remainingKmErrorLabel(context) : AppStrings.remainingKmNormalWarningLabel(context),
+            labelText: cubit.isErrorText(index)
+                ? AppStrings.remainingKmErrorLabel(context)
+                : AppStrings.remainingKmNormalWarningLabel(context),
             fillColor: AppColors.getDisabledTextFieldFill(context),
-            floatingLabelStyle:
-                TextStyle(color: AppColors.getRemainingKmLabelColor(context, cubit: cubit, index: index), fontWeight: FontWeight.bold),
-            disabledBorder: AppInputBorders.getRemainingKmDisabledBorder(context, cubit: cubit, index: index),
+            floatingLabelStyle: TextStyle(
+                color: AppColors.getRemainingKmLabelColor(context,
+                    cubit: cubit, index: index),
+                fontWeight: FontWeight.bold),
+            disabledBorder: AppInputBorders.getRemainingKmDisabledBorder(
+                context,
+                cubit: cubit,
+                index: index),
           ),
         ),
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: AppTexts.getRemainingKmValidatingText(context, cubit: cubit, index: index),
+          child: AppTexts.getRemainingKmValidatingText(context,
+              cubit: cubit, index: index),
         )
       ],
     );

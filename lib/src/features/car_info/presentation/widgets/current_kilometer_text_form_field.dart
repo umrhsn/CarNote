@@ -33,8 +33,13 @@ class CurrentKilometerTextFormField extends StatelessWidget {
       style: TextStyle(fontFamily: AppStrings.fontFamily),
       hintText: AppStrings.currentKmCarInfoScreenHint(context),
       validationItem: validator.currentKm,
-      validateItemForm: (value) => validator.validateCurrentKmForm(value, context),
-      onFieldSubmitted: (_) => DatabaseHelper.writeCarData(context).then((value) => carCubit.navigateToConsumablesScreen(context)),
+      validateItemForm: (value) =>
+          validator.validateCurrentKmForm(value, context),
+      onFieldSubmitted: (_) =>
+          DatabaseHelper.writeCarData(context).then((value) {
+        if (!context.mounted) return;
+        carCubit.navigateToConsumablesScreen(context);
+      }),
     );
   }
 }

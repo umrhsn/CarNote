@@ -42,31 +42,33 @@ class FileException extends ServerException {
 
 // Keep existing exceptions for backward compatibility
 class FetchDataException extends ServerException {
-  const FetchDataException([message]) : super("Error During Communication");
+  const FetchDataException([String? message])
+      : super("Error During Communication");
 }
 
 class BadRequestException extends ServerException {
-  const BadRequestException([message]) : super("Bad Request");
+  const BadRequestException([String? message]) : super("Bad Request");
 }
 
 class UnauthorizedException extends ServerException {
-  const UnauthorizedException([message]) : super("Unauthorized");
+  const UnauthorizedException([String? message]) : super("Unauthorized");
 }
 
 class NotFoundException extends ServerException {
-  const NotFoundException([message]) : super("Requested Info Not Found");
+  const NotFoundException([String? message])
+      : super("Requested Info Not Found");
 }
 
 class ConflictException extends ServerException {
-  const ConflictException([message]) : super("Conflict Occurred");
+  const ConflictException([String? message]) : super("Conflict Occurred");
 }
 
 class InternalServerErrorException extends ServerException {
-  const InternalServerErrorException([message])
+  const InternalServerErrorException([String? message])
       : super("Internal Server Error");
 }
 
 class NoInternetConnectionException extends ServerException {
-  const NoInternetConnectionException([message])
+  const NoInternetConnectionException([String? message])
       : super("No Internet Connection");
 }

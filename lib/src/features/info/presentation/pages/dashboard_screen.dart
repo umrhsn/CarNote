@@ -14,7 +14,7 @@ import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -31,7 +31,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    if (AppTourService.shouldBeginTour(prefsBoolKey: AppKeys.prefsBoolBeginDashboardScreenTour)) {
+    if (AppTourService.shouldBeginTour(
+        prefsBoolKey: AppKeys.prefsBoolBeginDashboardScreenTour)) {
       AppTourService.beginDashboardScreenTour(context);
     }
   }
@@ -47,7 +48,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            AnimatedIconButton(onPressed: () => Navigator.pop(context), icon: Icons.arrow_back),
+            AnimatedIconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: Icons.arrow_back),
             AnimatedIconButton(
               key: AppKeys.keySwitchLangDashboardScreen,
               icon: MdiIcons.translateVariant,
@@ -58,15 +61,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             AnimatedIconButton(
               key: AppKeys.keySwitchListGrid,
-              icon: _switchToListView ? Icons.grid_view_rounded : MdiIcons.listBox,
+              icon: _switchToListView
+                  ? Icons.grid_view_rounded
+                  : MdiIcons.listBox,
               onPressed: () {
                 setState(() {
                   _selectedIndex = null;
                   _switchToListView = !_switchToListView;
                 });
-                BotToast.showText(text: _switchToListView ? AppStrings.switchedToListView(context) : AppStrings.switchedToGridView(context));
+                BotToast.showText(
+                    text: _switchToListView
+                        ? AppStrings.switchedToListView(context)
+                        : AppStrings.switchedToGridView(context));
               },
-              tooltip: _switchToListView ? AppStrings.switchToGridView(context) : AppStrings.switchToListView(context),
+              tooltip: _switchToListView
+                  ? AppStrings.switchToGridView(context)
+                  : AppStrings.switchToListView(context),
             ),
             // FIXME: these methods were functional before switching lists to json files
             // AnimatedIconButton(
@@ -91,7 +101,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     IntrinsicHeight buildAppBarWidgets() => IntrinsicHeight(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
+            padding:
+                const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
             child: Column(
               children: [
                 buildAppBarIcons(),
@@ -103,11 +114,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           detailed: true,
                           onTap: () => setState(() => _selectedIndex = null),
                           reverseDirection: false,
-                          image: AppLists.dashboardItems(context)[_selectedIndex!].image,
-                          title: AppLists.dashboardItems(context)[_selectedIndex!].title,
-                          description: AppLists.dashboardItems(context)[_selectedIndex!].description,
-                          advice: AppLists.dashboardItems(context)[_selectedIndex!].advice,
-                          severity: AppLists.dashboardItems(context)[_selectedIndex!].severity,
+                          image:
+                              AppLists.dashboardItems(context)[_selectedIndex!]
+                                  .image,
+                          title:
+                              AppLists.dashboardItems(context)[_selectedIndex!]
+                                  .title,
+                          description:
+                              AppLists.dashboardItems(context)[_selectedIndex!]
+                                  .description,
+                          advice:
+                              AppLists.dashboardItems(context)[_selectedIndex!]
+                                  .advice,
+                          severity:
+                              AppLists.dashboardItems(context)[_selectedIndex!]
+                                  .severity,
                         ),
                       ),
               ],
@@ -116,15 +137,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
         );
 
     ClipRRect buildGrid() => ClipRRect(
-          borderRadius:
-              const BorderRadius.only(topLeft: Radius.circular(AppDimens.borderRadius30), topRight: Radius.circular(AppDimens.borderRadius30)),
+          borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(AppDimens.borderRadius30),
+              topRight: Radius.circular(AppDimens.borderRadius30)),
           child: GridView.builder(
-            padding: EdgeInsetsDirectional.only(start: AppDimens.padding10.w, end: AppDimens.padding10.w, bottom: AppDimens.padding10.h),
+            padding: EdgeInsetsDirectional.only(
+                start: AppDimens.padding10.w,
+                end: AppDimens.padding10.w,
+                bottom: AppDimens.padding10.h),
             itemCount: AppLists.dashboardItems(context).length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: _gridColumnsCount),
-            itemBuilder: (context, index) => AnimationConfiguration.staggeredGrid(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: _gridColumnsCount),
+            itemBuilder: (context, index) =>
+                AnimationConfiguration.staggeredGrid(
               position: index,
-              duration: const Duration(milliseconds: AppNums.durationCardAnimation),
+              duration:
+                  const Duration(milliseconds: AppNums.durationCardAnimation),
               columnCount: _gridColumnsCount,
               child: ScaleAnimation(
                 child: FadeInAnimation(
@@ -135,7 +163,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     reverseDirection: index % 2 == 0 ? false : true,
                     image: AppLists.dashboardItems(context)[index].image,
                     title: AppLists.dashboardItems(context)[index].title,
-                    description: AppLists.dashboardItems(context)[index].description,
+                    description:
+                        AppLists.dashboardItems(context)[index].description,
                     advice: AppLists.dashboardItems(context)[index].advice,
                     severity: AppLists.dashboardItems(context)[index].severity,
                   ),
@@ -146,14 +175,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
         );
 
     ClipRRect buildList() => ClipRRect(
-          borderRadius:
-              const BorderRadius.only(topLeft: Radius.circular(AppDimens.borderRadius30), topRight: Radius.circular(AppDimens.borderRadius30)),
+          borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(AppDimens.borderRadius30),
+              topRight: Radius.circular(AppDimens.borderRadius30)),
           child: ListView.builder(
-            padding: const EdgeInsetsDirectional.only(start: AppDimens.padding10, end: AppDimens.padding10, bottom: AppDimens.padding10),
+            padding: const EdgeInsetsDirectional.only(
+                start: AppDimens.padding10,
+                end: AppDimens.padding10,
+                bottom: AppDimens.padding10),
             itemCount: AppLists.dashboardItems(context).length,
-            itemBuilder: (context, index) => AnimationConfiguration.staggeredList(
+            itemBuilder: (context, index) =>
+                AnimationConfiguration.staggeredList(
               position: index,
-              duration: const Duration(milliseconds: AppNums.durationCardAnimation),
+              duration:
+                  const Duration(milliseconds: AppNums.durationCardAnimation),
               child: SlideAnimation(
                 child: FadeInAnimation(
                   child: DashboardSymbolsCard(
@@ -161,7 +196,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     reverseDirection: index % 2 == 0 ? false : true,
                     image: AppLists.dashboardItems(context)[index].image,
                     title: AppLists.dashboardItems(context)[index].title,
-                    description: AppLists.dashboardItems(context)[index].description,
+                    description:
+                        AppLists.dashboardItems(context)[index].description,
                     advice: AppLists.dashboardItems(context)[index].advice,
                     severity: AppLists.dashboardItems(context)[index].severity,
                   ),

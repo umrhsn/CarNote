@@ -38,11 +38,21 @@ class LastChangedTextFormField extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: AppStrings.lastChangedAtLabel(context),
                 floatingLabelStyle: TextStyle(
-                  color: AppColors.getLastChangedAndChangeIntervalLabelColorIndexed(context, cubit: cubit, index: index),
+                  color: AppColors
+                      .getLastChangedAndChangeIntervalLabelColorIndexed(context,
+                          cubit: cubit, index: index),
                   fontWeight: FontWeight.bold,
                 ),
-                focusedBorder: AppInputBorders.getLastChangedAndChangeIntervalFocusedBorderIndexed(context, cubit: cubit, index: index),
-                enabledBorder: AppInputBorders.getLastChangedAndChangeIntervalEnabledBorderIndexed(context, cubit: cubit, index: index),
+                focusedBorder: AppInputBorders
+                    .getLastChangedAndChangeIntervalFocusedBorderIndexed(
+                        context,
+                        cubit: cubit,
+                        index: index),
+                enabledBorder: AppInputBorders
+                    .getLastChangedAndChangeIntervalEnabledBorderIndexed(
+                        context,
+                        cubit: cubit,
+                        index: index),
               ),
               inputFormatters: [
                 LengthLimitingTextInputFormatter(AppNums.lengthLimit9),
@@ -54,7 +64,8 @@ class LastChangedTextFormField extends StatelessWidget {
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: AppTexts.getLastChangedKmValidatingText(context, cubit: cubit, index: index),
+            child: AppTexts.getLastChangedKmValidatingText(context,
+                cubit: cubit, index: index),
           ),
         ],
       ),

@@ -35,7 +35,8 @@ class AppKeys {
   static const String current_km_label = "current_km_label";
   static const String last_changed_at_label = "last_changed_at_label";
   static const String change_interval_label = "change_interval_label";
-  static const String remaining_km_normal_warning_label = "remaining_km_normal_warning_label";
+  static const String remaining_km_normal_warning_label =
+      "remaining_km_normal_warning_label";
   static const String remaining_km_error_label = "remaining_km_error_label";
   static const String advice = "advice";
   static const String severity = "severity";
@@ -60,25 +61,35 @@ class AppKeys {
   static const String reset_item = "reset_item";
   static const String remove_item = "remove_item";
   static const String cancel = "cancel";
-  static const String reset_all_cards_confirmation_dialog_title = "reset_all_cards_confirmation_dialog_title";
-  static const String reset_all_cards_confirmation_dialog_content = "reset_all_cards_confirmation_dialog_content";
-  static const String remove_all_cards_confirmation_dialog_title = "remove_all_cards_confirmation_dialog_title";
-  static const String remove_all_cards_confirmation_dialog_content = "remove_all_cards_confirmation_dialog_content";
+  static const String reset_all_cards_confirmation_dialog_title =
+      "reset_all_cards_confirmation_dialog_title";
+  static const String reset_all_cards_confirmation_dialog_content =
+      "reset_all_cards_confirmation_dialog_content";
+  static const String remove_all_cards_confirmation_dialog_title =
+      "remove_all_cards_confirmation_dialog_title";
+  static const String remove_all_cards_confirmation_dialog_content =
+      "remove_all_cards_confirmation_dialog_content";
   static const String proceed = "proceed";
-  static const String reset_all_cards_assuring_dialog_title = "reset_all_cards_assuring_dialog_title";
-  static const String reset_all_cards_assuring_dialog_content = "reset_all_cards_assuring_dialog_content";
-  static const String remove_all_cards_assuring_dialog_title = "remove_all_cards_assuring_dialog_title";
-  static const String remove_all_cards_assuring_dialog_content = "remove_all_cards_assuring_dialog_content";
+  static const String reset_all_cards_assuring_dialog_title =
+      "reset_all_cards_assuring_dialog_title";
+  static const String reset_all_cards_assuring_dialog_content =
+      "reset_all_cards_assuring_dialog_content";
+  static const String remove_all_cards_assuring_dialog_title =
+      "remove_all_cards_assuring_dialog_title";
+  static const String remove_all_cards_assuring_dialog_content =
+      "remove_all_cards_assuring_dialog_content";
   static const String erase_data = "erase_data";
   static const String remove_cards = "remove_cards";
   static const String invalid_data_dialog_title = "invalid_data_dialog_title";
-  static const String invalid_data_dialog_content = "invalid_data_dialog_content";
+  static const String invalid_data_dialog_content =
+      "invalid_data_dialog_content";
   static const String add_an_item = "add_an_item";
 
   // notifications
   static const String daily_notif_title = "daily_notif_title";
   static const String daily_notif_body = "daily_notif_body";
-  static const String daily_notif_time_picker_helper_text = "daily_notif_time_picker_helper_text";
+  static const String daily_notif_time_picker_helper_text =
+      "daily_notif_time_picker_helper_text";
 
   // tooltips
   static const String toggle_mode_tooltip = "toggle_mode_tooltip";
@@ -115,27 +126,35 @@ class AppKeys {
   static const String onboarding_subtitles = "onboarding_subtitles";
 
   // app tour
-  static const String tour_target_app_bar_text_field = "tour_target_app_bar_text_field";
+  static const String tour_target_app_bar_text_field =
+      "tour_target_app_bar_text_field";
   static const String tour_target_list = "tour_target_list";
   static const String tour_target_card = "tour_target_card";
   static const String tour_target_edit_name = "tour_target_edit_name";
   static const String tour_target_reset_item = "tour_target_reset_item";
   static const String tour_target_remove_item = "tour_target_remove_item";
-  static const String tour_target_text_field_last_changed = "tour_target_text_field_last_changed";
-  static const String tour_target_text_field_change_interval = "tour_target_text_field_change_interval";
-  static const String tour_target_text_field_remaining = "tour_target_text_field_remaining";
+  static const String tour_target_text_field_last_changed =
+      "tour_target_text_field_last_changed";
+  static const String tour_target_text_field_change_interval =
+      "tour_target_text_field_change_interval";
+  static const String tour_target_text_field_remaining =
+      "tour_target_text_field_remaining";
   static const String tour_target_card_reorder = "tour_target_card_reorder";
   static const String tour_target_save_data = "tour_target_save_data";
   static const String tour_target_add_item = "tour_target_add_item";
   static const String tour_target_switch_lang = "tour_target_switch_lang";
   static const String tour_target_my_cars = "tour_target_my_cars";
-  static const String tour_target_toggle_detailed_mode = "tour_target_toggle_detailed_mode";
+  static const String tour_target_toggle_detailed_mode =
+      "tour_target_toggle_detailed_mode";
   static const String tour_target_save_to_file = "tour_target_save_to_file";
-  static const String tour_target_reset_all_cards = "tour_target_reset_all_cards";
-  static const String tour_target_remove_all_cards = "tour_target_remove_all_cards";
+  static const String tour_target_reset_all_cards =
+      "tour_target_reset_all_cards";
+  static const String tour_target_remove_all_cards =
+      "tour_target_remove_all_cards";
   static const String tour_target_info = "tour_target_info";
   static const String tour_target_grid_item = "tour_target_grid_item";
-  static const String tour_target_switch_list_grid = "tour_target_switch_list_grid";
+  static const String tour_target_switch_list_grid =
+      "tour_target_switch_list_grid";
 
   /// Hive
   static const String carBox = 'car';
@@ -147,9 +166,12 @@ class AppKeys {
   static const String prefsBoolDetailedModeOn = 'detailed_mode_on';
   static const String prefsBoolEditModeOn = 'edit_mode_on';
   static const String prefsBoolListAdded = 'list_added';
-  static const String prefsBoolBeginCarInfoScreenTour = 'begin_car_info_screen_tour';
-  static const String prefsBoolBeginConsumablesScreenTour = 'begin_consumables_screen_tour';
-  static const String prefsBoolBeginDashboardScreenTour = 'begin_dashboard_screen_tour';
+  static const String prefsBoolBeginCarInfoScreenTour =
+      'begin_car_info_screen_tour';
+  static const String prefsBoolBeginConsumablesScreenTour =
+      'begin_consumables_screen_tour';
+  static const String prefsBoolBeginDashboardScreenTour =
+      'begin_dashboard_screen_tour';
   static const String prefsStringNotifScheduleTime = 'schedule_time';
 
   /// Notifications
@@ -159,15 +181,18 @@ class AppKeys {
   static const String notifChannelScheduledKey = "scheduled_channel";
   static const String dailyNotificationTitle = "daily_notif_title";
   static const String dailyNotificationBody = "daily_notif_body";
-  static const String dailyNotificationTimePickerHelperText = "daily_notif_time_picker_helper_text";
+  static const String dailyNotificationTimePickerHelperText =
+      "daily_notif_time_picker_helper_text";
 
   /// Tour target focuses
   static const String key_switch_lang = "key_switch_lang";
   static const String key_app_bar_text_field = "key_app_bar_text_field";
   static const String key_list = "key_list";
   static const String key_card = "key_card";
-  static const String key_text_field_last_changed = "key_text_field_last_changed";
-  static const String key_text_field_change_interval = "key_text_field_change_interval";
+  static const String key_text_field_last_changed =
+      "key_text_field_last_changed";
+  static const String key_text_field_change_interval =
+      "key_text_field_change_interval";
   static const String key_text_field_remaining = "key_text_field_remaining";
   static const String key_edit_name = "key_edit_name";
   static const String key_reset_card = "key_delete_card";

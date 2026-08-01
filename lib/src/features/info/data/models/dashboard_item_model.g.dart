@@ -29,7 +29,7 @@ class DashboardItemModelAdapter extends TypeAdapter<DashboardItemModel> {
   @override
   void write(BinaryWriter writer, DashboardItemModel obj) {
     writer
-      ..writeByte(6)  // Number of fields
+      ..writeByte(6) // Number of fields
       ..writeByte(0)
       ..write(obj.category)
       ..writeByte(1)
