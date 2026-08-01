@@ -42,8 +42,8 @@ class InfoCubit extends Cubit<InfoState> {
 
     final result = await getDashboardItemsUseCase(NoParams());
     result.fold(
-      (failure) => emit(InfoError(failure.message)),
-      (items) {
+          (failure) => emit(InfoError(failure.message)),
+          (items) {
         _allItems = items;
         _filteredItems = List.from(items);
         emit(InfoLoaded(items));
@@ -58,8 +58,8 @@ class InfoCubit extends Cubit<InfoState> {
 
     final result = await searchDashboardItemsUseCase(query);
     result.fold(
-      (failure) => emit(InfoError(failure.message)),
-      (items) {
+          (failure) => emit(InfoError(failure.message)),
+          (items) {
         _filteredItems = items;
         _selectedIndex = null; // Reset selection when searching
         emit(InfoLoaded(items));
@@ -92,7 +92,7 @@ class InfoCubit extends Cubit<InfoState> {
 
   void filterByCategory(int category) {
     final filtered =
-        _allItems.where((item) => item.category == category).toList();
+    _allItems.where((item) => item.category == category).toList();
     _filteredItems = filtered;
     _selectedIndex = null;
     emit(InfoFiltered(category, filtered));

@@ -23,7 +23,7 @@ class MyCarsList extends StatelessWidget {
       child: AnimationLimiter(
         child: ClipRRect(
           borderRadius:
-              BorderRadius.all(Radius.circular(AppDimens.borderRadius20.r)),
+          BorderRadius.all(Radius.circular(AppDimens.borderRadius20.r)),
           child: ListView.builder(
             padding: EdgeInsetsDirectional.symmetric(
               vertical: AppDimens.padding5.r,
@@ -36,7 +36,7 @@ class MyCarsList extends StatelessWidget {
               return AnimationConfiguration.staggeredList(
                 position: index,
                 duration:
-                    const Duration(milliseconds: AppNums.durationCardAnimation),
+                const Duration(milliseconds: AppNums.durationCardAnimation),
                 child: SlideAnimation(
                   child: FadeInAnimation(
                     child: MyCarsListItem(car: car, isActive: isActive),

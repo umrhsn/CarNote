@@ -28,32 +28,33 @@ class AddConsumableScreenState extends State<AddConsumableScreen> {
     ConsumableCubit cubit = ConsumableCubit.get(context);
 
     return BlocBuilder<ConsumableCubit, ConsumableState>(
-      builder: (context, state) => PopScope(
-        canPop: true,
-        onPopInvokedWithResult: (didPop, _) => _resetControllersValues(),
-        child: Scaffold(
-          appBar: AppBar(
-            toolbarHeight: AppDimens.appBarHeight80,
-            title: Text(
-              AppStrings.addConsumable(context),
-              style: const TextStyle(fontWeight: FontWeight.bold),
+      builder: (context, state) =>
+          PopScope(
+            canPop: true,
+            onPopInvokedWithResult: (didPop, _) => _resetControllersValues(),
+            child: Scaffold(
+              appBar: AppBar(
+                toolbarHeight: AppDimens.appBarHeight80,
+                title: Text(
+                  AppStrings.addConsumable(context),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              body: SafeArea(
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    ConsumableDataCardWidget(cubit: cubit),
+                    const Spacer(),
+                    BottomButtonsWidget(cubit: cubit),
+                    const SizedBox(height: AppDimens.sizedBox15),
+                    const BannerAdWidget(
+                        androidAdUnitId: AppIDs.adUnitAddConsumable),
+                  ],
+                ),
+              ),
             ),
           ),
-          body: SafeArea(
-            child: Column(
-              children: [
-                const Spacer(),
-                ConsumableDataCardWidget(cubit: cubit),
-                const Spacer(),
-                BottomButtonsWidget(cubit: cubit),
-                const SizedBox(height: AppDimens.sizedBox15),
-                const BannerAdWidget(
-                    androidAdUnitId: AppIDs.adUnitAddConsumable),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -30,7 +30,7 @@ class ConsumableLocalDataSourceImpl implements ConsumableLocalDataSource {
   @override
   Future<void> saveConsumables(List<Consumable> consumables) async {
     final consumableModels =
-        consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
+    consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
     await databaseService.saveConsumableModels(consumableModels);
   }
 

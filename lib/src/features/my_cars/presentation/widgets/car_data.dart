@@ -30,13 +30,17 @@ class CarData extends StatelessWidget {
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                fontStyle: FontStyle.italic,
-                fontSize: context.isTablet
-                    ? AppDimens.bodyLarge
-                    : AppDimens.titleLarge,
-              ),
+          style: Theme
+              .of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(
+            fontWeight: FontWeight.w700,
+            fontStyle: FontStyle.italic,
+            fontSize: context.isTablet
+                ? AppDimens.bodyLarge
+                : AppDimens.titleLarge,
+          ),
         ),
         SizedBox(height: AppDimens.sizedBox5.r),
         Text.rich(
@@ -44,31 +48,47 @@ class CarData extends StatelessWidget {
             children: [
               TextSpan(
                 text: '$modelYearLabel  ',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.getHintColor(context),
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme
+                    .of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(
+                  color: AppColors.getHintColor(context),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               TextSpan(
                 text: '${car.modelYear}  •  ',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.getNormalTextColor(context),
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme
+                    .of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(
+                  color: AppColors.getNormalTextColor(context),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               TextSpan(
                 text: '$kmLabel  ',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.getHintColor(context),
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme
+                    .of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(
+                  color: AppColors.getHintColor(context),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               TextSpan(
                 text: '$formattedKm ${AppStrings.km(context)}',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.getNormalTextColor(context),
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme
+                    .of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(
+                  color: AppColors.getNormalTextColor(context),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),

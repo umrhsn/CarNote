@@ -47,28 +47,28 @@ class _AnimatedButtonState extends State<AnimatedButton>
       child: ElevatedButton(
         onPressed: widget.btnEnabled
             ? () {
-                _animationController.forward();
-                Future.delayed(
-                    const Duration(
-                        milliseconds: AppNums.durationReverseButtonAnimation),
-                    () => _animationController.reverse());
-                widget.onPressed!();
-              }
+          _animationController.forward();
+          Future.delayed(
+              const Duration(
+                  milliseconds: AppNums.durationReverseButtonAnimation),
+                  () => _animationController.reverse());
+          widget.onPressed!();
+        }
             : null,
         style: !widget.btnEnabled
             ? ButtonStyle(
-                elevation: WidgetStateProperty.all(0),
-                foregroundColor: WidgetStateProperty.all(
-                    AppColors.getBtnDisabledForeground(context)),
-                backgroundColor: WidgetStateProperty.all(
-                    AppColors.getBtnDisabledBackground(context)),
-                fixedSize: WidgetStateProperty.all(const Size(
-                    double.maxFinite, AppDimens.elevatedButtonHeight)),
-              )
+          elevation: WidgetStateProperty.all(0),
+          foregroundColor: WidgetStateProperty.all(
+              AppColors.getBtnDisabledForeground(context)),
+          backgroundColor: WidgetStateProperty.all(
+              AppColors.getBtnDisabledBackground(context)),
+          fixedSize: WidgetStateProperty.all(const Size(
+              double.maxFinite, AppDimens.elevatedButtonHeight)),
+        )
             : ButtonStyle(
-                fixedSize: WidgetStateProperty.all(const Size(
-                    double.maxFinite, AppDimens.elevatedButtonHeight)),
-              ),
+          fixedSize: WidgetStateProperty.all(const Size(
+              double.maxFinite, AppDimens.elevatedButtonHeight)),
+        ),
         child: Text(widget.text),
       ),
     );

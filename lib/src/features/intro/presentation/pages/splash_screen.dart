@@ -41,9 +41,10 @@ class _SplashScreenState extends State<SplashScreen>
     _navigate(_prefs.getBool(AppKeys.prefsBoolSeen) ?? false);
   }
 
-  void _navigate(bool seen) => seen
-      ? Navigator.pushReplacementNamed(context, Routes.consumablesRoute)
-      : Navigator.pushReplacementNamed(context, Routes.chooseLanguageRoute);
+  void _navigate(bool seen) =>
+      seen
+          ? Navigator.pushReplacementNamed(context, Routes.consumablesRoute)
+          : Navigator.pushReplacementNamed(context, Routes.chooseLanguageRoute);
 
   late AnimationController _animationController;
   late Animation<double> _animation;
@@ -58,8 +59,8 @@ class _SplashScreenState extends State<SplashScreen>
     _animationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 700));
     _animation = Tween<double>(
-            begin: AppNums.animationSplashBegin,
-            end: AppNums.animationSplashEnd)
+        begin: AppNums.animationSplashBegin,
+        end: AppNums.animationSplashEnd)
         .animate(_animationController);
     AnimationHelper.continuousReversibleAnimation(
         _animationController, _animation);

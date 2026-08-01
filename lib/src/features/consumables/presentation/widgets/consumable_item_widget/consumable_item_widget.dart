@@ -49,9 +49,10 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
 
     // Determine card color based on validation and status
     Color cardColor;
-    if (AppTexts.getLastChangedKmValidatingText(context,
-                cubit: widget.consumableCubit, index: widget.index)
-            .data !=
+    if (AppTexts
+        .getLastChangedKmValidatingText(context,
+        cubit: widget.consumableCubit, index: widget.index)
+        .data !=
         '') {
       cardColor = AppColors.getCardErrorColor(context);
     } else {
@@ -83,25 +84,26 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
                   children: [
                     !_editing
                         ? Expanded(
-                            flex: AppDimens.flex30,
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Text(
-                                widget.name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: AppDimens.fontSize15,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSurface),
-                              ),
-                            ),
-                          )
+                      flex: AppDimens.flex30,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          widget.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: AppDimens.fontSize15,
+                              color: Theme
+                                  .of(context)
+                                  .colorScheme
+                                  .onSurface),
+                        ),
+                      ),
+                    )
                         : Expanded(
-                            child:
-                                ConsumableNameTextField(index: widget.index)),
+                        child:
+                        ConsumableNameTextField(index: widget.index)),
                     !_editing
                         ? const Spacer()
                         : const SizedBox(width: AppDimens.sizedBox30),
@@ -117,7 +119,7 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
                                   onPressed: () async {
                                     final success = await widget.consumableCubit
                                         .updateConsumableName(
-                                            context, widget.index);
+                                        context, widget.index);
                                     if (success) {
                                       setState(() => _editing = false);
                                       widget.consumableCubit
@@ -126,12 +128,12 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
                                       if (!context.mounted) return;
                                       BotToast.showText(
                                           text:
-                                              AppStrings.nameNotEmpty(context));
+                                          AppStrings.nameNotEmpty(context));
                                     }
                                   },
                                   icon: Icon(Icons.check,
                                       color:
-                                          AppColors.getSuccessColor(context))),
+                                      AppColors.getSuccessColor(context))),
                             ),
                           ],
                         ),
@@ -147,41 +149,42 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
                           children: [
                             _editing
                                 ? Flexible(
-                                    child: IconButton(
-                                        onPressed: () {
-                                          widget
-                                              .consumableCubit
-                                              .consumableNameController
-                                              .text = '';
-                                          setState(() => _editing = false);
-                                        },
-                                        icon: Icon(Icons.close,
-                                            color: AppColors.getErrorColor(
-                                                context))),
-                                  )
+                              child: IconButton(
+                                  onPressed: () {
+                                    widget
+                                        .consumableCubit
+                                        .consumableNameController
+                                        .text = '';
+                                    setState(() => _editing = false);
+                                  },
+                                  icon: Icon(Icons.close,
+                                      color: AppColors.getErrorColor(
+                                          context))),
+                            )
                                 : const SizedBox(),
                             !_editing
                                 ? Flexible(
-                                    child: IconButton(
-                                        onPressed: () {
-                                          widget
-                                              .consumableCubit
-                                              .consumableNameController
-                                              .text = '';
-                                          setState(() => _editing = true);
-                                        },
-                                        icon: Icon(Icons.edit,
-                                            key: widget.index == 0
-                                                ? AppKeys.keyEditName
-                                                : null,
-                                            color: AppColors.getIconColor(
-                                                context))),
-                                  )
+                              child: IconButton(
+                                  onPressed: () {
+                                    widget
+                                        .consumableCubit
+                                        .consumableNameController
+                                        .text = '';
+                                    setState(() => _editing = true);
+                                  },
+                                  icon: Icon(Icons.edit,
+                                      key: widget.index == 0
+                                          ? AppKeys.keyEditName
+                                          : null,
+                                      color: AppColors.getIconColor(
+                                          context))),
+                            )
                                 : const SizedBox(),
                             Flexible(
                               child: IconButton(
-                                onPressed: () => DialogHelper
-                                    .showResetConsumableConfirmationDialog(
+                                onPressed: () =>
+                                    DialogHelper
+                                        .showResetConsumableConfirmationDialog(
                                         context,
                                         widget.index,
                                         widget.consumableCubit),
@@ -196,8 +199,9 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
                             ),
                             Flexible(
                               child: IconButton(
-                                onPressed: () => DialogHelper
-                                    .showRemoveConsumableConfirmationDialog(
+                                onPressed: () =>
+                                    DialogHelper
+                                        .showRemoveConsumableConfirmationDialog(
                                         context,
                                         widget.index,
                                         widget.consumableCubit),
@@ -244,7 +248,7 @@ class ConsumableItemWidgetState extends State<ConsumableItemWidget> {
               const SizedBox(height: AppDimens.sizedBox8),
               Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
+                const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
                 child: RemainingKilometerTextFormField(
                     cubit: widget.consumableCubit, index: widget.index),
               ),

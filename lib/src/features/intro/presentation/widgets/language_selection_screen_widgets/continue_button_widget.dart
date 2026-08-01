@@ -26,22 +26,23 @@ class ContinueButtonWidget extends StatelessWidget {
         SizedBox(height: AppDimens.sizedBox30.r),
         AnimatedContainer(
           duration:
-              const Duration(milliseconds: AppNums.durationIntroCardPress),
+          const Duration(milliseconds: AppNums.durationIntroCardPress),
           curve: Curves.easeOutCubic,
           padding: EdgeInsets.symmetric(horizontal: AppDimens.padding10.r),
           child: SizedBox(
             width: double.infinity,
             child: anythingSelected
                 ? AnimatedButton(
-                    text: AppStrings.btnContinue(context),
-                    onPressed: () => Navigator.pushReplacementNamed(
-                        context, Routes.onboardingRoute),
-                  )
+              text: AppStrings.btnContinue(context),
+              onPressed: () =>
+                  Navigator.pushReplacementNamed(
+                      context, Routes.onboardingRoute),
+            )
                 : AnimatedButtonWithIcon(
-                    icon: Icons.arrow_forward,
-                    btnEnabled: false,
-                    onPressed: null,
-                  ),
+              icon: Icons.arrow_forward,
+              btnEnabled: false,
+              onPressed: null,
+            ),
           ),
         ),
       ],

@@ -10,7 +10,7 @@ class AppNums {
   static const int lengthLimit4 = 4; // model year text field
   static const int lengthLimit7 = 7; // change interval text field
   static const int lengthLimit9 =
-      9; // current kilometer and last changed text fields
+  9; // current kilometer and last changed text fields
 
   /// Durations
   static const int durationForwardButtonAnimation = 150; // milliseconds

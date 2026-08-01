@@ -12,8 +12,8 @@ abstract class NotificationService {
   void scheduleDailyNotification(BuildContext context);
 
   /// Show notifications for consumables that need attention
-  void showAlarmingNotifications(
-      BuildContext context, List<NotificationData> notifications);
+  void showAlarmingNotifications(BuildContext context,
+      List<NotificationData> notifications);
 
   /// Show a single daily reminder notification
   Future<bool> showDailyNotification(BuildContext context);

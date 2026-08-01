@@ -25,7 +25,8 @@ class SwitchLangButtonWidget extends StatelessWidget {
         child: AnimatedIconButton(
           key: AppKeys.keySwitchLangCarInfoScreen,
           icon: MdiIcons.translateVariant,
-          onPressed: () => AppLocalizations.of(context)!.isEnLocale
+          onPressed: () =>
+          AppLocalizations.of(context)!.isEnLocale
               ? localeCubit.toArabic(context, showToast: true)
               : localeCubit.toEnglish(context, showToast: true),
           tooltip: AppStrings.switchLangTooltip(context),

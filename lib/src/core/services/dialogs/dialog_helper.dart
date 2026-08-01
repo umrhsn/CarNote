@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class DialogHelper {
-  static bool showOnWillPopDialogs(
-      BuildContext context, ConsumableCubit consumableCubit) {
+  static bool showOnWillPopDialogs(BuildContext context,
+      ConsumableCubit consumableCubit) {
     bool canExit = true;
     String debugMsg = "onWillPop\n\n";
 
@@ -35,9 +35,10 @@ class DialogHelper {
       if (consumableCubit.lastChangedAtControllers[index].text.isNotEmpty ||
           consumableCubit.changeIntervalControllers[index].text.isNotEmpty ||
           consumableCubit.remainingKmControllers[index].text.isNotEmpty) {
-        if (AppTexts.getLastChangedKmValidatingText(context,
-                    cubit: consumableCubit, index: index)
-                .data !=
+        if (AppTexts
+            .getLastChangedKmValidatingText(context,
+            cubit: consumableCubit, index: index)
+            .data !=
             '') {
           _showOnWillPopChangedDataDialog(context, consumableCubit);
           debugPrint(debugMsg);
@@ -53,29 +54,31 @@ class DialogHelper {
     return canExit;
   }
 
-  static void _showOnWillPopChangedDataDialog(
-          BuildContext context, ConsumableCubit consumableCubit) =>
+  static void _showOnWillPopChangedDataDialog(BuildContext context,
+      ConsumableCubit consumableCubit) =>
       showDialog(
         context: context,
-        builder: (context) => WarningDialog(
-          title: AppStrings.changedDataMsg(context),
-          content: AppStrings.sureToExitMsg(context),
-          positiveAction: () async {
-            await consumableCubit.saveConsumablesData(context);
-            SystemNavigator.pop();
-          },
-          positiveText: AppStrings.saveData(context),
-          negativeAction: () => SystemNavigator.pop(),
-          negativeText: AppStrings.exitWithoutSaving(context),
-          neutralAction: () => Navigator.pop(context),
-          neutralText: AppStrings.cancel(context),
-        ),
+        builder: (context) =>
+            WarningDialog(
+              title: AppStrings.changedDataMsg(context),
+              content: AppStrings.sureToExitMsg(context),
+              positiveAction: () async {
+                await consumableCubit.saveConsumablesData(context);
+                SystemNavigator.pop();
+              },
+              positiveText: AppStrings.saveData(context),
+              negativeAction: () => SystemNavigator.pop(),
+              negativeText: AppStrings.exitWithoutSaving(context),
+              neutralAction: () => Navigator.pop(context),
+              neutralText: AppStrings.cancel(context),
+            ),
       );
 
   static void _showOnWillPopInvalidDataDialog(BuildContext context) =>
       showDialog(
           context: context,
-          builder: (context) => WarningDialog(
+          builder: (context) =>
+              WarningDialog(
                 title: AppStrings.invalidDataDialogTitle(context),
                 content: AppStrings.invalidDataDialogContent(context),
                 positiveAction: () => SystemNavigator.pop(),
@@ -84,50 +87,53 @@ class DialogHelper {
                 negativeText: AppStrings.cancel(context),
               ));
 
-  static void showResetConsumableConfirmationDialog(
-          BuildContext context, int index, ConsumableCubit consumableCubit) =>
+  static void showResetConsumableConfirmationDialog(BuildContext context,
+      int index, ConsumableCubit consumableCubit) =>
       showDialog(
         context: context,
-        builder: (context) => WarningDialog(
-          title: AppStrings.resettingItem(context, index),
-          content: AppStrings.sureToResetMsg(context),
-          positiveAction: () async {
-            await consumableCubit.resetConsumable(index, context);
-            if (!context.mounted) return;
-            Navigator.pop(context);
-          },
-          positiveText: AppStrings.resetItem(context),
-          negativeAction: () => Navigator.pop(context),
-          negativeText: AppStrings.cancel(context),
-        ),
+        builder: (context) =>
+            WarningDialog(
+              title: AppStrings.resettingItem(context, index),
+              content: AppStrings.sureToResetMsg(context),
+              positiveAction: () async {
+                await consumableCubit.resetConsumable(index, context);
+                if (!context.mounted) return;
+                Navigator.pop(context);
+              },
+              positiveText: AppStrings.resetItem(context),
+              negativeAction: () => Navigator.pop(context),
+              negativeText: AppStrings.cancel(context),
+            ),
       );
 
-  static void showRemoveConsumableConfirmationDialog(
-          BuildContext context, int index, ConsumableCubit consumableCubit) =>
+  static void showRemoveConsumableConfirmationDialog(BuildContext context,
+      int index, ConsumableCubit consumableCubit) =>
       showDialog(
         context: context,
-        builder: (context) => WarningDialog(
-          title: AppStrings.removingItem(context, index),
-          content: AppStrings.sureToRemoveMsg(context),
-          positiveAction: () async {
-            await consumableCubit.removeConsumable(index, context);
-            if (!context.mounted) return;
-            Navigator.pop(context);
-          },
-          positiveText: AppStrings.removeItem(context),
-          negativeAction: () => Navigator.pop(context),
-          negativeText: AppStrings.cancel(context),
-        ),
+        builder: (context) =>
+            WarningDialog(
+              title: AppStrings.removingItem(context, index),
+              content: AppStrings.sureToRemoveMsg(context),
+              positiveAction: () async {
+                await consumableCubit.removeConsumable(index, context);
+                if (!context.mounted) return;
+                Navigator.pop(context);
+              },
+              positiveText: AppStrings.removeItem(context),
+              negativeAction: () => Navigator.pop(context),
+              negativeText: AppStrings.cancel(context),
+            ),
       );
 
-  static void showResetAllCardsConfirmationDialog(
-          BuildContext context, ConsumableCubit consumableCubit) =>
+  static void showResetAllCardsConfirmationDialog(BuildContext context,
+      ConsumableCubit consumableCubit) =>
       showDialog(
           context: context,
-          builder: (context) => WarningDialog(
+          builder: (context) =>
+              WarningDialog(
                 title: AppStrings.resetAllCardsConfirmationDialogTitle(context),
                 content:
-                    AppStrings.resetAllCardsConfirmationDialogContent(context),
+                AppStrings.resetAllCardsConfirmationDialogContent(context),
                 positiveAction: () {
                   Navigator.pop(context);
                   _showResetAllCardsAssuringDialog(context, consumableCubit);
@@ -137,34 +143,36 @@ class DialogHelper {
                 negativeText: AppStrings.cancel(context),
               ));
 
-  static void _showResetAllCardsAssuringDialog(
-          BuildContext context, ConsumableCubit consumableCubit) =>
+  static void _showResetAllCardsAssuringDialog(BuildContext context,
+      ConsumableCubit consumableCubit) =>
       showDialog(
         context: context,
-        builder: (context) => WarningDialog(
-          title: AppStrings.resetAllCardsAssuringDialogTitle(context)
-              .toUpperCase(),
-          content: AppStrings.resetAllCardsAssuringDialogContent(context),
-          positiveAction: () async {
-            await consumableCubit.resetAllConsumables(context);
-            if (!context.mounted) return;
-            Navigator.pop(context);
-          },
-          positiveText: AppStrings.eraseData(context),
-          negativeAction: () => Navigator.pop(context),
-          negativeText: AppStrings.cancel(context),
-        ),
+        builder: (context) =>
+            WarningDialog(
+              title: AppStrings.resetAllCardsAssuringDialogTitle(context)
+                  .toUpperCase(),
+              content: AppStrings.resetAllCardsAssuringDialogContent(context),
+              positiveAction: () async {
+                await consumableCubit.resetAllConsumables(context);
+                if (!context.mounted) return;
+                Navigator.pop(context);
+              },
+              positiveText: AppStrings.eraseData(context),
+              negativeAction: () => Navigator.pop(context),
+              negativeText: AppStrings.cancel(context),
+            ),
       );
 
-  static void showRemoveAllCardsConfirmationDialog(
-          BuildContext context, ConsumableCubit consumableCubit) =>
+  static void showRemoveAllCardsConfirmationDialog(BuildContext context,
+      ConsumableCubit consumableCubit) =>
       showDialog(
           context: context,
-          builder: (context) => WarningDialog(
+          builder: (context) =>
+              WarningDialog(
                 title:
-                    AppStrings.removeAllCardsConfirmationDialogTitle(context),
+                AppStrings.removeAllCardsConfirmationDialogTitle(context),
                 content:
-                    AppStrings.removeAllCardsConfirmationDialogContent(context),
+                AppStrings.removeAllCardsConfirmationDialogContent(context),
                 positiveAction: () {
                   Navigator.pop(context);
                   _showRemoveAllCardsAssuringDialog(context, consumableCubit);
@@ -174,22 +182,23 @@ class DialogHelper {
                 negativeText: AppStrings.cancel(context),
               ));
 
-  static void _showRemoveAllCardsAssuringDialog(
-          BuildContext context, ConsumableCubit consumableCubit) =>
+  static void _showRemoveAllCardsAssuringDialog(BuildContext context,
+      ConsumableCubit consumableCubit) =>
       showDialog(
         context: context,
-        builder: (context) => WarningDialog(
-          title: AppStrings.removeAllCardsAssuringDialogTitle(context)
-              .toUpperCase(),
-          content: AppStrings.removeAllCardsAssuringDialogContent(context),
-          positiveAction: () async {
-            await consumableCubit.removeAllConsumables(context);
-            if (!context.mounted) return;
-            Navigator.pop(context);
-          },
-          positiveText: AppStrings.removeCards(context),
-          negativeAction: () => Navigator.pop(context),
-          negativeText: AppStrings.cancel(context),
-        ),
+        builder: (context) =>
+            WarningDialog(
+              title: AppStrings.removeAllCardsAssuringDialogTitle(context)
+                  .toUpperCase(),
+              content: AppStrings.removeAllCardsAssuringDialogContent(context),
+              positiveAction: () async {
+                await consumableCubit.removeAllConsumables(context);
+                if (!context.mounted) return;
+                Navigator.pop(context);
+              },
+              positiveText: AppStrings.removeCards(context),
+              negativeAction: () => Navigator.pop(context),
+              negativeText: AppStrings.cancel(context),
+            ),
       );
 }

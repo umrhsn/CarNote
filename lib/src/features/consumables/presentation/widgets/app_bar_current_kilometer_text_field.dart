@@ -47,7 +47,7 @@ class AppBarCurrentKilometerTextField extends StatelessWidget {
             ),
             labelText: AppStrings.currentKmLabel(context),
             labelStyle:
-                TextStyle(color: AppColors.getAppBarTextFieldLabel(context)),
+            TextStyle(color: AppColors.getAppBarTextFieldLabel(context)),
           ),
           inputFormatters: [
             LengthLimitingTextInputFormatter(AppNums.lengthLimit9),
@@ -86,7 +86,11 @@ class AppBarCurrentKilometerTextField extends StatelessWidget {
                 carDisplayText,
                 textAlign: TextAlign.end,
                 style: TextStyle(
-                  fontSize: Theme.of(context).textTheme.labelSmall?.fontSize,
+                  fontSize: Theme
+                      .of(context)
+                      .textTheme
+                      .labelSmall
+                      ?.fontSize,
                   fontStyle: FontStyle.italic,
                   fontWeight: FontWeight.bold,
                   color: AppColors.getHintColor(context),

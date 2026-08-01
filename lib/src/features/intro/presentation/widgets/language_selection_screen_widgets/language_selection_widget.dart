@@ -23,7 +23,7 @@ class LanguageSelectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BorderRadius borderRadius =
-        BorderRadius.circular(AppDimens.borderRadius30.r);
+    BorderRadius.circular(AppDimens.borderRadius30.r);
     return SizedBox(
       width: AppDimens.languageCardWidth.w,
       height: AppDimens.languageCardHeight.h,
@@ -33,10 +33,10 @@ class LanguageSelectionWidget extends StatelessWidget {
           final double tween =
               Tween<double>(begin: AppNums.tweenBegin, end: AppNums.tweenEnd)
                   .animate(
-                    CurvedAnimation(
-                        parent: animationController,
-                        curve: Curves.easeOutCubic),
-                  )
+                CurvedAnimation(
+                    parent: animationController,
+                    curve: Curves.easeOutCubic),
+              )
                   .value;
           final double elevation = isSelected
               ? AppDimens.selectedCardElevation.r
@@ -51,7 +51,7 @@ class LanguageSelectionWidget extends StatelessWidget {
             scale: tween,
             child: AnimatedContainer(
               duration:
-                  const Duration(milliseconds: AppNums.durationIntroCardPress),
+              const Duration(milliseconds: AppNums.durationIntroCardPress),
               curve: Curves.easeOutCubic,
               decoration: BoxDecoration(
                 color: AppColors.getCardNormalColor(context),
@@ -68,15 +68,15 @@ class LanguageSelectionWidget extends StatelessWidget {
                 ],
                 gradient: isSelected
                     ? LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          AppColors.getPrimaryColor(context)
-                              .withValues(alpha: 0.04),
-                          AppColors.getPrimaryColor(context)
-                              .withValues(alpha: 0.12),
-                        ],
-                      )
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.getPrimaryColor(context)
+                        .withValues(alpha: 0.04),
+                    AppColors.getPrimaryColor(context)
+                        .withValues(alpha: 0.12),
+                  ],
+                )
                     : null,
               ),
               padding: EdgeInsets.symmetric(
@@ -94,7 +94,7 @@ class LanguageSelectionWidget extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius:
-                            BorderRadius.circular(AppDimens.borderRadius20.r),
+                        BorderRadius.circular(AppDimens.borderRadius20.r),
                         border: Border.all(
                           color: Colors.transparent,
                           width: AppDimens.defaultCardBorderWidth.w,
@@ -104,7 +104,7 @@ class LanguageSelectionWidget extends StatelessWidget {
                         padding: EdgeInsets.all(AppDimens.padding8.r),
                         child: ClipRRect(
                           borderRadius:
-                              BorderRadius.circular(AppDimens.borderRadius20.r),
+                          BorderRadius.circular(AppDimens.borderRadius20.r),
                           child: Image.asset(image, fit: BoxFit.contain),
                         ),
                       ),
@@ -117,10 +117,14 @@ class LanguageSelectionWidget extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.fade,
                       softWrap: false,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.getNormalTextColor(context),
-                          ),
+                      style: Theme
+                          .of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.getNormalTextColor(context),
+                      ),
                     ),
                   ),
                   SizedBox(
@@ -134,12 +138,16 @@ class LanguageSelectionWidget extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.fade,
                       softWrap: false,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: isSelected
-                                ? AppColors.getPrimaryColor(context)
-                                : AppColors.getHintColor(context),
-                            fontWeight: FontWeight.w600,
-                          ),
+                      style: Theme
+                          .of(context)
+                          .textTheme
+                          .labelSmall
+                          ?.copyWith(
+                        color: isSelected
+                            ? AppColors.getPrimaryColor(context)
+                            : AppColors.getHintColor(context),
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   AnimatedContainer(
@@ -150,7 +158,7 @@ class LanguageSelectionWidget extends StatelessWidget {
                     height: AppDimens.sizedBox5.r,
                     decoration: BoxDecoration(
                       borderRadius:
-                          BorderRadius.circular(AppDimens.borderRadius30.r),
+                      BorderRadius.circular(AppDimens.borderRadius30.r),
                       color: isSelected
                           ? AppColors.getPrimaryColor(context)
                           : AppColors.boxShadowLight.withValues(alpha: 0.4),

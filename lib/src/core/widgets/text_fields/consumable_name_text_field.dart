@@ -27,24 +27,25 @@ class _ConsumableNameTextFieldState extends State<ConsumableNameTextField> {
       children: [
         TextFormField(
           controller: cubit.consumableNameController,
-          onEditingComplete: () => widget.index == null
+          onEditingComplete: () =>
+          widget.index == null
               ? CustomTextFormField.requestFocus(
-                  context, cubit.lastChangedFocus)
+              context, cubit.lastChangedFocus)
               : null,
           decoration: InputDecoration(
             filled: false,
             hintText: widget.index == null
                 ? AppStrings.nameHint(context)
                 : DatabaseHelper.consumableBox
-                    .get(AppKeys.consumableBox)![widget.index!]
-                    .name,
+                .get(AppKeys.consumableBox)![widget.index!]
+                .name,
             hintStyle: TextStyle(
                 fontWeight: FontWeight.normal,
                 color:
-                    context.isLight ? AppColors.hintLight : AppColors.hintDark),
+                context.isLight ? AppColors.hintLight : AppColors.hintDark),
             labelStyle: TextStyle(
                 color:
-                    context.isLight ? AppColors.hintLight : AppColors.hintDark),
+                context.isLight ? AppColors.hintLight : AppColors.hintDark),
             focusColor: context.isLight
                 ? AppColors.textFieldFocusedLight
                 : AppColors.textFieldFocusedDark,

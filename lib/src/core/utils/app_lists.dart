@@ -51,37 +51,40 @@ class AppLists {
   static List<DashboardItem> dashboardItems(BuildContext context) =>
       List.generate(
         AssetManager.warningSymbols.length,
-        (index) => DashboardItem(
-          category: 1,
-          image: AssetManager.warningSymbols[index],
-          title: _warningTitles(context)[index],
-          description: _warningDescriptions(context)[index],
-          advice: _warningAdvices(context)[index],
-          severity: _warningSeverities[index],
-        ),
+            (index) =>
+            DashboardItem(
+              category: 1,
+              image: AssetManager.warningSymbols[index],
+              title: _warningTitles(context)[index],
+              description: _warningDescriptions(context)[index],
+              advice: _warningAdvices(context)[index],
+              severity: _warningSeverities[index],
+            ),
       ) +
-      List.generate(
-        AssetManager.advisorySymbols.length,
-        (index) => DashboardItem(
-          category: 2,
-          image: AssetManager.advisorySymbols[index],
-          title: _advisoryTitles(context)[index],
-          description: _advisoryDescriptions(context)[index],
-          advice: _advisoryAdvices(context)[index],
-          severity: _advisorySeverities[index],
-        ),
-      ) +
-      List.generate(
-        AssetManager.infoSymbols.length,
-        (index) => DashboardItem(
-          category: 3,
-          image: AssetManager.infoSymbols[index],
-          title: _infoTitles(context)[index],
-          description: _infoDescriptions(context)[index],
-          advice: _infoAdvices(context)[index],
-          severity: _infoSeverities[index],
-        ),
-      );
+          List.generate(
+            AssetManager.advisorySymbols.length,
+                (index) =>
+                DashboardItem(
+                  category: 2,
+                  image: AssetManager.advisorySymbols[index],
+                  title: _advisoryTitles(context)[index],
+                  description: _advisoryDescriptions(context)[index],
+                  advice: _advisoryAdvices(context)[index],
+                  severity: _advisorySeverities[index],
+                ),
+          ) +
+          List.generate(
+            AssetManager.infoSymbols.length,
+                (index) =>
+                DashboardItem(
+                  category: 3,
+                  image: AssetManager.infoSymbols[index],
+                  title: _infoTitles(context)[index],
+                  description: _infoDescriptions(context)[index],
+                  advice: _infoAdvices(context)[index],
+                  severity: _infoSeverities[index],
+                ),
+          );
 
   static List<String> _warningTitles(BuildContext context) =>
       _translateList(context, AppKeys.warning_titles);
@@ -236,18 +239,19 @@ class AppLists {
   static List<OnboardingPage> onboardingPages(BuildContext context) =>
       List.generate(
         onboardingPagesCount,
-        (index) => OnboardingPage(
-          title: _translateList(context, AppKeys.onboarding_titles)[index],
-          subtitle:
+            (index) =>
+            OnboardingPage(
+              title: _translateList(context, AppKeys.onboarding_titles)[index],
+              subtitle:
               _translateList(context, AppKeys.onboarding_subtitles)[index],
-          image: LocaleCubit.currentLangCode == AppStrings.ar
-              ? context.isLight
+              image: LocaleCubit.currentLangCode == AppStrings.ar
+                  ? context.isLight
                   ? AssetManager.onboarding[index]
                   : AssetManager.onboarding[index + 8]
-              : context.isLight
+                  : context.isLight
                   ? AssetManager.onboarding[index + 4]
                   : AssetManager.onboarding[index + 12],
-        ),
+            ),
       );
 
   // FIXME: these methods were functional before switching lists to json files

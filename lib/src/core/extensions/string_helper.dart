@@ -4,10 +4,11 @@ extension StringHelper on String {
   String toCapitalised() =>
       length > 0 ? '${this[0].toUpperCase()}${substring(1).toLowerCase()}' : '';
 
-  String toTitleCase() => replaceAll(RegExp(' +'), ' ')
-      .split(' ')
-      .map((str) => str.toCapitalised())
-      .join(' ');
+  String toTitleCase() =>
+      replaceAll(RegExp(' +'), ' ')
+          .split(' ')
+          .map((str) => str.toCapitalised())
+          .join(' ');
 
   String removeThousandSeparator() => replaceAll(thousandSeparator, '');
 }
@@ -42,12 +43,13 @@ extension LocalizedNumerals on String {
 
     return replaceAllMapped(
       RegExp('[0-9]'),
-      (match) => numbers[this[match.start]]!,
+          (match) => numbers[this[match.start]]!,
     );
   }
 }
 
 extension DebuggingInfo on Function {
   String getMethodName() =>
-      "Called method ==> ${toString().substring(toString().indexOf("'") + 1, toString().lastIndexOf("'"))}";
+      "Called method ==> ${toString().substring(
+          toString().indexOf("'") + 1, toString().lastIndexOf("'"))}";
 }

@@ -73,7 +73,7 @@ class AppBarIconButtonsRow extends StatelessWidget {
 
               final fileService = di.sl<FileService>();
               final result =
-                  await fileService.writeDataToFile(fileName, fileData);
+              await fileService.writeDataToFile(fileName, fileData);
 
               if (!context.mounted) return;
               if (!context.mounted) return;
@@ -96,7 +96,8 @@ class AppBarIconButtonsRow extends StatelessWidget {
           child: AnimatedIconButton(
             key: AppKeys.keySwitchLangConsumablesScreen,
             icon: MdiIcons.translateVariant,
-            onPressed: () => AppLocalizations.of(context)!.isEnLocale
+            onPressed: () =>
+            AppLocalizations.of(context)!.isEnLocale
                 ? localeCubit.toArabic(context, showToast: true)
                 : localeCubit.toEnglish(context, showToast: true),
             tooltip: AppStrings.switchLangTooltip(context),
@@ -107,8 +108,9 @@ class AppBarIconButtonsRow extends StatelessWidget {
             key: AppKeys.keyResetAllCards,
             btnEnabled: hasConsumables,
             icon: MdiIcons.restore,
-            onPressed: () => DialogHelper.showResetAllCardsConfirmationDialog(
-                context, consumableCubit),
+            onPressed: () =>
+                DialogHelper.showResetAllCardsConfirmationDialog(
+                    context, consumableCubit),
             tooltip: AppStrings.resetItemsTooltip(context),
           ),
         ),
@@ -117,8 +119,9 @@ class AppBarIconButtonsRow extends StatelessWidget {
             key: AppKeys.keyRemoveAllCards,
             btnEnabled: hasConsumables,
             icon: MdiIcons.deleteForever,
-            onPressed: () => DialogHelper.showRemoveAllCardsConfirmationDialog(
-                context, consumableCubit),
+            onPressed: () =>
+                DialogHelper.showRemoveAllCardsConfirmationDialog(
+                    context, consumableCubit),
             tooltip: AppStrings.removeItemsTooltip(context),
           ),
         ),

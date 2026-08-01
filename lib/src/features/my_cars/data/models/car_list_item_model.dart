@@ -77,7 +77,7 @@ class CarListItemModel extends HiveObject {
       modelYear: json['modelYear'] ?? 0,
       currentKm: json['currentKm'] ?? 0,
       createdAt:
-          DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+      DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
       lastUpdated: DateTime.parse(
           json['lastUpdated'] ?? DateTime.now().toIso8601String()),
       isActive: json['isActive'] ?? false,

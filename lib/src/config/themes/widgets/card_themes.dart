@@ -2,10 +2,11 @@ import 'package:car_note/src/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppCardThemes {
-  static CardThemeData cardTheme({required bool isLight}) => CardThemeData(
+  static CardThemeData cardTheme({required bool isLight}) =>
+      CardThemeData(
         color: isLight ? AppColors.cardLight : AppColors.cardDark,
         shadowColor:
-            isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
+        isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
         elevation: 2.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -16,7 +17,7 @@ class AppCardThemes {
       CardThemeData(
         color: isLight ? AppColors.cardLight : AppColors.cardDark,
         shadowColor:
-            isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
+        isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
         elevation: 4.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -29,15 +30,15 @@ class AppCardThemes {
     switch (status) {
       case CardStatus.error:
         cardColor =
-            isLight ? AppColors.cardErrorLight : AppColors.cardErrorDark;
+        isLight ? AppColors.cardErrorLight : AppColors.cardErrorDark;
         break;
       case CardStatus.warning:
         cardColor =
-            isLight ? AppColors.cardWarningLight : AppColors.cardWarningDark;
+        isLight ? AppColors.cardWarningLight : AppColors.cardWarningDark;
         break;
       case CardStatus.success:
         cardColor =
-            isLight ? AppColors.cardSuccessLight : AppColors.cardSuccessDark;
+        isLight ? AppColors.cardSuccessLight : AppColors.cardSuccessDark;
         break;
       case CardStatus.normal:
         cardColor = isLight ? AppColors.cardLight : AppColors.cardDark;

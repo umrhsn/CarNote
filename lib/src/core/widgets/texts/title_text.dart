@@ -16,7 +16,12 @@ class TitleText extends StatelessWidget {
         color: context.isLight
             ? Colors.black.withAlpha(950)
             : Colors.white.withAlpha(950),
-        fontSize: Theme.of(context).textTheme.headlineLarge?.fontSize?.r,
+        fontSize: Theme
+            .of(context)
+            .textTheme
+            .headlineLarge
+            ?.fontSize
+            ?.r,
         fontWeight: FontWeight.bold,
       ),
     );

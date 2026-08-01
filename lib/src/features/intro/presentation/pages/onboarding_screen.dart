@@ -114,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           AnimatedOpacity(
             opacity: _currentShowIndex > 0 ? 1 : 0,
             duration:
-                const Duration(milliseconds: AppNums.durationIntroCardPress),
+            const Duration(milliseconds: AppNums.durationIntroCardPress),
             child: AnimatedIconButton(
               icon: Icons.arrow_back_ios_new,
               onPressed: () {
@@ -141,7 +141,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             child: Text(
               isLast ? '' : AppStrings.skip(context),
-              style: Theme.of(context)
+              style: Theme
+                  .of(context)
                   .textTheme
                   .labelLarge
                   ?.copyWith(fontWeight: FontWeight.w600),
@@ -165,21 +166,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: isLast
                       ? AnimatedButton(
-                          text: AppStrings.btnContinue(context),
-                          onPressed: () => Navigator.pushReplacementNamed(
-                              context, Routes.carInfoRoute),
-                        )
+                    text: AppStrings.btnContinue(context),
+                    onPressed: () =>
+                        Navigator.pushReplacementNamed(
+                            context, Routes.carInfoRoute),
+                  )
                       : AnimatedButton(
-                          text: AppStrings.btnContinue(context),
-                          onPressed: () {
-                            _pageController.nextPage(
-                              duration: const Duration(
-                                  milliseconds:
-                                      AppNums.durationIntroPageScroll),
-                              curve: Curves.fastOutSlowIn,
-                            );
-                          },
-                        ),
+                    text: AppStrings.btnContinue(context),
+                    onPressed: () {
+                      _pageController.nextPage(
+                        duration: const Duration(
+                            milliseconds:
+                            AppNums.durationIntroPageScroll),
+                        curve: Curves.fastOutSlowIn,
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
@@ -189,15 +191,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  SmoothPageIndicator _buildPageIndicator() => SmoothPageIndicator(
+  SmoothPageIndicator _buildPageIndicator() =>
+      SmoothPageIndicator(
         controller: _pageController,
-        count: AppLists.onboardingPages(context).length,
-        onDotClicked: (index) => _pageController.animateToPage(
-          index,
-          duration:
+        count: AppLists
+            .onboardingPages(context)
+            .length,
+        onDotClicked: (index) =>
+            _pageController.animateToPage(
+              index,
+              duration:
               const Duration(milliseconds: AppNums.durationIntroPageScroll),
-          curve: Curves.fastOutSlowIn,
-        ),
+              curve: Curves.fastOutSlowIn,
+            ),
         effect: WormEffect(
           activeDotColor: AppColors.getPrimaryColor(context),
           dotColor: AppColors.getHintColor(context).withAlpha(100),
@@ -207,14 +213,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       );
 
-  PageView _buildPager(BuildContext context) => PageView(
+  PageView _buildPager(BuildContext context) =>
+      PageView(
         controller: _pageController,
         pageSnapping: true,
         onPageChanged: (index) => setState(() => _currentShowIndex = index),
         scrollDirection: Axis.horizontal,
         children: List.generate(
           AppLists.onboardingPagesCount,
-          (index) =>
+              (index) =>
               PagerWidget(data: AppLists.onboardingPages(context)[index]),
         ),
       );

@@ -26,8 +26,8 @@ class HiveDatabaseService implements DatabaseService {
     Directory dir = await getApplicationDocumentsDirectory();
     Hive
       ..init(dir.path)
-      ..registerAdapter<CarModel>(CarModelAdapter())
-      ..registerAdapter<ConsumableModel>(ConsumableModelAdapter());
+      ..registerAdapter<CarModel>(CarModelAdapter())..registerAdapter<
+        ConsumableModel>(ConsumableModelAdapter());
 
     _carBox = await Hive.openBox<CarModel>(AppKeys.carBox);
     _consumableBox = await Hive.openBox<List>(AppKeys.consumableBox);
@@ -40,18 +40,19 @@ class HiveDatabaseService implements DatabaseService {
       _consumableBox!.put(AppKeys.consumableBox, []);
 
       for (int index = 0;
-          index < AppLists.consumablesEnglishList.length;
-          index++) {
+      index < AppLists.consumablesEnglishList.length;
+      index++) {
         _consumableBox!.get(AppKeys.consumableBox)!.add(
-              ConsumableModel(
-                id: index,
-                name:
-                    "${AppLists.consumablesEnglishList[index]}  ${AppLists.consumablesArabicList[index]}",
-                lastChangedAt: 0,
-                changeInterval: 0,
-                remainingKm: 0,
-              ),
-            );
+          ConsumableModel(
+            id: index,
+            name:
+            "${AppLists.consumablesEnglishList[index]}  ${AppLists
+                .consumablesArabicList[index]}",
+            lastChangedAt: 0,
+            changeInterval: 0,
+            remainingKm: 0,
+          ),
+        );
       }
 
       if (_consumableBox!.get(AppKeys.consumableBox) != null) {

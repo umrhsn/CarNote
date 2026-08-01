@@ -41,7 +41,7 @@ class CarModelAdapter extends TypeAdapter<CarModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CarModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+          other is CarModelAdapter &&
+              runtimeType == other.runtimeType &&
+              typeId == other.typeId;
 }

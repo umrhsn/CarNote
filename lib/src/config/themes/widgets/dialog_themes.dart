@@ -8,7 +8,7 @@ class AppDialogThemes {
         backgroundColor: isLight ? AppColors.cardLight : AppColors.cardDark,
         surfaceTintColor: Colors.transparent,
         shadowColor:
-            isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
+        isLight ? AppColors.boxShadowLight : AppColors.boxShadowDark,
         elevation: 8.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),

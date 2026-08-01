@@ -25,7 +25,7 @@ class MyCarsListItem extends StatelessWidget {
         : AppColors.getCardNormalColor(context);
 
     final Color borderColor =
-        isActive ? AppColors.getSuccessColor(context) : Colors.transparent;
+    isActive ? AppColors.getSuccessColor(context) : Colors.transparent;
 
     final double elevation = isActive
         ? AppDimens.selectedCardElevation.r
@@ -92,7 +92,7 @@ class MyCarsListItem extends StatelessWidget {
   Widget _buildActiveBadge(BuildContext context) {
     final Color successColor = AppColors.getSuccessColor(context);
     final Color onPrimary =
-        context.isLight ? Colors.white : const Color(0xff052E16);
+    context.isLight ? Colors.white : const Color(0xff052E16);
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -122,11 +122,15 @@ class MyCarsListItem extends StatelessWidget {
           SizedBox(width: AppDimens.sizedBox5.r),
           Text(
             AppStrings.myCarsTooltip(context),
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: onPrimary,
-                  letterSpacing: 0.3,
-                ),
+            style: Theme
+                .of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: onPrimary,
+              letterSpacing: 0.3,
+            ),
           ),
         ],
       ),

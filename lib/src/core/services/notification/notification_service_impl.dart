@@ -71,8 +71,8 @@ class NotificationServiceImpl implements NotificationService {
   }
 
   @override
-  void showAlarmingNotifications(
-      BuildContext context, List<NotificationData> notifications) {
+  void showAlarmingNotifications(BuildContext context,
+      List<NotificationData> notifications) {
     for (final notification in notifications) {
       createNotification(
         id: notification.id,

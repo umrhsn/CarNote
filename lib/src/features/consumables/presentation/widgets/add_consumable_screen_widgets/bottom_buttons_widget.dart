@@ -37,11 +37,11 @@ class BottomButtonsWidget extends StatelessWidget {
                   lastChangedAt: cubit.lastChangedController.text.isEmpty
                       ? 0
                       : int.parse(cubit.lastChangedController.text
-                          .removeThousandSeparator()),
+                      .removeThousandSeparator()),
                   changeInterval: cubit.changeIntervalController.text.isEmpty
                       ? 0
                       : int.parse(cubit.changeIntervalController.text
-                          .removeThousandSeparator()),
+                      .removeThousandSeparator()),
                 );
                 if (!context.mounted) return;
                 Navigator.pop(context);

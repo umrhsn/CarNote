@@ -20,7 +20,8 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   @override
   void initState() {
     super.initState();
-    cubit = MyCarsCubit.get(context)..loadCars();
+    cubit = MyCarsCubit.get(context)
+      ..loadCars();
   }
 
   @override
@@ -33,16 +34,26 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: const Icon(Icons.arrow_back_ios_new),
-          color: Theme.of(context).colorScheme.onSurface,
+          color: Theme
+              .of(context)
+              .colorScheme
+              .onSurface,
         ),
         title: Row(
           children: [
             Text(
               AppStrings.myCarsTooltip(context),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+              style: Theme
+                  .of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: Theme
+                    .of(context)
+                    .colorScheme
+                    .onSurface,
+              ),
             ),
             const Spacer(),
             SwitchLangButtonWidget(localeCubit: localeCubit)

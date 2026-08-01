@@ -13,7 +13,7 @@ class AppTextFieldThemes {
     );
 
     UnderlineInputBorder underlineInputBorderWithColorHint =
-        UnderlineInputBorder(
+    UnderlineInputBorder(
       borderSide: BorderSide(
         color: isLight ? AppColors.hintLight : AppColors.hintDark,
         width: 0,
@@ -37,7 +37,7 @@ class AppTextFieldThemes {
     return InputDecorationTheme(
       filled: true,
       fillColor:
-          isLight ? AppColors.textFieldFillLight : AppColors.textFieldFillDark,
+      isLight ? AppColors.textFieldFillLight : AppColors.textFieldFillDark,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       floatingLabelStyle: TextStyle(
         color: isLight ? AppColors.primaryLight : AppColors.primaryDark,

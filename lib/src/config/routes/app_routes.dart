@@ -29,7 +29,7 @@ class AppRoutes {
       case Routes.initialRoute:
         return MaterialPageRoute(
             builder: ((context) =>
-                const SplashScreen())); // SplashScreen MyCarsScreen
+            const SplashScreen())); // SplashScreen MyCarsScreen
       case Routes.chooseLanguageRoute:
         return MaterialPageRoute(
             builder: ((context) => const LanguageSelectionScreen()));
@@ -49,17 +49,19 @@ class AppRoutes {
             builder: ((context) => const DashboardScreen()));
       case Routes.myCarsRoute:
         return MaterialPageRoute(
-          builder: ((context) => BlocProvider<MyCarsCubit>.value(
-                value: sl<MyCarsCubit>(),
-                child: const MyCarsScreen(),
-              )),
+          builder: ((context) =>
+          BlocProvider<MyCarsCubit>.value(
+            value: sl<MyCarsCubit>(),
+            child: const MyCarsScreen(),
+          )),
         );
       default:
         return undefinedRoute();
     }
   }
 
-  static Route<dynamic> undefinedRoute() => MaterialPageRoute(
-      builder: (context) =>
+  static Route<dynamic> undefinedRoute() =>
+      MaterialPageRoute(
+          builder: (context) =>
           const Scaffold(body: Center(child: Text(Routes.noRouteFound))));
 }

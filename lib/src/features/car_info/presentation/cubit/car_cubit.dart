@@ -49,11 +49,11 @@ class CarCubit extends Cubit<CarState> {
     final result = await saveCarUseCase(car);
 
     result.fold(
-      (failure) {
+          (failure) {
         emit(CarError(failure.message));
         BotToast.showText(text: AppStrings.somethingWentWrong(context));
       },
-      (success) {
+          (success) {
         if (success) {
           emit(CarSaved());
           di.sl<SharedPreferences>().setBool(AppKeys.prefsBoolSeen, true);
@@ -73,8 +73,8 @@ class CarCubit extends Cubit<CarState> {
     final result = await getCarUseCase(NoParams());
 
     result.fold(
-      (failure) => emit(CarError(failure.message)),
-      (car) => emit(CarLoaded(car)),
+          (failure) => emit(CarError(failure.message)),
+          (car) => emit(CarLoaded(car)),
     );
   }
 

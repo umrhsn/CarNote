@@ -50,7 +50,7 @@ class DashboardItemModelAdapter extends TypeAdapter<DashboardItemModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DashboardItemModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+          other is DashboardItemModelAdapter &&
+              runtimeType == other.runtimeType &&
+              typeId == other.typeId;
 }

@@ -90,12 +90,12 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> _loadCar() async {
     final result = await getCarUseCase(NoParams());
     result.fold(
-      (failure) => null,
-      (car) {
+          (failure) => null,
+          (car) {
         _currentCar = car;
         if (car != null) {
           currentKmController.text =
-              car.currentKm != 0 ? car.currentKm.toThousands() : '';
+          car.currentKm != 0 ? car.currentKm.toThousands() : '';
         }
       },
     );
@@ -104,8 +104,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> _loadConsumables() async {
     final result = await getConsumablesUseCase(NoParams());
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (consumables) {
+          (failure) => emit(AppError(failure.message)),
+          (consumables) {
         _consumables = consumables;
         _initializeControllers();
         emit(AppInitial());
@@ -127,7 +127,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
 
       lastChangedAtControllers.add(TextEditingController(
           text:
-              item.lastChangedAt != 0 ? item.lastChangedAt.toThousands() : ''));
+          item.lastChangedAt != 0 ? item.lastChangedAt.toThousands() : ''));
       changeIntervalControllers.add(TextEditingController(
           text: item.changeInterval != 0
               ? item.changeInterval.toThousands()
@@ -136,9 +136,9 @@ class ConsumableCubit extends Cubit<ConsumableState> {
           text: item.remainingKm != 0
               ? item.remainingKm.toThousands()
               : lastChangedAtControllers[index].text.isNotEmpty &&
-                      changeIntervalControllers[index].text.isNotEmpty
-                  ? ''
-                  : '0'));
+              changeIntervalControllers[index].text.isNotEmpty
+              ? ''
+              : '0'));
 
       lastChangedAtFocuses.add(FocusNode());
       changeIntervalFocuses.add(FocusNode());
@@ -149,9 +149,10 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   bool shouldEnableButtons(BuildContext context) {
     for (int index = 0; index < lastChangedAtControllers.length; index++) {
       if (currentKmController.text.isEmpty ||
-          AppTexts.getLastChangedKmValidatingText(context,
-                      cubit: this, index: index)
-                  .data !=
+          AppTexts
+              .getLastChangedKmValidatingText(context,
+              cubit: this, index: index)
+              .data !=
               '') {
         return false;
       }
@@ -183,26 +184,26 @@ class ConsumableCubit extends Cubit<ConsumableState> {
         name: _consumables[index].name,
         lastChangedAt: lastChangedAtControllers[index].text.isNotEmpty
             ? int.parse(
-                lastChangedAtControllers[index].text.removeThousandSeparator())
+            lastChangedAtControllers[index].text.removeThousandSeparator())
             : 0,
         changeInterval: changeIntervalControllers[index].text.isNotEmpty
             ? int.parse(
-                changeIntervalControllers[index].text.removeThousandSeparator())
+            changeIntervalControllers[index].text.removeThousandSeparator())
             : 0,
         remainingKm: remainingKmControllers[index].text.isNotEmpty
             ? int.parse(
-                remainingKmControllers[index].text.removeThousandSeparator())
+            remainingKmControllers[index].text.removeThousandSeparator())
             : 0,
       ));
     }
 
     final result = await saveConsumablesUseCase(updatedConsumables);
     result.fold(
-      (failure) {
+          (failure) {
         emit(AppError(failure.message));
         BotToast.showText(text: AppStrings.somethingWentWrong(context));
       },
-      (_) {
+          (_) {
         _consumables = updatedConsumables;
         emit(DataSaved());
         BotToast.showText(text: AppStrings.dataSavedSuccessfully(context));
@@ -211,8 +212,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   }
 
   /// Add consumable
-  Future<void> addConsumable(
-    BuildContext context, {
+  Future<void> addConsumable(BuildContext context, {
     required String name,
     required int lastChangedAt,
     required int changeInterval,
@@ -232,11 +232,11 @@ class ConsumableCubit extends Cubit<ConsumableState> {
 
     final result = await addConsumableUseCase(consumable);
     result.fold(
-      (failure) {
+          (failure) {
         emit(AppError(failure.message));
         BotToast.showText(text: AppStrings.somethingWentWrong(context));
       },
-      (success) {
+          (success) {
         if (success) {
           _consumables.add(consumable);
 
@@ -265,8 +265,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> removeConsumable(int index, BuildContext context) async {
     final result = await removeConsumableUseCase(index);
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (_) {
+          (failure) => emit(AppError(failure.message)),
+          (_) {
         _consumables.removeAt(index);
 
         lastChangedAtControllers.removeAt(index);
@@ -287,8 +287,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> resetConsumable(int index, BuildContext context) async {
     final result = await resetConsumableUseCase(index);
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (_) {
+          (failure) => emit(AppError(failure.message)),
+          (_) {
         _consumables[index] = Consumable(
           id: _consumables[index].id,
           name: _consumables[index].name,
@@ -311,8 +311,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> resetAllConsumables(BuildContext context) async {
     final result = await resetAllConsumablesUseCase(NoParams());
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (_) {
+          (failure) => emit(AppError(failure.message)),
+          (_) {
         for (int index = 0; index < _consumables.length; index++) {
           _consumables[index] = Consumable(
             id: _consumables[index].id,
@@ -336,8 +336,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   Future<void> removeAllConsumables(BuildContext context) async {
     final result = await removeAllConsumablesUseCase(NoParams());
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (_) {
+          (failure) => emit(AppError(failure.message)),
+          (_) {
         _consumables.clear();
 
         lastChangedAtControllers.clear();
@@ -355,17 +355,17 @@ class ConsumableCubit extends Cubit<ConsumableState> {
   }
 
   /// Reorder consumables
-  Future<void> reorderConsumables(
-      BuildContext context, int oldIndex, int newIndex) async {
+  Future<void> reorderConsumables(BuildContext context, int oldIndex,
+      int newIndex) async {
     if (oldIndex < newIndex) newIndex -= 1;
 
     final params =
-        ReorderConsumablesParams(oldIndex: oldIndex, newIndex: newIndex);
+    ReorderConsumablesParams(oldIndex: oldIndex, newIndex: newIndex);
     final result = await reorderConsumablesUseCase(params);
 
     result.fold(
-      (failure) => emit(AppError(failure.message)),
-      (_) {
+          (failure) => emit(AppError(failure.message)),
+          (_) {
         // Update local state
         final item = _consumables.removeAt(oldIndex);
         final lastChangedAt = int.parse(lastChangedAtControllers
@@ -416,11 +416,11 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     final result = await updateConsumableNameUseCase(params);
 
     return result.fold(
-      (failure) {
+          (failure) {
         emit(AppError(failure.message));
         return false;
       },
-      (success) {
+          (success) {
         if (success) {
           _consumables[index] = Consumable(
             id: _consumables[index].id,
@@ -444,7 +444,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
         lastChangedAtKmController.text.isNotEmpty &&
         changeIntervalController.text.isNotEmpty) {
       int changeKm = int.parse(
-              lastChangedAtKmController.text.removeThousandSeparator()) +
+          lastChangedAtKmController.text.removeThousandSeparator()) +
           int.parse(changeIntervalController.text.removeThousandSeparator());
       return int.parse(currentKmController.text.removeThousandSeparator()) -
           changeKm;
@@ -456,22 +456,22 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(AddingRemainingKm());
     remainingKmControllers[index].text = currentKmController.text.isNotEmpty
         ? _calculateRemainingKm(lastChangedAtControllers[index],
-                    changeIntervalControllers[index]) !=
-                0
-            ? _calculateRemainingKm(lastChangedAtControllers[index],
-                        changeIntervalControllers[index]) <
-                    0
-                ? (_calculateRemainingKm(lastChangedAtControllers[index],
-                            changeIntervalControllers[index]) *
-                        -1)
-                    .toThousands()
-                : _calculateRemainingKm(lastChangedAtControllers[index],
-                        changeIntervalControllers[index])
-                    .toThousands()
-            : lastChangedAtControllers[index].text.isNotEmpty &&
-                    changeIntervalControllers[index].text.isNotEmpty
-                ? '0'
-                : ''
+        changeIntervalControllers[index]) !=
+        0
+        ? _calculateRemainingKm(lastChangedAtControllers[index],
+        changeIntervalControllers[index]) <
+        0
+        ? (_calculateRemainingKm(lastChangedAtControllers[index],
+        changeIntervalControllers[index]) *
+        -1)
+        .toThousands()
+        : _calculateRemainingKm(lastChangedAtControllers[index],
+        changeIntervalControllers[index])
+        .toThousands()
+        : lastChangedAtControllers[index].text.isNotEmpty &&
+        changeIntervalControllers[index].text.isNotEmpty
+        ? '0'
+        : ''
         : '';
     emit(AddedRemainingKm());
   }
@@ -508,7 +508,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     if (lastChangedAtControllers[index].text.isNotEmpty &&
         currentKmController.text.isNotEmpty) {
       if (int.parse(
-              lastChangedAtControllers[index].text.removeThousandSeparator()) >
+          lastChangedAtControllers[index].text.removeThousandSeparator()) >
           int.parse(currentKmController.text.removeThousandSeparator())) {
         return AppStrings.invalidInput(context);
       }
@@ -544,7 +544,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
           int.parse(
               remainingKmControllers[index].text.removeThousandSeparator())) {
         return int.parse(
-                remainingKmControllers[index].text.removeThousandSeparator()) -
+            remainingKmControllers[index].text.removeThousandSeparator()) -
             int.parse(currentKmController.text.removeThousandSeparator());
       }
     }
@@ -555,7 +555,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(Calculating());
     return currentKmController.text.isNotEmpty &&
         _calculateRemainingKm(lastChangedAtControllers[index],
-                changeIntervalControllers[index]) <
+            changeIntervalControllers[index]) <
             -500;
   }
 
@@ -563,7 +563,7 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(Calculating());
     return currentKmController.text.isNotEmpty &&
         _calculateRemainingKm(lastChangedAtControllers[index],
-                changeIntervalControllers[index]) ==
+            changeIntervalControllers[index]) ==
             0 &&
         lastChangedAtControllers[index].text.isNotEmpty &&
         changeIntervalControllers[index].text.isNotEmpty;
@@ -573,17 +573,17 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(Calculating());
     return currentKmController.text.isNotEmpty &&
         _calculateRemainingKm(lastChangedAtControllers[index],
-                changeIntervalControllers[index]) >=
+            changeIntervalControllers[index]) >=
             -500 &&
         _calculateRemainingKm(lastChangedAtControllers[index],
-                changeIntervalControllers[index]) <
+            changeIntervalControllers[index]) <
             0;
   }
 
   bool isErrorText(int index) {
     emit(Calculating());
     return _calculateRemainingKm(
-            lastChangedAtControllers[index], changeIntervalControllers[index]) >
+        lastChangedAtControllers[index], changeIntervalControllers[index]) >
         0;
   }
 
@@ -591,7 +591,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(ValidatingItem());
     if (isNormalText(index) || isWarningText(index)) {
       emit(ValidatingComplete());
-      return '${AppStrings.normalAndWarningText(context)} ${_calculateChangeKmAndCurrentKmSum(index).toThousands()}';
+      return '${AppStrings.normalAndWarningText(
+          context)} ${_calculateChangeKmAndCurrentKmSum(index).toThousands()}';
     }
     if (isConsiderText(index)) {
       emit(ValidatingComplete());
@@ -599,7 +600,9 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     }
     if (isErrorText(index)) {
       emit(ValidatingComplete());
-      return '${AppStrings.errorText(context)} ${calculateRemainingKmAndCurrentKmDifference(index).toThousands()}';
+      return '${AppStrings.errorText(
+          context)} ${calculateRemainingKmAndCurrentKmDifference(index)
+          .toThousands()}';
     }
     emit(ValidatingComplete());
     return null;
@@ -621,7 +624,8 @@ class ConsumableCubit extends Cubit<ConsumableState> {
     emit(VisibilityChanged());
   }
 
-  Text getAddLastChangedKmValidatingText(BuildContext context) => Text(
+  Text getAddLastChangedKmValidatingText(BuildContext context) =>
+      Text(
         _validateAddLastChangedKilometer(context) ?? '',
         style: TextStyle(
           color: AppColors.getErrorColor(context),

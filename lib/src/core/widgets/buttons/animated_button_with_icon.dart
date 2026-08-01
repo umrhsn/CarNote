@@ -39,35 +39,35 @@ class _AnimatedButtonWithIconState extends State<AnimatedButtonWithIcon>
       child: ElevatedButton(
         onPressed: widget.btnEnabled
             ? () {
-                _animationController.forward();
-                Future.delayed(const Duration(milliseconds: 200),
-                    () => _animationController.reverse());
-                widget.onPressed!();
-              }
+          _animationController.forward();
+          Future.delayed(const Duration(milliseconds: 200),
+                  () => _animationController.reverse());
+          widget.onPressed!();
+        }
             : null,
         style: !widget.btnEnabled
             ? ButtonStyle(
-                padding: WidgetStateProperty.all(EdgeInsets.zero),
-                elevation: WidgetStateProperty.all(0),
-                foregroundColor: WidgetStateProperty.all(
-                    AppColors.getBtnDisabledForeground(context)),
-                backgroundColor: WidgetStateProperty.all(
-                    AppColors.getBtnDisabledBackground(context)),
-                fixedSize: WidgetStateProperty.all(const Size(60, 60)),
-              )
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
+          elevation: WidgetStateProperty.all(0),
+          foregroundColor: WidgetStateProperty.all(
+              AppColors.getBtnDisabledForeground(context)),
+          backgroundColor: WidgetStateProperty.all(
+              AppColors.getBtnDisabledBackground(context)),
+          fixedSize: WidgetStateProperty.all(const Size(60, 60)),
+        )
             : ButtonStyle(
-                padding: WidgetStateProperty.all(EdgeInsets.zero),
-                fixedSize: WidgetStateProperty.all(const Size(60, 60)),
-              ),
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
+          fixedSize: WidgetStateProperty.all(const Size(60, 60)),
+        ),
         child: widget.text != null
             ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(widget.text!),
-                  const SizedBox(width: AppDimens.sizedBox8),
-                  Icon(widget.icon),
-                ],
-              )
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(widget.text!),
+            const SizedBox(width: AppDimens.sizedBox8),
+            Icon(widget.icon),
+          ],
+        )
             : Icon(widget.icon),
       ),
     );

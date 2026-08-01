@@ -30,8 +30,9 @@ class LastChangedTextFormField extends StatelessWidget {
               cursorColor: AppColors.getTextFieldBorderAndLabelFocused(context),
               onChanged: (_) =>
                   cubit.getAddLastChangedKmValidatingText(context),
-              onEditingComplete: () => CustomTextFormField.requestFocus(
-                  context, cubit.changeIntervalFocus),
+              onEditingComplete: () =>
+                  CustomTextFormField.requestFocus(
+                      context, cubit.changeIntervalFocus),
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
@@ -44,10 +45,10 @@ class LastChangedTextFormField extends StatelessWidget {
                 ),
                 focusedBorder: AppInputBorders
                     .getLastChangedAndChangeIntervalFocusedBorder(context,
-                        cubit: cubit),
+                    cubit: cubit),
                 enabledBorder: AppInputBorders
                     .getLastChangedAndChangeIntervalEnabledBorder(context,
-                        cubit: cubit),
+                    cubit: cubit),
               ),
               inputFormatters: [
                 LengthLimitingTextInputFormatter(AppNums.lengthLimit9),

@@ -15,13 +15,13 @@ class AppLocalizations {
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
-      AppLocalizationsDelegate();
+  AppLocalizationsDelegate();
   late Map<String, String> _localizedStrings;
   late Map<String, List<String>> _localizedLists;
 
   Future<void> load() async {
     String jsonString =
-        await rootBundle.loadString('lang/${locale.languageCode}.json');
+    await rootBundle.loadString('lang/${locale.languageCode}.json');
     Map<String, dynamic> jsonMap = json.decode(jsonString);
     _localizedStrings = jsonMap
         .map<String, String>((key, value) => MapEntry(key, value.toString()));

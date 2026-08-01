@@ -27,47 +27,48 @@ class _ConsumablesListWidgetState extends State<ConsumablesListWidget> {
       child: consumables.isEmpty
           ? EmptyListWidget(list: consumables)
           : Scrollbar(
-              interactive: true,
-              thumbVisibility: false,
-              trackVisibility: false,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(
-                    start: AppDimens.padding10,
-                    bottom: AppDimens.padding15,
-                    end: AppDimens.padding10),
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.all(
-                      Radius.circular(AppDimens.borderRadius15)),
-                  child: ReorderableListView.builder(
-                      key: AppKeys.keyList,
-                      itemCount: consumables.length,
-                      itemBuilder: (context, index) {
-                        final item = consumables[index];
-                        return AnimationConfiguration.staggeredList(
-                          key: ValueKey(index),
-                          position: index,
-                          duration: const Duration(
-                              milliseconds: AppNums.durationCardAnimation),
-                          child: SlideAnimation(
-                            child: FadeInAnimation(
-                              child: ConsumableItemWidget(
-                                key: index == 0
-                                    ? AppKeys.keyCard
-                                    : ValueKey('consumable_$index'),
-                                index: index,
-                                name: item.name,
-                                consumableCubit: widget.consumableCubit,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                      onReorderItem: (oldIndex, newIndex) => setState(() =>
-                          widget.consumableCubit.reorderConsumables(
-                              context, oldIndex, newIndex))),
-                ),
-              ),
-            ),
+        interactive: true,
+        thumbVisibility: false,
+        trackVisibility: false,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(
+              start: AppDimens.padding10,
+              bottom: AppDimens.padding15,
+              end: AppDimens.padding10),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.all(
+                Radius.circular(AppDimens.borderRadius15)),
+            child: ReorderableListView.builder(
+                key: AppKeys.keyList,
+                itemCount: consumables.length,
+                itemBuilder: (context, index) {
+                  final item = consumables[index];
+                  return AnimationConfiguration.staggeredList(
+                    key: ValueKey(index),
+                    position: index,
+                    duration: const Duration(
+                        milliseconds: AppNums.durationCardAnimation),
+                    child: SlideAnimation(
+                      child: FadeInAnimation(
+                        child: ConsumableItemWidget(
+                          key: index == 0
+                              ? AppKeys.keyCard
+                              : ValueKey('consumable_$index'),
+                          index: index,
+                          name: item.name,
+                          consumableCubit: widget.consumableCubit,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+                onReorderItem: (oldIndex, newIndex) =>
+                    setState(() =>
+                        widget.consumableCubit.reorderConsumables(
+                            context, oldIndex, newIndex))),
+          ),
+        ),
+      ),
     );
   }
 }

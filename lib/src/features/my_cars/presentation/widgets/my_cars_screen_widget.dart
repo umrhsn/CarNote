@@ -25,9 +25,13 @@ class MyCarsScreenWidget extends StatelessWidget {
           Expanded(
             child: BlocBuilder<MyCarsCubit, MyCarsState>(
               builder: (context, state) {
-                final List<CarListItem> cars = MyCarsCubit.get(context).cars;
+                final List<CarListItem> cars = MyCarsCubit
+                    .get(context)
+                    .cars;
                 final CarListItem? activeCar =
-                    MyCarsCubit.get(context).activeCar;
+                    MyCarsCubit
+                        .get(context)
+                        .activeCar;
 
                 if (state is MyCarsLoading && cars.isEmpty) {
                   return const Center(child: CustomProgressIndicator());
@@ -41,10 +45,14 @@ class MyCarsScreenWidget extends StatelessWidget {
                       child: Text(
                         state.message,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: AppColors.getErrorColor(context),
-                              height: 1.5,
-                            ),
+                        style: Theme
+                            .of(context)
+                            .textTheme
+                            .bodyLarge
+                            ?.copyWith(
+                          color: AppColors.getErrorColor(context),
+                          height: 1.5,
+                        ),
                       ),
                     ),
                   );
@@ -66,13 +74,14 @@ class MyCarsScreenWidget extends StatelessWidget {
                             child: Text(
                               AppStrings.btnAddCar(context),
                               textAlign: TextAlign.center,
-                              style: Theme.of(context)
+                              style: Theme
+                                  .of(context)
                                   .textTheme
                                   .bodyLarge
                                   ?.copyWith(
-                                    color: AppColors.getHintColor(context),
-                                    height: 1.5,
-                                  ),
+                                color: AppColors.getHintColor(context),
+                                height: 1.5,
+                              ),
                             ),
                           ),
                         ),

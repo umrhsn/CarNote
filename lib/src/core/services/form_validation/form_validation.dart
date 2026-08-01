@@ -3,7 +3,9 @@ import 'package:car_note/src/core/utils/app_strings.dart';
 import 'package:flutter/material.dart';
 
 class FormValidation with ChangeNotifier {
-  int currentYear = DateTime.now().year;
+  int currentYear = DateTime
+      .now()
+      .year;
 
   ValidationItem _carType = ValidationItem(null, null);
   ValidationItem _modelYear = ValidationItem(null, null);

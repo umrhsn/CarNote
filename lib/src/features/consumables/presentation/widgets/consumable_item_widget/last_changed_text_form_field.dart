@@ -40,19 +40,19 @@ class LastChangedTextFormField extends StatelessWidget {
                 floatingLabelStyle: TextStyle(
                   color: AppColors
                       .getLastChangedAndChangeIntervalLabelColorIndexed(context,
-                          cubit: cubit, index: index),
+                      cubit: cubit, index: index),
                   fontWeight: FontWeight.bold,
                 ),
                 focusedBorder: AppInputBorders
                     .getLastChangedAndChangeIntervalFocusedBorderIndexed(
-                        context,
-                        cubit: cubit,
-                        index: index),
+                    context,
+                    cubit: cubit,
+                    index: index),
                 enabledBorder: AppInputBorders
                     .getLastChangedAndChangeIntervalEnabledBorderIndexed(
-                        context,
-                        cubit: cubit,
-                        index: index),
+                    context,
+                    cubit: cubit,
+                    index: index),
               ),
               inputFormatters: [
                 LengthLimitingTextInputFormatter(AppNums.lengthLimit9),

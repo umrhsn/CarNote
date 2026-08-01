@@ -6,6 +6,7 @@ import 'package:car_note/src/core/services/file/file_service.dart';
 import 'package:car_note/src/core/services/file/file_service_impl.dart';
 import 'package:car_note/src/core/services/notification/notification_service.dart';
 import 'package:car_note/src/core/services/notification/notification_service_impl.dart';
+
 // Car Info Feature
 import 'package:car_note/src/features/car_info/data/data_sources/car_local_data_source.dart';
 import 'package:car_note/src/features/car_info/data/repositories/car_repository_impl.dart';
@@ -13,6 +14,7 @@ import 'package:car_note/src/features/car_info/domain/repositories/car_repositor
 import 'package:car_note/src/features/car_info/domain/use_cases/get_car_use_case.dart';
 import 'package:car_note/src/features/car_info/domain/use_cases/save_car_use_case.dart';
 import 'package:car_note/src/features/car_info/presentation/cubit/car_cubit.dart';
+
 // Consumables Feature
 import 'package:car_note/src/features/consumables/data/data_sources/consumable_local_data_source.dart';
 import 'package:car_note/src/features/consumables/data/repositories/consumable_repository_impl.dart';
@@ -27,6 +29,7 @@ import 'package:car_note/src/features/consumables/domain/use_cases/reset_consuma
 import 'package:car_note/src/features/consumables/domain/use_cases/save_consumables_use_case.dart';
 import 'package:car_note/src/features/consumables/domain/use_cases/update_consumable_name_use_case.dart';
 import 'package:car_note/src/features/consumables/presentation/cubit/consumable_cubit.dart';
+
 // Info Feature
 import 'package:car_note/src/features/info/data/data_sources/info_local_data_source.dart';
 import 'package:car_note/src/features/info/domain/entities/dashboard_item.dart';
@@ -34,6 +37,7 @@ import 'package:car_note/src/features/info/domain/repositories/info_repository.d
 import 'package:car_note/src/features/info/domain/use_cases/get_dashboard_items_use_case.dart';
 import 'package:car_note/src/features/info/domain/use_cases/search_dashboard_items_use_case.dart';
 import 'package:car_note/src/features/info/presentation/cubit/info_cubit.dart';
+
 // Intro Feature (Language)
 import 'package:car_note/src/features/intro/data/data_sources/lang_local_data_source.dart';
 import 'package:car_note/src/features/intro/data/repositories/lang_repository_impl.dart';
@@ -41,6 +45,7 @@ import 'package:car_note/src/features/intro/domain/repositories/lang_repository.
 import 'package:car_note/src/features/intro/domain/use_cases/change_lang_use_case.dart';
 import 'package:car_note/src/features/intro/domain/use_cases/get_saved_lang_use_case.dart';
 import 'package:car_note/src/features/intro/presentation/cubit/locale_cubit.dart';
+
 // MyCars Feature
 import 'package:car_note/src/features/my_cars/data/data_sources/my_cars_local_data_source.dart';
 import 'package:car_note/src/features/my_cars/data/repositories/my_cars_repository_impl.dart';
@@ -51,6 +56,7 @@ import 'package:car_note/src/features/my_cars/domain/use_cases/get_active_car_us
 import 'package:car_note/src/features/my_cars/domain/use_cases/get_all_cars_use_case.dart';
 import 'package:car_note/src/features/my_cars/presentation/cubit/my_cars_cubit.dart';
 import 'package:dartz/dartz.dart';
+
 // External Dependencies
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter/material.dart';
@@ -89,29 +95,30 @@ Future<void> init() async {
 Future<void> _initCarInfoFeature() async {
   // Cubits
   sl.registerFactory<CarCubit>(
-    () => CarCubit(
-      saveCarUseCase: sl(),
-      getCarUseCase: sl(),
-    ),
+        () =>
+        CarCubit(
+          saveCarUseCase: sl(),
+          getCarUseCase: sl(),
+        ),
   );
 
   // Use Cases
   sl.registerLazySingleton<SaveCarUseCase>(
-    () => SaveCarUseCase(repository: sl()),
+        () => SaveCarUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<GetCarUseCase>(
-    () => GetCarUseCase(repository: sl()),
+        () => GetCarUseCase(repository: sl()),
   );
 
   // Repositories
   sl.registerLazySingleton<CarRepository>(
-    () => CarRepositoryImpl(localDataSource: sl()),
+        () => CarRepositoryImpl(localDataSource: sl()),
   );
 
   // Data Sources
   sl.registerLazySingleton<CarLocalDataSource>(
-    () => CarLocalDataSourceImpl(databaseService: sl()),
+        () => CarLocalDataSourceImpl(databaseService: sl()),
   );
 }
 
@@ -121,66 +128,67 @@ Future<void> _initCarInfoFeature() async {
 Future<void> _initConsumablesFeature() async {
   // Cubits
   sl.registerFactory<ConsumableCubit>(
-    () => ConsumableCubit(
-      getConsumablesUseCase: sl(),
-      saveConsumablesUseCase: sl(),
-      addConsumableUseCase: sl(),
-      removeConsumableUseCase: sl(),
-      resetConsumableUseCase: sl(),
-      resetAllConsumablesUseCase: sl(),
-      removeAllConsumablesUseCase: sl(),
-      reorderConsumablesUseCase: sl(),
-      updateConsumableNameUseCase: sl(),
-      getCarUseCase: sl(),
-      saveCarUseCase: sl(),
-    ),
+        () =>
+        ConsumableCubit(
+          getConsumablesUseCase: sl(),
+          saveConsumablesUseCase: sl(),
+          addConsumableUseCase: sl(),
+          removeConsumableUseCase: sl(),
+          resetConsumableUseCase: sl(),
+          resetAllConsumablesUseCase: sl(),
+          removeAllConsumablesUseCase: sl(),
+          reorderConsumablesUseCase: sl(),
+          updateConsumableNameUseCase: sl(),
+          getCarUseCase: sl(),
+          saveCarUseCase: sl(),
+        ),
   );
 
   // Use Cases
   sl.registerLazySingleton<GetConsumablesUseCase>(
-    () => GetConsumablesUseCase(repository: sl()),
+        () => GetConsumablesUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<SaveConsumablesUseCase>(
-    () => SaveConsumablesUseCase(repository: sl()),
+        () => SaveConsumablesUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<AddConsumableUseCase>(
-    () => AddConsumableUseCase(repository: sl()),
+        () => AddConsumableUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<RemoveConsumableUseCase>(
-    () => RemoveConsumableUseCase(repository: sl()),
+        () => RemoveConsumableUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<ResetConsumableUseCase>(
-    () => ResetConsumableUseCase(repository: sl()),
+        () => ResetConsumableUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<ResetAllConsumablesUseCase>(
-    () => ResetAllConsumablesUseCase(repository: sl()),
+        () => ResetAllConsumablesUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<RemoveAllConsumablesUseCase>(
-    () => RemoveAllConsumablesUseCase(repository: sl()),
+        () => RemoveAllConsumablesUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<ReorderConsumablesUseCase>(
-    () => ReorderConsumablesUseCase(repository: sl()),
+        () => ReorderConsumablesUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<UpdateConsumableNameUseCase>(
-    () => UpdateConsumableNameUseCase(repository: sl()),
+        () => UpdateConsumableNameUseCase(repository: sl()),
   );
 
   // Repositories
   sl.registerLazySingleton<ConsumableRepository>(
-    () => ConsumableRepositoryImpl(localDataSource: sl()),
+        () => ConsumableRepositoryImpl(localDataSource: sl()),
   );
 
   // Data Sources
   sl.registerLazySingleton<ConsumableLocalDataSource>(
-    () => ConsumableLocalDataSourceImpl(databaseService: sl()),
+        () => ConsumableLocalDataSourceImpl(databaseService: sl()),
   );
 }
 
@@ -190,31 +198,33 @@ Future<void> _initConsumablesFeature() async {
 Future<void> _initInfoFeature() async {
   // Cubits
   sl.registerFactory<InfoCubit>(
-    () => InfoCubit(
-      getDashboardItemsUseCase: sl(),
-      searchDashboardItemsUseCase: sl(),
-    ),
+        () =>
+        InfoCubit(
+          getDashboardItemsUseCase: sl(),
+          searchDashboardItemsUseCase: sl(),
+        ),
   );
 
   // Use Cases
   sl.registerLazySingleton<GetDashboardItemsUseCase>(
-    () => GetDashboardItemsUseCase(repository: sl()),
+        () => GetDashboardItemsUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<SearchDashboardItemsUseCase>(
-    () => SearchDashboardItemsUseCase(repository: sl()),
+        () => SearchDashboardItemsUseCase(repository: sl()),
   );
 
   // Repositories - Register the wrapper that handles context
   sl.registerLazySingleton<InfoRepository>(
-    () => InfoRepositoryContextWrapper(
-      localDataSource: sl(),
-    ),
+        () =>
+        InfoRepositoryContextWrapper(
+          localDataSource: sl(),
+        ),
   );
 
   // Data Sources
   sl.registerLazySingleton<InfoLocalDataSource>(
-    () => InfoLocalDataSourceImpl(),
+        () => InfoLocalDataSourceImpl(),
   );
 }
 
@@ -224,39 +234,40 @@ Future<void> _initInfoFeature() async {
 Future<void> _initMyCarsFeature() async {
   // Cubits
   sl.registerFactory<MyCarsCubit>(
-    () => MyCarsCubit(
-      getAllCarsUseCase: sl(),
-      getActiveCarUseCase: sl(),
-      addCarUseCase: sl(),
-      deleteCarUseCase: sl(),
-    ),
+        () =>
+        MyCarsCubit(
+          getAllCarsUseCase: sl(),
+          getActiveCarUseCase: sl(),
+          addCarUseCase: sl(),
+          deleteCarUseCase: sl(),
+        ),
   );
 
   // Use Cases
   sl.registerLazySingleton<GetAllCarsUseCase>(
-    () => GetAllCarsUseCase(repository: sl()),
+        () => GetAllCarsUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<GetActiveCarUseCase>(
-    () => GetActiveCarUseCase(repository: sl()),
+        () => GetActiveCarUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<AddCarUseCase>(
-    () => AddCarUseCase(repository: sl()),
+        () => AddCarUseCase(repository: sl()),
   );
 
   sl.registerLazySingleton<DeleteCarUseCase>(
-    () => DeleteCarUseCase(repository: sl()),
+        () => DeleteCarUseCase(repository: sl()),
   );
 
   // Repositories
   sl.registerLazySingleton<MyCarsRepository>(
-    () => MyCarsRepositoryImpl(localDataSource: sl()),
+        () => MyCarsRepositoryImpl(localDataSource: sl()),
   );
 
   // Data Sources
   sl.registerLazySingleton<MyCarsLocalDataSource>(
-    () => MyCarsLocalDataSourceImpl(databaseService: sl()),
+        () => MyCarsLocalDataSourceImpl(databaseService: sl()),
   );
 }
 
@@ -266,29 +277,30 @@ Future<void> _initMyCarsFeature() async {
 Future<void> _initIntroFeature() async {
   // Cubits
   sl.registerFactory<LocaleCubit>(
-    () => LocaleCubit(
-      getSavedLangUseCase: sl(),
-      changeLangUseCase: sl(),
-    ),
+        () =>
+        LocaleCubit(
+          getSavedLangUseCase: sl(),
+          changeLangUseCase: sl(),
+        ),
   );
 
   // Use Cases
   sl.registerLazySingleton<GetSavedLangUseCase>(
-    () => GetSavedLangUseCase(langRepository: sl()),
+        () => GetSavedLangUseCase(langRepository: sl()),
   );
 
   sl.registerLazySingleton<ChangeLangUseCase>(
-    () => ChangeLangUseCase(langRepository: sl()),
+        () => ChangeLangUseCase(langRepository: sl()),
   );
 
   // Repositories
   sl.registerLazySingleton<LangRepository>(
-    () => LangRepositoryImpl(langLocalDataSource: sl()),
+        () => LangRepositoryImpl(langLocalDataSource: sl()),
   );
 
   // Data Sources
   sl.registerLazySingleton<LangLocalDataSource>(
-    () => LangLocalDataSourceImpl(sharedPreferences: sl()),
+        () => LangLocalDataSourceImpl(sharedPreferences: sl()),
   );
 }
 
@@ -298,17 +310,17 @@ Future<void> _initIntroFeature() async {
 Future<void> _initCoreServices() async {
   // Database Service
   sl.registerLazySingleton<DatabaseService>(
-    () => HiveDatabaseService(sharedPreferences: sl()),
+        () => HiveDatabaseService(sharedPreferences: sl()),
   );
 
   // File Service
   sl.registerLazySingleton<FileService>(
-    () => FileServiceImpl(fileSaver: FileSaver.instance),
+        () => FileServiceImpl(fileSaver: FileSaver.instance),
   );
 
   // Notification Service
   sl.registerLazySingleton<NotificationService>(
-    () => NotificationServiceImpl(),
+        () => NotificationServiceImpl(),
   );
 }
 
@@ -378,7 +390,7 @@ class InfoRepositoryContextWrapper implements InfoRepository {
       BuildContext context, int category) {
     try {
       final dashboardItems =
-          localDataSource.getDashboardItemsByCategory(context, category);
+      localDataSource.getDashboardItemsByCategory(context, category);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to get dashboard items by category'));
@@ -389,7 +401,7 @@ class InfoRepositoryContextWrapper implements InfoRepository {
       BuildContext context, String query) {
     try {
       final dashboardItems =
-          localDataSource.searchDashboardItems(context, query);
+      localDataSource.searchDashboardItems(context, query);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to search dashboard items'));
@@ -485,7 +497,8 @@ void validateDependencies() {
 
   if (missingTypes.isNotEmpty) {
     throw Exception(
-        'Missing dependency registrations: ${missingTypes.map((t) => t.toString()).join(', ')}');
+        'Missing dependency registrations: ${missingTypes.map((t) =>
+            t.toString()).join(', ')}');
   }
 }
 

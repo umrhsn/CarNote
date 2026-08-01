@@ -49,22 +49,22 @@ class _AnimatedIconButtonState extends State<AnimatedIconButton>
       child: IconButton(
         onPressed: widget.btnEnabled
             ? () {
-                _animationController.forward();
-                Future.delayed(
-                    const Duration(
-                        milliseconds: AppNums.durationReverseButtonAnimation),
-                    () => _animationController.reverse());
-                widget.onPressed!();
-              }
+          _animationController.forward();
+          Future.delayed(
+              const Duration(
+                  milliseconds: AppNums.durationReverseButtonAnimation),
+                  () => _animationController.reverse());
+          widget.onPressed!();
+        }
             : null,
         style: !widget.btnEnabled
             ? ButtonStyle(
-                foregroundColor: WidgetStateProperty.all(
-                    AppColors.getBtnDisabledBackground(context)))
+            foregroundColor: WidgetStateProperty.all(
+                AppColors.getBtnDisabledBackground(context)))
             : ButtonStyle(
-                foregroundColor: WidgetStateProperty.all(context.isLight
-                    ? AppColors.iconButtonLight
-                    : AppColors.iconButtonDark)),
+            foregroundColor: WidgetStateProperty.all(context.isLight
+                ? AppColors.iconButtonLight
+                : AppColors.iconButtonDark)),
         icon: Icon(widget.icon),
         tooltip: widget.tooltip,
       ),

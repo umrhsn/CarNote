@@ -54,7 +54,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             AnimatedIconButton(
               key: AppKeys.keySwitchLangDashboardScreen,
               icon: MdiIcons.translateVariant,
-              onPressed: () => AppLocalizations.of(context)!.isEnLocale
+              onPressed: () =>
+              AppLocalizations.of(context)!.isEnLocale
                   ? localeCubit.toArabic(context, showToast: true)
                   : localeCubit.toEnglish(context, showToast: true),
               tooltip: AppStrings.switchLangTooltip(context),
@@ -99,44 +100,46 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
     }
 
-    IntrinsicHeight buildAppBarWidgets() => IntrinsicHeight(
+    IntrinsicHeight buildAppBarWidgets() =>
+        IntrinsicHeight(
           child: Padding(
             padding:
-                const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
+            const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
             child: Column(
               children: [
                 buildAppBarIcons(),
                 _selectedIndex == null
                     ? const SizedBox()
                     : Padding(
-                        padding: EdgeInsets.only(bottom: AppDimens.padding10.w),
-                        child: DashboardSymbolsCard(
-                          detailed: true,
-                          onTap: () => setState(() => _selectedIndex = null),
-                          reverseDirection: false,
-                          image:
-                              AppLists.dashboardItems(context)[_selectedIndex!]
-                                  .image,
-                          title:
-                              AppLists.dashboardItems(context)[_selectedIndex!]
-                                  .title,
-                          description:
-                              AppLists.dashboardItems(context)[_selectedIndex!]
-                                  .description,
-                          advice:
-                              AppLists.dashboardItems(context)[_selectedIndex!]
-                                  .advice,
-                          severity:
-                              AppLists.dashboardItems(context)[_selectedIndex!]
-                                  .severity,
-                        ),
-                      ),
+                  padding: EdgeInsets.only(bottom: AppDimens.padding10.w),
+                  child: DashboardSymbolsCard(
+                    detailed: true,
+                    onTap: () => setState(() => _selectedIndex = null),
+                    reverseDirection: false,
+                    image:
+                    AppLists.dashboardItems(context)[_selectedIndex!]
+                        .image,
+                    title:
+                    AppLists.dashboardItems(context)[_selectedIndex!]
+                        .title,
+                    description:
+                    AppLists.dashboardItems(context)[_selectedIndex!]
+                        .description,
+                    advice:
+                    AppLists.dashboardItems(context)[_selectedIndex!]
+                        .advice,
+                    severity:
+                    AppLists.dashboardItems(context)[_selectedIndex!]
+                        .severity,
+                  ),
+                ),
               ],
             ),
           ),
         );
 
-    ClipRRect buildGrid() => ClipRRect(
+    ClipRRect buildGrid() =>
+        ClipRRect(
           borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(AppDimens.borderRadius30),
               topRight: Radius.circular(AppDimens.borderRadius30)),
@@ -145,36 +148,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 start: AppDimens.padding10.w,
                 end: AppDimens.padding10.w,
                 bottom: AppDimens.padding10.h),
-            itemCount: AppLists.dashboardItems(context).length,
+            itemCount: AppLists
+                .dashboardItems(context)
+                .length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: _gridColumnsCount),
             itemBuilder: (context, index) =>
                 AnimationConfiguration.staggeredGrid(
-              position: index,
-              duration:
+                  position: index,
+                  duration:
                   const Duration(milliseconds: AppNums.durationCardAnimation),
-              columnCount: _gridColumnsCount,
-              child: ScaleAnimation(
-                child: FadeInAnimation(
-                  child: DashboardSymbolsCard(
-                    key: index == 0 ? AppKeys.keyGridItem : null,
-                    onTap: () => setState(() => _selectedIndex = index),
-                    detailed: _switchToListView,
-                    reverseDirection: index % 2 == 0 ? false : true,
-                    image: AppLists.dashboardItems(context)[index].image,
-                    title: AppLists.dashboardItems(context)[index].title,
-                    description:
+                  columnCount: _gridColumnsCount,
+                  child: ScaleAnimation(
+                    child: FadeInAnimation(
+                      child: DashboardSymbolsCard(
+                        key: index == 0 ? AppKeys.keyGridItem : null,
+                        onTap: () => setState(() => _selectedIndex = index),
+                        detailed: _switchToListView,
+                        reverseDirection: index % 2 == 0 ? false : true,
+                        image: AppLists.dashboardItems(context)[index].image,
+                        title: AppLists.dashboardItems(context)[index].title,
+                        description:
                         AppLists.dashboardItems(context)[index].description,
-                    advice: AppLists.dashboardItems(context)[index].advice,
-                    severity: AppLists.dashboardItems(context)[index].severity,
+                        advice: AppLists.dashboardItems(context)[index].advice,
+                        severity: AppLists.dashboardItems(context)[index]
+                            .severity,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
           ),
         );
 
-    ClipRRect buildList() => ClipRRect(
+    ClipRRect buildList() =>
+        ClipRRect(
           borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(AppDimens.borderRadius30),
               topRight: Radius.circular(AppDimens.borderRadius30)),
@@ -183,27 +190,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 start: AppDimens.padding10,
                 end: AppDimens.padding10,
                 bottom: AppDimens.padding10),
-            itemCount: AppLists.dashboardItems(context).length,
+            itemCount: AppLists
+                .dashboardItems(context)
+                .length,
             itemBuilder: (context, index) =>
                 AnimationConfiguration.staggeredList(
-              position: index,
-              duration:
+                  position: index,
+                  duration:
                   const Duration(milliseconds: AppNums.durationCardAnimation),
-              child: SlideAnimation(
-                child: FadeInAnimation(
-                  child: DashboardSymbolsCard(
-                    detailed: _switchToListView,
-                    reverseDirection: index % 2 == 0 ? false : true,
-                    image: AppLists.dashboardItems(context)[index].image,
-                    title: AppLists.dashboardItems(context)[index].title,
-                    description:
+                  child: SlideAnimation(
+                    child: FadeInAnimation(
+                      child: DashboardSymbolsCard(
+                        detailed: _switchToListView,
+                        reverseDirection: index % 2 == 0 ? false : true,
+                        image: AppLists.dashboardItems(context)[index].image,
+                        title: AppLists.dashboardItems(context)[index].title,
+                        description:
                         AppLists.dashboardItems(context)[index].description,
-                    advice: AppLists.dashboardItems(context)[index].advice,
-                    severity: AppLists.dashboardItems(context)[index].severity,
+                        advice: AppLists.dashboardItems(context)[index].advice,
+                        severity: AppLists.dashboardItems(context)[index]
+                            .severity,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
           ),
         );
 

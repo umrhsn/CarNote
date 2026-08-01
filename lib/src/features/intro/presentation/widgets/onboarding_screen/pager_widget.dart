@@ -27,10 +27,14 @@ class PagerWidget extends StatelessWidget {
             child: Text(
               data.subtitle,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.getHintColor(context),
-                    height: 1.6,
-                  ),
+              style: Theme
+                  .of(context)
+                  .textTheme
+                  .bodyLarge
+                  ?.copyWith(
+                color: AppColors.getHintColor(context),
+                height: 1.6,
+              ),
             ),
           ),
         ],

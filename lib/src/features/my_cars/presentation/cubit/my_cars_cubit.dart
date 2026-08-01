@@ -38,8 +38,8 @@ class MyCarsCubit extends Cubit<MyCarsState> {
 
     final result = await getAllCarsUseCase(NoParams());
     result.fold(
-      (failure) => emit(MyCarsError(failure.message)),
-      (cars) {
+          (failure) => emit(MyCarsError(failure.message)),
+          (cars) {
         _cars = cars;
         emit(MyCarsLoaded(cars));
         _loadActiveCar();
@@ -50,8 +50,8 @@ class MyCarsCubit extends Cubit<MyCarsState> {
   Future<void> _loadActiveCar() async {
     final result = await getActiveCarUseCase(NoParams());
     result.fold(
-      (failure) => {}, // Don't emit error for active car, just continue
-      (activeCar) {
+          (failure) => {}, // Don't emit error for active car, just continue
+          (activeCar) {
         _activeCar = activeCar;
         emit(MyCarsActiveCarLoaded(activeCar));
       },
@@ -63,8 +63,8 @@ class MyCarsCubit extends Cubit<MyCarsState> {
 
     final result = await addCarUseCase(car);
     result.fold(
-      (failure) => emit(MyCarsError(failure.message)),
-      (success) {
+          (failure) => emit(MyCarsError(failure.message)),
+          (success) {
         if (success) {
           _cars.add(car);
           emit(MyCarsCarAdded(car));
@@ -81,8 +81,8 @@ class MyCarsCubit extends Cubit<MyCarsState> {
 
     final result = await deleteCarUseCase(carId);
     result.fold(
-      (failure) => emit(MyCarsError(failure.message)),
-      (success) {
+          (failure) => emit(MyCarsError(failure.message)),
+          (success) {
         if (success) {
           _cars.removeWhere((car) => car.id == carId);
           if (_activeCar?.id == carId) {

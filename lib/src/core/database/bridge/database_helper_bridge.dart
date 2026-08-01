@@ -30,7 +30,7 @@ class DatabaseHelperBridge {
 
   static Future<void> saveConsumables(List<Consumable> consumables) async {
     final models =
-        consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
+    consumables.map((e) => ConsumableModel.fromEntity(e)).toList();
     await _databaseService.saveConsumableModels(models);
   }
 

@@ -27,10 +27,10 @@ class AppTourService {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createCarInfoScreenTour(context);
       Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
-          () {
-        if (!context.mounted) return;
-        AppTourService.showTutorial(context);
-      });
+              () {
+            if (!context.mounted) return;
+            AppTourService.showTutorial(context);
+          });
     });
   }
 
@@ -38,10 +38,10 @@ class AppTourService {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createConsumablesScreenTour(context);
       Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
-          () {
-        if (!context.mounted) return;
-        AppTourService.showTutorial(context);
-      });
+              () {
+            if (!context.mounted) return;
+            AppTourService.showTutorial(context);
+          });
     });
   }
 
@@ -49,10 +49,10 @@ class AppTourService {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       AppTourService._createDashboardScreenTour(context);
       Future.delayed(const Duration(seconds: AppNums.durationTutorialDelay),
-          () {
-        if (!context.mounted) return;
-        AppTourService.showTutorial(context);
-      });
+              () {
+            if (!context.mounted) return;
+            AppTourService.showTutorial(context);
+          });
     });
   }
 
@@ -62,7 +62,7 @@ class AppTourService {
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
       textStyleSkip:
-          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
       imageFilter: ImageFilter.blur(
@@ -80,7 +80,7 @@ class AppTourService {
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
       textStyleSkip:
-          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
       imageFilter: ImageFilter.blur(
@@ -98,7 +98,7 @@ class AppTourService {
       colorShadow: AppColors.getPrimaryColor(context),
       textSkip: AppStrings.skip(context).toUpperCase(),
       textStyleSkip:
-          const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+      const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
       paddingFocus: AppDimens.padding10,
       opacityShadow: AppNums.tutorialOpacityShadow,
       imageFilter: ImageFilter.blur(
@@ -122,9 +122,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetSwitchLang(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetSwitchLang(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -146,10 +147,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetAppBarTextField(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetAppBarTextField(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -166,10 +168,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.top,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetList(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetList(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -186,10 +189,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetCard(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetCard(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -206,10 +210,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetTextFieldLastChanged(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetTextFieldLastChanged(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -226,10 +231,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetTextFieldChangeInterval(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetTextFieldChangeInterval(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -246,10 +252,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetTextFieldRemaining(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetTextFieldRemaining(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -322,10 +329,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetCardReorder(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetCardReorder(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -342,10 +350,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.top,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetSaveData(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetSaveData(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -362,10 +371,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.top,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetAddItem(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetAddItem(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -382,9 +392,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetMyCars(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetMyCars(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -399,9 +410,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetToggleDetailedMode(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetToggleDetailedMode(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -416,9 +428,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetSaveToFile(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetSaveToFile(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -433,9 +446,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetResetAllCards(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetResetAllCards(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -450,9 +464,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetRemoveAllCards(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetRemoveAllCards(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -467,9 +482,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetInfo(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetInfo(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -484,9 +500,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetSwitchLang(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetSwitchLang(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -507,10 +524,11 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-              AppStrings.tourTargetGridItem(context),
-              style: const TextStyle(color: Colors.white),
-            ),
+            builder: (context, controller) =>
+                Text(
+                  AppStrings.tourTargetGridItem(context),
+                  style: const TextStyle(color: Colors.white),
+                ),
           ),
         ],
         shape: ShapeLightFocus.RRect,
@@ -527,9 +545,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetSwitchListGrid(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetSwitchListGrid(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -544,9 +563,10 @@ class AppTourService {
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
-            builder: (context, controller) => Text(
-                AppStrings.tourTargetSwitchLang(context),
-                style: const TextStyle(color: Colors.white)),
+            builder: (context, controller) =>
+                Text(
+                    AppStrings.tourTargetSwitchLang(context),
+                    style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

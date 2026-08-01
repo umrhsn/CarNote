@@ -22,9 +22,9 @@ class AppThemes {
       brightness: isLight ? Brightness.light : Brightness.dark,
       appBarTheme: AppBarThemes.appBarTheme(isLight: isLight),
       elevatedButtonTheme:
-          AppButtonThemes.elevatedButtonTheme(isLight: isLight),
+      AppButtonThemes.elevatedButtonTheme(isLight: isLight),
       inputDecorationTheme:
-          AppTextFieldThemes.inputDecorationTheme(isLight: isLight),
+      AppTextFieldThemes.inputDecorationTheme(isLight: isLight),
       scrollbarTheme: AppScrollbarThemes.scrollbarTheme(isLight: isLight),
       cardTheme: AppCardThemes.cardTheme(isLight: isLight),
       dialogTheme: AppDialogThemes.dialogTheme(isLight: isLight),

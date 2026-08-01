@@ -24,7 +24,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   void _loadAd(BuildContext context) {
     _bannerAd = BannerAd(
       adUnitId:
-          Platform.isAndroid ? widget.androidAdUnitId : widget.iOSAdUnitId!,
+      Platform.isAndroid ? widget.androidAdUnitId : widget.iOSAdUnitId!,
       request: const AdRequest(),
       size: AdSize.fullBanner,
       listener: BannerAdListener(
@@ -41,7 +41,8 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
           ad.dispose();
         },
       ),
-    )..load();
+    )
+      ..load();
   }
 
   @override
@@ -62,14 +63,14 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     return _bannerAd == null || _isLoaded == false
         ? const SizedBox()
         : Align(
-            alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: SizedBox(
-                width: _bannerAd!.size.width.toDouble(),
-                height: _bannerAd!.size.height.toDouble(),
-                child: AdWidget(ad: _bannerAd!),
-              ),
-            ),
-          );
+      alignment: Alignment.bottomCenter,
+      child: SafeArea(
+        child: SizedBox(
+          width: _bannerAd!.size.width.toDouble(),
+          height: _bannerAd!.size.height.toDouble(),
+          child: AdWidget(ad: _bannerAd!),
+        ),
+      ),
+    );
   }
 }

@@ -65,10 +65,10 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen>
                   return SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     padding:
-                        EdgeInsets.symmetric(horizontal: AppDimens.padding20.r),
+                    EdgeInsets.symmetric(horizontal: AppDimens.padding20.r),
                     child: ConstrainedBox(
                       constraints:
-                          BoxConstraints(minHeight: constraints.maxHeight),
+                      BoxConstraints(minHeight: constraints.maxHeight),
                       child: IntrinsicHeight(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -148,7 +148,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen>
     );
   }
 
-  Widget _buildArLangWidget(BuildContext context) => InkWell(
+  Widget _buildArLangWidget(BuildContext context) =>
+      InkWell(
         highlightColor: Colors.transparent,
         splashFactory: NoSplash.splashFactory,
         borderRadius: BorderRadius.circular(AppDimens.borderRadius30.r),
@@ -169,7 +170,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen>
         ),
       );
 
-  Widget _buildEnLangWidget(BuildContext context) => InkWell(
+  Widget _buildEnLangWidget(BuildContext context) =>
+      InkWell(
         highlightColor: Colors.transparent,
         splashFactory: NoSplash.splashFactory,
         borderRadius: BorderRadius.circular(AppDimens.borderRadius30.r),
@@ -194,6 +196,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen>
     controller.forward();
     Future.delayed(
         const Duration(milliseconds: AppNums.durationReverseButtonAnimation),
-        () => controller.reverse());
+            () => controller.reverse());
   }
 }

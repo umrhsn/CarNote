@@ -104,9 +104,9 @@ class MyCarsLocalDataSourceImpl implements MyCarsLocalDataSource {
     final lowerQuery = query.toLowerCase();
     return allCars
         .where((car) =>
-            car.name.toLowerCase().contains(lowerQuery) ||
-            car.type.toLowerCase().contains(lowerQuery) ||
-            car.modelYear.toString().contains(query))
+    car.name.toLowerCase().contains(lowerQuery) ||
+        car.type.toLowerCase().contains(lowerQuery) ||
+        car.modelYear.toString().contains(query))
         .toList();
   }
 }

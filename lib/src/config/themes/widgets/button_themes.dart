@@ -81,14 +81,14 @@ class AppButtonThemes {
           overlayColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.pressed)) {
               return (isLight
-                      ? AppColors.iconButtonLight
-                      : AppColors.iconButtonDark)
+                  ? AppColors.iconButtonLight
+                  : AppColors.iconButtonDark)
                   .withValues(alpha: 0.1);
             }
             if (states.contains(WidgetState.hovered)) {
               return (isLight
-                      ? AppColors.iconButtonLight
-                      : AppColors.iconButtonDark)
+                  ? AppColors.iconButtonLight
+                  : AppColors.iconButtonDark)
                   .withValues(alpha: 0.05);
             }
             return null;

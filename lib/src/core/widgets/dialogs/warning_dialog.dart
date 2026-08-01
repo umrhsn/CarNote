@@ -45,8 +45,8 @@ class WarningDialog extends StatelessWidget {
               ),
               neutralText != null && neutralAction != null
                   ? TextButton(
-                      onPressed: neutralAction,
-                      child: Text(neutralText!.toUpperCase()))
+                  onPressed: neutralAction,
+                  child: Text(neutralText!.toUpperCase()))
                   : const SizedBox()
             ],
           ),

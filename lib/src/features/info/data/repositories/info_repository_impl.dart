@@ -29,7 +29,7 @@ class InfoRepositoryImpl implements InfoRepository {
       int category) {
     try {
       final dashboardItems =
-          localDataSource.getDashboardItemsByCategory(context, category);
+      localDataSource.getDashboardItemsByCategory(context, category);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to get dashboard items by category'));
@@ -40,7 +40,7 @@ class InfoRepositoryImpl implements InfoRepository {
   Either<Failure, List<DashboardItem>> searchDashboardItems(String query) {
     try {
       final dashboardItems =
-          localDataSource.searchDashboardItems(context, query);
+      localDataSource.searchDashboardItems(context, query);
       return Right(dashboardItems);
     } catch (e) {
       return Left(DatabaseFailure('Failed to search dashboard items'));
