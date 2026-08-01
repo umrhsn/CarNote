@@ -10,11 +10,11 @@ import 'package:flutter/material.dart';
 
 class NotificationsHelper {
   static final NotificationService _notificationService =
-      di.sl<NotificationService>();
+  di.sl<NotificationService>();
   static bool _isShowingNotifications = false; // Flag to prevent infinite loops
   static DateTime? _lastNotificationTime;
   static const Duration _minimumNotificationInterval =
-      Duration(seconds: 5); // Minimum time between notifications
+  Duration(seconds: 5); // Minimum time between notifications
 
   static Future<void> init() async {
     await _notificationService.init();
@@ -32,8 +32,8 @@ class NotificationsHelper {
     return _notificationService.showDailyNotification(context);
   }
 
-  static void showAlarmingNotifications(
-      BuildContext context, ConsumableCubit cubit) {
+  static void showAlarmingNotifications(BuildContext context,
+      ConsumableCubit cubit) {
     // Prevent infinite loops
     if (_isShowingNotifications) {
       debugPrint(
@@ -86,15 +86,17 @@ class NotificationsHelper {
         if (shouldNotify) {
           String remainingKm = LocaleCubit.currentLangCode == AppStrings.en
               ? cubit.remainingKmControllers[index].text.isNotEmpty
-                  ? cubit.remainingKmControllers[index].text
-                  : '0'
+              ? cubit.remainingKmControllers[index].text
+              : '0'
               : cubit.remainingKmControllers[index].text.isNotEmpty
-                  ? cubit.remainingKmControllers[index].text.toArabicNumerals()
-                  : '0'.toArabicNumerals();
+              ? cubit.remainingKmControllers[index].text.toArabicNumerals()
+              : '0'.toArabicNumerals();
 
           String body = cubit.isErrorText(index)
-              ? '${AppStrings.remainingKmErrorLabel(context)} $remainingKm ${AppStrings.km(context)}'
-              : '$remainingKm ${AppStrings.km(context)} ${AppStrings.remaining(context)}';
+              ? '${AppStrings.remainingKmErrorLabel(
+              context)} $remainingKm ${AppStrings.km(context)}'
+              : '$remainingKm ${AppStrings.km(context)} ${AppStrings.remaining(
+              context)}';
 
           Color notificationColor = AppColors.getValidatingTextColor(context,
               cubit: cubit, index: index);

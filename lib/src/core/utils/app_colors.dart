@@ -7,7 +7,7 @@ class AppColors {
   /// Scaffold - Updated to match the light gray background from the image
   static const Color scaffoldBackgroundLight = Color(0xffF5F7FA);
   static const Color scaffoldBackgroundDark =
-      Color(0xff0F172A); // Modern dark blue-gray
+  Color(0xff0F172A); // Modern dark blue-gray
 
   /// Primary - Updated to match the blue accent color from the image
   static const Color primaryLight = Color(0xff007BFF);
@@ -85,53 +85,60 @@ class AppColors {
   static Color getDisabledTextFieldFill(BuildContext context) =>
       context.isLight ? _disabledTextFieldLight : _disabledTextFieldDark;
 
+  static Color getTextFieldFill(BuildContext context) =>
+      context.isLight ? textFieldFillLight : textFieldFillDark;
+
   static Color getValidatingTextColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.isNormalText(index)
           ? getHintColor(context)
           : cubit.isWarningText(index)
-              ? AppColors.getWarningColor(context)
-              : AppColors.getErrorColor(context);
+          ? AppColors.getWarningColor(context)
+          : AppColors.getErrorColor(context);
 
   static Color getLastChangedAndChangeIntervalLabelColorIndexed(
-          BuildContext context,
-          {required ConsumableCubit cubit,
-          required int index}) =>
-      AppTexts.getLastChangedKmValidatingText(context,
-                      cubit: cubit, index: index)
-                  .data !=
-              ''
+      BuildContext context,
+      {required ConsumableCubit cubit,
+        required int index}) =>
+      AppTexts
+          .getLastChangedKmValidatingText(context,
+          cubit: cubit, index: index)
+          .data !=
+          ''
           ? getErrorColor(context)
           : cubit.lastChangedAtFocuses[index].hasFocus
-              ? getTextFieldBorderAndLabelFocused(context)
-              : getTextFieldBorderAndLabel(context);
+          ? getTextFieldBorderAndLabelFocused(context)
+          : getTextFieldBorderAndLabel(context);
 
   static Color getLastChangedAndChangeIntervalLabelColor(BuildContext context,
-          {required ConsumableCubit cubit}) =>
-      cubit.getAddLastChangedKmValidatingText(context).data != ''
+      {required ConsumableCubit cubit}) =>
+      cubit
+          .getAddLastChangedKmValidatingText(context)
+          .data != ''
           ? getErrorColor(context)
           : cubit.lastChangedFocus.hasFocus
-              ? getTextFieldBorderAndLabelFocused(context)
-              : getTextFieldBorderAndLabel(context);
+          ? getTextFieldBorderAndLabelFocused(context)
+          : getTextFieldBorderAndLabel(context);
 
   static Color getRemainingKmLabelColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
-      AppTexts.getRemainingKmValidatingText(context, cubit: cubit, index: index)
-                  .data !=
-              ''
+      {required ConsumableCubit cubit, required int index}) =>
+      AppTexts
+          .getRemainingKmValidatingText(context, cubit: cubit, index: index)
+          .data !=
+          ''
           ? getValidatingTextColor(context, cubit: cubit, index: index)
           : cubit.remainingKmFocuses[index].hasFocus
-              ? getTextFieldBorderAndLabelFocused(context)
-              : getTextFieldBorderAndLabel(context);
+          ? getTextFieldBorderAndLabelFocused(context)
+          : getTextFieldBorderAndLabel(context);
 
   static Color getChangeIntervalLabelColorIndexed(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.changeIntervalFocuses[index].hasFocus
           ? getTextFieldBorderAndLabelFocused(context)
           : getTextFieldBorderAndLabel(context);
 
   static Color getChangeIntervalLabelColor(BuildContext context,
-          {required ConsumableCubit cubit}) =>
+      {required ConsumableCubit cubit}) =>
       cubit.changeIntervalFocus.hasFocus
           ? getTextFieldBorderAndLabelFocused(context)
           : getTextFieldBorderAndLabel(context);
@@ -148,8 +155,8 @@ class AppColors {
   static Color getBtnDisabledForeground(BuildContext? context) =>
       context != null
           ? (context.isLight
-              ? getBtnDisabledForegroundLight()
-              : getBtnDisabledForegroundDark())
+          ? getBtnDisabledForegroundLight()
+          : getBtnDisabledForegroundDark())
           : getBtnDisabledForegroundLight();
 
   static Color getBtnDisabledBackgroundLight() => _btnDisabledLight;
@@ -163,15 +170,15 @@ class AppColors {
 
   /// Texts
   static const Color errorLight =
-      Color(0xffDC2626); // Updated to match red from image
+  Color(0xffDC2626); // Updated to match red from image
   static const Color errorDark = Color(0xffF87171);
 
   static const Color _warningLight =
-      Color(0xffF59E0B); // Updated to match orange/yellow from image
+  Color(0xffF59E0B); // Updated to match orange/yellow from image
   static const Color _warningDark = Color(0xffFBBF24);
 
   static const Color hintLight =
-      Color(0xff6B7280); // Updated to match gray text from image
+  Color(0xff6B7280); // Updated to match gray text from image
   static const Color hintDark = Color(0xffA1A1AA);
 
   /// Success color for positive status (extracted from green card in image)
@@ -188,7 +195,10 @@ class AppColors {
       context.isLight ? successLight : successDark;
 
   static Color getNormalTextColor(BuildContext context) =>
-      Theme.of(context).colorScheme.onSurface;
+      Theme
+          .of(context)
+          .colorScheme
+          .onSurface;
 
   static Color getHintColor(BuildContext context) =>
       context.isLight ? hintLight : hintDark;
@@ -201,11 +211,11 @@ class AppColors {
   static const Color cardErrorDark = Color(0xff3F1F1F);
 
   static const Color cardWarningLight =
-      Color(0xffFFFBEB); // Light orange/yellow background
+  Color(0xffFFFBEB); // Light orange/yellow background
   static const Color cardWarningDark = Color(0xff3F3B1F);
 
   static const Color cardSuccessLight =
-      Color(0xffF0FDF4); // Light green background
+  Color(0xffF0FDF4); // Light green background
   static const Color cardSuccessDark = Color(0xff1F3F25);
 
   static Color getCardNormalColor(BuildContext context) =>
@@ -221,32 +231,32 @@ class AppColors {
       context.isLight ? cardSuccessLight : cardSuccessDark;
 
   static Color getCardConsumableItemColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.isNormalText(index)
           ? getCardNormalColor(context)
           : _getCardConsumableItemAbnormalColor(context,
-              cubit: cubit, index: index);
+          cubit: cubit, index: index);
 
   static Color _getCardConsumableItemAbnormalColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.isErrorText(index) || cubit.isConsiderText(index)
           ? _getCardConsumableItemErrorColor(context,
-              cubit: cubit, index: index)
+          cubit: cubit, index: index)
           : _getCardWarningColor(context, cubit: cubit, index: index);
 
   static Color _getCardConsumableItemErrorColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.isErrorText(index) || cubit.isConsiderText(index)
           ? context.isLight
-              ? cardErrorLight
-              : cardErrorDark
+          ? cardErrorLight
+          : cardErrorDark
           : getCardNormalColor(context);
 
   static Color _getCardWarningColor(BuildContext context,
-          {required ConsumableCubit cubit, required int index}) =>
+      {required ConsumableCubit cubit, required int index}) =>
       cubit.isWarningText(index)
           ? context.isLight
-              ? cardWarningLight
-              : cardWarningDark
+          ? cardWarningLight
+          : cardWarningDark
           : getCardNormalColor(context);
 }

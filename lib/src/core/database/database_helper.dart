@@ -23,9 +23,9 @@ class DatabaseHelper {
     Directory dir = await getApplicationDocumentsDirectory();
     Hive
       ..init(dir.path)
-      // Use data models for Hive adapters, not domain entities
-      ..registerAdapter<CarModel>(CarModelAdapter())
-      ..registerAdapter<ConsumableModel>(ConsumableModelAdapter());
+    // Use data models for Hive adapters, not domain entities
+      ..registerAdapter<CarModel>(CarModelAdapter())..registerAdapter<
+        ConsumableModel>(ConsumableModelAdapter());
 
     await Hive.openBox<CarModel>(AppKeys.carBox);
     await Hive.openBox<List>(AppKeys.consumableBox);
@@ -36,15 +36,16 @@ class DatabaseHelper {
 
       for (int index = 0; index < AppLists.consumables.length; index++) {
         _consumableBox.get(AppKeys.consumableBox)!.add(
-              ConsumableModel(
-                id: index,
-                name:
-                    "${AppLists.consumablesEnglishList[index]}  ${AppLists.consumablesArabicList[index]}",
-                lastChangedAt: 0,
-                changeInterval: 0,
-                remainingKm: 0,
-              ),
-            );
+          ConsumableModel(
+            id: index,
+            name:
+            "${AppLists.consumablesEnglishList[index]}  ${AppLists
+                .consumablesArabicList[index]}",
+            lastChangedAt: 0,
+            changeInterval: 0,
+            remainingKm: 0,
+          ),
+        );
       }
 
       if (_consumableBox.get(AppKeys.consumableBox) != null) {
@@ -105,20 +106,23 @@ class DatabaseHelper {
     if (list == null) return [];
 
     return list
-        .map<Consumable>((item) => item is ConsumableModel
-                ? item.toEntity()
-                : item as Consumable // For backward compatibility
-            )
+        .map<Consumable>((item) =>
+    item is ConsumableModel
+        ? item.toEntity()
+        : item as Consumable // For backward compatibility
+    )
         .toList();
   }
 
   /// Helper method to get count of consumables
   static int getConsumableCount() {
-    return _consumableBox.get(AppKeys.consumableBox)?.length ?? 0;
+    return _consumableBox
+        .get(AppKeys.consumableBox)
+        ?.length ?? 0;
   }
 
-  static Future<bool> writeConsumableName(
-      BuildContext context, int index) async {
+  static Future<bool> writeConsumableName(BuildContext context,
+      int index) async {
     ConsumableCubit consumableCubit = ConsumableCubit.get(context);
 
     if (consumableCubit.consumableNameController.text.isEmpty) {
@@ -182,20 +186,20 @@ class DatabaseHelper {
         id: index,
         name: itemName,
         lastChangedAt:
-            consumableCubit.lastChangedAtControllers[index].text.isNotEmpty
-                ? int.parse(consumableCubit.lastChangedAtControllers[index].text
-                    .removeThousandSeparator())
-                : 0,
+        consumableCubit.lastChangedAtControllers[index].text.isNotEmpty
+            ? int.parse(consumableCubit.lastChangedAtControllers[index].text
+            .removeThousandSeparator())
+            : 0,
         changeInterval: consumableCubit
-                .changeIntervalControllers[index].text.isNotEmpty
+            .changeIntervalControllers[index].text.isNotEmpty
             ? int.parse(consumableCubit.changeIntervalControllers[index].text
-                .removeThousandSeparator())
+            .removeThousandSeparator())
             : 0,
         remainingKm:
-            consumableCubit.remainingKmControllers[index].text.isNotEmpty
-                ? int.parse(consumableCubit.remainingKmControllers[index].text
-                    .removeThousandSeparator())
-                : 0,
+        consumableCubit.remainingKmControllers[index].text.isNotEmpty
+            ? int.parse(consumableCubit.remainingKmControllers[index].text
+            .removeThousandSeparator())
+            : 0,
       );
 
       list.add(consumableModel);
@@ -204,8 +208,7 @@ class DatabaseHelper {
     _consumableBox.put(AppKeys.consumableBox, list);
   }
 
-  static Future<bool> addConsumable(
-    BuildContext context, {
+  static Future<bool> addConsumable(BuildContext context, {
     required String name,
     required int lastChangedAt,
     required int changeInterval,
@@ -344,8 +347,8 @@ class DatabaseHelper {
     BotToast.showText(text: AppStrings.removedAllCards(context));
   }
 
-  static void changeConsumableOrder(
-      BuildContext context, int oldIndex, int newIndex) {
+  static void changeConsumableOrder(BuildContext context, int oldIndex,
+      int newIndex) {
     if (oldIndex < newIndex) newIndex -= 1;
     ConsumableCubit consumableCubit = ConsumableCubit.get(context);
 

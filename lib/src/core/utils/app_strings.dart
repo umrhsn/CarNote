@@ -75,15 +75,19 @@ class AppStrings {
       _translate(context, AppKeys.lang_changed_toast);
 
   static String fileCreated(BuildContext context, String fileName) =>
-      "${_translate(context, AppKeys.file_named)}\n$fileName.txt\n${_translate(context, AppKeys.file_created)}";
+      "${_translate(context, AppKeys.file_named)}\n$fileName.txt\n${_translate(
+          context, AppKeys.file_created)}";
 
   static String generateFileName() {
     final enLocale = LocaleCubit.currentLangCode == en;
     final dateTime = DateTime.now();
     final dateTimeString =
-        "${dateTime.year}${dateTime.month}${dateTime.day}_${dateTime.hour}${dateTime.minute}${dateTime.second}";
+        "${dateTime.year}${dateTime.month}${dateTime.day}_${dateTime
+        .hour}${dateTime.minute}${dateTime.second}";
 
-    final fileName = "${enLocale ? 'CarNote' : 'مذكرةالسيارة'}_$dateTimeString";
+    final fileName = "${enLocale
+        ? 'CarNote'
+        : 'مذكرة السيارة'}_$dateTimeString";
 
     if (!enLocale) {
       // Convert numbers to Arabic if needed
@@ -96,16 +100,26 @@ class AppStrings {
   static String generateFileData(ConsumableCubit cubit) {
     final enLocale = LocaleCubit.currentLangCode == AppStrings.en;
     String data =
-        '${enLocale ? 'Current kilometer' : 'الكيلومتر الحالي'}: ${cubit.currentKmController.text}\n';
+        '${enLocale ? 'Current kilometer' : 'الكيلومتر الحالي'}: ${cubit
+        .currentKmController.text}\n';
 
     for (int index = 0; index < cubit.consumableCount; index++) {
       final item = cubit.consumables[index];
       if (item.lastChangedAt != 0 || item.changeInterval != 0) {
         data +=
-            '\n${item.name}:${cubit.isErrorText(index) ? enLocale ? ' (Exceeded)' : ' (تم التجاوز)' : ''}'
-            '\n${enLocale ? 'Last changed at' : 'تم التغيير عند'}: ${cubit.lastChangedAtControllers[index].text}'
-            '\n${enLocale ? 'Change interval' : 'يتم التغيير كل'}: ${cubit.changeIntervalControllers[index].text}'
-            '\n${enLocale ? cubit.isErrorText(index) ? 'Exceeded by' : 'Remaining km' : cubit.isErrorText(index) ? 'تم التجاوز بمقدار' : 'الكيلومترات المتبقية'}: ${cubit.remainingKmControllers[index].text}'
+        '\n${item.name}:${cubit.isErrorText(index) ? enLocale
+            ? ' (Exceeded)'
+            : ' (تم التجاوز)' : ''}'
+            '\n${enLocale ? 'Last changed at' : 'تم التغيير عند'}: ${cubit
+            .lastChangedAtControllers[index].text}'
+            '\n${enLocale ? 'Change interval' : 'يتم التغيير كل'}: ${cubit
+            .changeIntervalControllers[index].text}'
+            '\n${enLocale ? cubit.isErrorText(index)
+            ? 'Exceeded by'
+            : 'Remaining km' : cubit.isErrorText(index)
+            ? 'تم التجاوز بمقدار'
+            : 'الكيلومترات المتبقية'}: ${cubit.remainingKmControllers[index]
+            .text}'
             '\n';
       }
     }
@@ -142,7 +156,8 @@ class AppStrings {
       _translate(context, AppKeys.model_year_hint);
 
   static String currentKmCarInfoScreenHint(BuildContext context) =>
-      "${AppStrings.currentKmHint(context)} ${100000.toThousands()} ${AppStrings.km(context)}";
+      "${AppStrings.currentKmHint(context)} ${100000.toThousands()} ${AppStrings
+          .km(context)}";
 
   static String currentKmHint(BuildContext context) =>
       _translate(context, AppKeys.current_km_hint);
@@ -221,10 +236,12 @@ class AppStrings {
       _translate(context, AppKeys.exit_without_saving).toUpperCase();
 
   static String resettingItem(BuildContext context, int index) =>
-      "${_translate(context, AppKeys.resetting_item)}\n'${DatabaseHelper.consumableBox.get(AppKeys.consumableBox)![index].name}'";
+      "${_translate(context, AppKeys.resetting_item)}\n'${DatabaseHelper
+          .consumableBox.get(AppKeys.consumableBox)![index].name}'";
 
   static String removingItem(BuildContext context, int index) =>
-      "${_translate(context, AppKeys.removing_item)}\n'${DatabaseHelper.consumableBox.get(AppKeys.consumableBox)![index].name}'";
+      "${_translate(context, AppKeys.removing_item)}\n'${DatabaseHelper
+          .consumableBox.get(AppKeys.consumableBox)![index].name}'";
 
   static String resetItem(BuildContext context) =>
       _translate(context, AppKeys.reset_item);
