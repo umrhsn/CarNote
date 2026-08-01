@@ -43,16 +43,18 @@ class LocaleCubit extends Cubit<LocaleState> {
   void toEnglish(BuildContext context, {required bool showToast}) {
     _changeLang(AppStrings.en).then((value) {
       if (!context.mounted) return;
-      if (showToast)
+      if (showToast) {
         BotToast.showText(text: AppStrings.langChangedToast(context));
+      }
     });
   }
 
   void toArabic(BuildContext context, {required bool showToast}) {
     _changeLang(AppStrings.ar).then((value) {
       if (!context.mounted) return;
-      if (showToast)
+      if (showToast) {
         BotToast.showText(text: AppStrings.langChangedToast(context));
+      }
     });
   }
 }

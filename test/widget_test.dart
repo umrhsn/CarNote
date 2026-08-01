@@ -1,29 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:car_note/car_note.dart';
+import 'package:car_note/src/config/locale/app_localizations_setup.dart';
+import 'package:car_note/src/core/widgets/texts/title_text.dart';
+import 'package:car_note/src/features/intro/domain/entities/onboarding_page.dart';
+import 'package:car_note/src/features/intro/presentation/widgets/onboarding_screen/pager_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const CarNote());
+  testWidgets('PagerWidget smoke — renders TitleText, Image, ShaderMask',
+      (WidgetTester tester) async {
+    const OnboardingPage fakePage = OnboardingPage(
+      title: 'Welcome',
+      subtitle: 'Test subtitle',
+      image: 'assets/images/icon.png',
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(360, 690),
+        minTextAdapt: true,
+        builder: (context, child) {
+          return MaterialApp(
+            localizationsDelegates:
+                AppLocalizationsSetup.localizationsDelegates,
+            supportedLocales: AppLocalizationsSetup.supportedLocales,
+            locale: const Locale('en'),
+            home: Scaffold(
+              body: PagerWidget(data: fakePage),
+            ),
+          );
+        },
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(TitleText), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(ShaderMask), findsOneWidget);
   });
 }

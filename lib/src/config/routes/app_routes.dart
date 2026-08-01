@@ -1,3 +1,4 @@
+import 'package:car_note/injection_container.dart';
 import 'package:car_note/src/features/car_info/presentation/pages/car_info_screen.dart';
 import 'package:car_note/src/features/consumables/presentation/pages/add_consumable.dart';
 import 'package:car_note/src/features/consumables/presentation/pages/consumables_screen.dart';
@@ -5,8 +6,10 @@ import 'package:car_note/src/features/info/presentation/pages/dashboard_screen.d
 import 'package:car_note/src/features/intro/presentation/pages/language_selection_screen.dart';
 import 'package:car_note/src/features/intro/presentation/pages/onboarding_screen.dart';
 import 'package:car_note/src/features/intro/presentation/pages/splash_screen.dart';
+import 'package:car_note/src/features/my_cars/presentation/cubit/my_cars_cubit.dart';
 import 'package:car_note/src/features/my_cars/presentation/pages/my_cars_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Routes {
   static const String initialRoute = '/';
@@ -45,7 +48,12 @@ class AppRoutes {
         return MaterialPageRoute(
             builder: ((context) => const DashboardScreen()));
       case Routes.myCarsRoute:
-        return MaterialPageRoute(builder: ((context) => const MyCarsScreen()));
+        return MaterialPageRoute(
+          builder: ((context) => BlocProvider<MyCarsCubit>.value(
+                value: sl<MyCarsCubit>(),
+                child: const MyCarsScreen(),
+              )),
+        );
       default:
         return undefinedRoute();
     }

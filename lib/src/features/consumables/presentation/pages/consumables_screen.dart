@@ -64,14 +64,12 @@ class _ConsumablesScreenState extends State<ConsumablesScreen> {
       listener: (context, state) {
         // Only trigger notifications on specific state changes that indicate data was saved
         if (state is DataSaved) {
+          final ConsumableCubit consumableCubit = ConsumableCubit.get(context);
           Future.delayed(const Duration(milliseconds: 500), () {
-            if (!mounted) return;
-            // ignore: use_build_context_synchronously
-            final consumableCubit = ConsumableCubit.get(context);
+            if (!mounted || !context.mounted) return;
             debugPrint(
                 "🔔 ConsumablesScreen: Data saved, triggering notifications");
-            if (!mounted) return;
-            // ignore: use_build_context_synchronously
+            if (!mounted || !context.mounted) return;
             NotificationsHelper.showAlarmingNotifications(
                 context, consumableCubit);
           });
